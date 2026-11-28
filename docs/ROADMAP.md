@@ -85,7 +85,7 @@ Para avaliar (pedidos do dono, 2026-11-28)
         reprocessada; guardar escopo (apostila x todas);
       * onde fica: answer-question (antes de consume_feature_usage) consultando
         questions/answers do usuario; tela mostra aviso "Voce ja perguntou isso".
-- [ ] Biblioteca: selecionar VARIOS PDFs de uma vez. A verificar:
+- [x] (feito: ate 10 por envio, sequencial, progresso "Enviando 2 de 5", para ao atingir o limite do plano; falta testar) Biblioteca: selecionar VARIOS PDFs de uma vez. A verificar:
       * seletor com multiplos arquivos (expo-document-picker multiple:true e
         <input multiple> na web) e envio um a um com progresso por arquivo;
       * respeitar o limite de apostilas do plano (Free 1 / Plus 10, conta

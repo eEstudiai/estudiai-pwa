@@ -48,6 +48,9 @@ export default function Biblioteca() {
   const [enviando, setEnviando] =
     useState(false);
 
+  const [progressoEnvio, setProgressoEnvio] =
+    useState<{ atual: number; total: number; nome: string } | null>(null);
+
   const [avisoEnvio, setAvisoEnvio] =
     useState<{ texto: string; erro: boolean } | null>(null);
 
@@ -185,6 +188,8 @@ export default function Biblioteca() {
     setAtualizando(false);
   };
 
+  const MAXIMO_POR_ENVIO = 10;
+
   const escolherPDF = async () => {
     try {
       const resultado =
@@ -193,6 +198,7 @@ export default function Biblioteca() {
             type: "application/pdf",
             copyToCacheDirectory: true,
             base64: false,
+            multiple: true,
           }
         );
 
@@ -200,64 +206,123 @@ export default function Biblioteca() {
         return;
       }
 
-      const arquivo =
-        resultado.assets[0];
+      const todos = resultado.assets ?? [];
 
-      if (!arquivo) {
+      if (todos.length === 0) {
         return;
       }
+
+      const arquivos = todos.slice(0, MAXIMO_POR_ENVIO);
+      const ignorados = todos.length - arquivos.length;
 
       setEnviando(true);
       setAvisoEnvio(null);
 
-      const resultadoEnvio =
-        await uploadMaterial(
-          arquivo.uri,
-          arquivo.name,
-          arquivo.file
+      let prontos = 0;
+      let comFalhaIA = 0;
+      let naoEnviados = 0;
+      let limiteAtingido = false;
+      let ultimoErro = "";
+      let ultimoErroIA = "";
+
+      for (let i = 0; i < arquivos.length; i++) {
+        const arquivo = arquivos[i];
+
+        setProgressoEnvio({
+          atual: i + 1,
+          total: arquivos.length,
+          nome: arquivo.name,
+        });
+
+        try {
+          const resultadoEnvio = await uploadMaterial(
+            arquivo.uri,
+            arquivo.name,
+            arquivo.file
+          );
+
+          if (resultadoEnvio.processingError) {
+            comFalhaIA += 1;
+            ultimoErroIA = resultadoEnvio.processingError;
+          } else {
+            prontos += 1;
+          }
+        } catch (error: any) {
+          console.log("ERRO AO ENVIAR PDF:", arquivo.name, error);
+
+          const mensagemErro =
+            typeof error?.message === "string" ? error.message : "";
+
+          ultimoErro = mensagemErro;
+          naoEnviados += 1;
+
+          // Limite do plano: os proximos tambem seriam recusados.
+          if (/limite|limit/i.test(mensagemErro)) {
+            limiteAtingido = true;
+            naoEnviados += arquivos.length - i - 1;
+            break;
+          }
+        }
+      }
+
+      const partes: string[] = [];
+
+      if (prontos > 0) {
+        partes.push(
+          prontos === 1
+            ? "1 PDF enviado e preparado para estudo."
+            : `${prontos} PDFs enviados e preparados para estudo.`
         );
+      }
 
-      setAvisoEnvio(
-        resultadoEnvio.processingError
-          ? {
-              texto: `PDF salvo, mas a preparação com IA falhou: ${resultadoEnvio.processingError}`,
-              erro: true,
-            }
-          : {
-              texto: "PDF enviado e preparado para estudo.",
-              erro: false,
-            }
-      );
-
-      await carregarMateriais();
-      console.log(
-        "MATERIAL CRIADO:",
-        resultadoEnvio.material.id
-      );
-    } catch (error: any) {
-      console.log(
-        "ERRO AO ENVIAR PDF:",
-        error
-      );
-
-      const mensagemErro =
-        typeof error?.message === "string"
-          ? error.message
-          : "";
-      const erroDeConexao =
-        /fetch failed|failed to fetch|network request failed|network connection.*lost|network error|timeout|timed out|internet|expomodulescore|promise\.swift|unexpectedexception/i.test(
-          mensagemErro
+      if (comFalhaIA > 0) {
+        partes.push(
+          `${comFalhaIA} salvo(s), mas a preparação com IA falhou: ${ultimoErroIA}`
         );
+      }
+
+      if (limiteAtingido) {
+        partes.push(
+          `Limite de apostilas do seu plano atingido. ${naoEnviados} não foi(ram) enviado(s).`
+        );
+      } else if (naoEnviados > 0) {
+        const erroDeConexao =
+          /fetch failed|failed to fetch|network request failed|network connection.*lost|network error|timeout|timed out|internet|expomodulescore|promise\.swift|unexpectedexception/i.test(
+            ultimoErro
+          );
+
+        partes.push(
+          erroDeConexao
+            ? `${naoEnviados} não enviado(s). Verifique sua conexão com a internet e tente novamente.`
+            : `${naoEnviados} não enviado(s): ${
+                ultimoErro || "tente novamente."
+              }`
+        );
+      }
+
+      if (ignorados > 0) {
+        partes.push(
+          `Máximo de ${MAXIMO_POR_ENVIO} PDFs por envio: ${ignorados} ficaram de fora.`
+        );
+      }
 
       setAvisoEnvio({
-        texto: erroDeConexao
-          ? "Não foi possível enviar o PDF. Verifique sua conexão com a internet e tente novamente."
-          : mensagemErro ||
-            "Não foi possível enviar o PDF. Verifique sua conexão e tente novamente.",
+        texto: partes.join(" "),
+        erro: comFalhaIA > 0 || naoEnviados > 0,
+      });
+
+      await carregarMateriais();
+    } catch (error: any) {
+      console.log("ERRO AO ESCOLHER PDF:", error);
+
+      setAvisoEnvio({
+        texto:
+          "Não foi possível abrir a seleção de arquivos. Tente novamente.",
         erro: true,
       });
     } finally {
       setEnviando(false);
+      setProgressoEnvio(null);
     }
   };
 
@@ -329,12 +394,18 @@ export default function Biblioteca() {
         </View>
         <View style={s.botaoAdicionarConteudo}>
           <Text style={s.botaoAdicionarTitulo}>
-            {enviando ? "Enviando PDF..." : "Adicionar apostila em PDF"}
+            {enviando
+              ? progressoEnvio && progressoEnvio.total > 1
+                ? `Enviando ${progressoEnvio.atual} de ${progressoEnvio.total}...`
+                : "Enviando PDF..."
+              : "Adicionar apostilas em PDF"}
           </Text>
           <Text style={s.botaoAdicionarDescricao}>
             {enviando
-              ? "Aguarde enquanto o arquivo é enviado"
-              : "Escolha um arquivo PDF no dispositivo"}
+              ? progressoEnvio
+                ? `${progressoEnvio.nome} — aguarde, não feche o app`
+                : "Aguarde enquanto o arquivo é enviado"
+              : "Escolha um ou vários PDFs no dispositivo"}
           </Text>
         </View>
         <Text style={s.botaoAdicionarSeta}>›</Text>
