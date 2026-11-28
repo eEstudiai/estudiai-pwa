@@ -25,7 +25,7 @@ Fase 1 - Refinamentos
       mapa, resumo, simulado e resultado do simulado
 - [x] (erros de PDF em biblioteca/[id] e Historico/[id] agora visiveis na web) [ ] Mensagens de carregamento/erro mais claras; feedback de falha de
       upload/conexao
-- [ ] Melhorar apresentacao do Historico (parcial, 2026-11-28: desempenho feito - carrega 15 questoes por vez com "Carregar mais"/rolagem, URLs das imagens em lote numa unica chamada, contador vem do total no banco; sem SQL/deploy; pendente: ajustes visuais do cartao e testar no Android)
+- [x] Melhorar apresentacao do Historico (2026-11-28: cartao novo - pergunta como titulo com miniatura da foto, resposta com a 1a frase em destaque, data relativa, selos de pagina (azul) e confianca (ambar se < 70%), cartao inteiro tocavel, grupos Hoje/Ontem/Esta semana/mes; antes, desempenho feito - carrega 15 questoes por vez com "Carregar mais"/rolagem, URLs das imagens em lote numa unica chamada, contador vem do total no banco; sem SQL/deploy; testar no Android apos o proximo build)
 - [ ] Revisao de textos e pequenos ajustes visuais
 - [ ] Comunicacao/branding do e-mail de confirmacao (painel Supabase)
 

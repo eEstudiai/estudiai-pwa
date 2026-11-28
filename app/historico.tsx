@@ -26,7 +26,6 @@ import { supabase } from "../services/supabase";
 import ConnectionStatus from "../components/ConnectionStatus";
 import DesempenhoSimulados from "../components/DesempenhoSimulados";
 import RecomendacaoEstudo from "../components/RecomendacaoEstudo";
-import ImagemAjustada from "../components/ImagemAjustada";
 
 type Resposta = {
   answer: string;
@@ -413,6 +412,50 @@ export default function Historico() {
     return 0;
   };
 
+  const inicioDoDia = (d: Date) =>
+    new Date(
+      d.getFullYear(),
+      d.getMonth(),
+      d.getDate()
+    ).getTime();
+
+  const diasAtras = (iso: string) =>
+    Math.round(
+      (inicioDoDia(new Date()) -
+        inicioDoDia(new Date(iso))) /
+        86400000
+    );
+
+  const rotuloGrupo = (iso: string) => {
+    const dias = diasAtras(iso);
+
+    if (dias <= 0) return "Hoje";
+    if (dias === 1) return "Ontem";
+    if (dias < 7) return "Esta semana";
+
+    const mes = new Date(iso).toLocaleDateString(
+      "pt-BR",
+      { month: "long", year: "numeric" }
+    );
+
+    return mes.charAt(0).toUpperCase() + mes.slice(1);
+  };
+
+  const dataCurta = (iso: string) => {
+    const dias = diasAtras(iso);
+
+    if (dias > 1) {
+      return formatarData(iso);
+    }
+
+    const hora = new Date(iso).toLocaleTimeString(
+      "pt-BR",
+      { hour: "2-digit", minute: "2-digit" }
+    );
+
+    return `${dias <= 0 ? "Hoje" : "Ontem"}, ${hora}`;
+  };
+
   const abrirQuestao = (
     id: string
   ) => {
@@ -680,7 +723,7 @@ export default function Historico() {
             </Pressable>
           ) : undefined
         }
-        renderItem={({ item }) => {
+        renderItem={({ item, index }) => {
           const resposta =
             item.answers?.[0];
 
@@ -689,209 +732,136 @@ export default function Historico() {
               resposta?.confidence
             );
 
+          const grupo = rotuloGrupo(item.created_at);
+          const mostrarGrupo =
+            index === 0 ||
+            rotuloGrupo(items[index - 1].created_at) !== grupo;
+
+          const textoPergunta =
+            item.question_text &&
+            item.question_text !== "Questão enviada por imagem."
+              ? item.question_text
+              : item.image_path
+                ? "Questão enviada por foto"
+                : "Pergunta digitada";
+
+          const textoResposta = limparMarkdown(
+            resposta?.answer
+          );
+
+          // Primeira frase (a resposta direta) em destaque.
+          const corte = textoResposta.search(/[.!?](\s|$)/);
+          const destaque =
+            corte > 0 && corte < 160
+              ? textoResposta.slice(0, corte + 1)
+              : "";
+          const resto = destaque
+            ? textoResposta.slice(corte + 1)
+            : textoResposta;
+
+          const confiancaBaixa =
+            confianca !== null && confianca < 70;
+
           return (
-            <Pressable
-              onPress={() =>
-                abrirQuestao(
-                  item.id
-                )
-              }
-              style={({ pressed }) => [
-                s.card,
-                pressed &&
-                  s.cardPressionado,
-              ]}
-            >
-              <View
-                style={
-                  s.cardTopo
-                }
+            <View>
+              {mostrarGrupo ? (
+                <Text style={s.grupoTitulo}>{grupo}</Text>
+              ) : null}
+
+              <Pressable
+                onPress={() => abrirQuestao(item.id)}
+                style={({ pressed }) => [
+                  s.card,
+                  pressed && s.cardPressionado,
+                ]}
               >
-                <View
-                  style={
-                    s.dataContainer
-                  }
-                >
-                  <Text
-                    style={
-                      s.dataIcone
-                    }
-                  >
-                    🕒
+                <View style={s.cardTopo}>
+                  <Text style={s.data}>
+                    {dataCurta(item.created_at)}
                   </Text>
 
+                  <Text style={s.cardSeta}>›</Text>
+                </View>
+
+                <View style={s.perguntaLinha}>
+                  {item.image_url ? (
+                    <Image
+                      source={{ uri: item.image_url }}
+                      style={s.miniatura}
+                      resizeMode="cover"
+                    />
+                  ) : null}
+
                   <Text
-                    style={s.data}
+                    style={s.perguntaTitulo}
+                    numberOfLines={2}
                   >
-                    {formatarData(
-                      item.created_at
-                    )}
+                    {textoPergunta}
                   </Text>
                 </View>
 
-                <Text
-                  style={
-                    s.cardSeta
-                  }
-                >
-                  ›
-                </Text>
-              </View>
+                {resposta ? (
+                  <>
+                    <Text
+                      style={s.respostaCorpo}
+                      numberOfLines={3}
+                    >
+                      {destaque ? (
+                        <Text style={s.respostaDestaque}>
+                          {destaque}
+                        </Text>
+                      ) : null}
+                      {resto}
+                    </Text>
 
-              {item.image_url ? (
-                <ImagemAjustada uri={item.image_url} alturaMaxima={260} />
-              ) : (
-                <View
-                  style={
-                    s.semImagem
-                  }
-                >
-                  <Text
-                    style={
-                      s.semImagemIcone
-                    }
-                  >
-                    ✍️
-                  </Text>
+                    <View style={s.metadados}>
+                      {resposta.source_page ? (
+                        <View style={s.badgePagina}>
+                          <Text style={s.badgePaginaTexto}>
+                            📄 Página {resposta.source_page}
+                          </Text>
+                        </View>
+                      ) : null}
 
-                  <Text
-                    style={
-                      s.semImagemTexto
-                    }
-                    numberOfLines={3}
-                  >
-                    {item.question_text &&
-                    item.question_text !==
-                      "Questão enviada por imagem."
-                      ? item.question_text
-                      : "Pergunta digitada"}
-                  </Text>
-                </View>
-              )}
-
-              {resposta ? (
-                <>
-                  <View
-                    style={
-                      s.divisor
-                    }
-                  />
-
-                  <Text
-                    style={
-                      s.labelResposta
-                    }
-                  >
-                    RESPOSTA
-                  </Text>
-
-                  <Text
-                    style={
-                      s.resposta
-                    }
-                    numberOfLines={3}
-                  >
-                    {limparMarkdown(resposta.answer)}
-                  </Text>
-
-                  <View
-                    style={
-                      s.metadados
-                    }
-                  >
-                    {confianca !==
-                    null ? (
-                      <View
-                        style={
-                          s.badge
-                        }
-                      >
-                        <Text
+                      {confianca !== null ? (
+                        <View
                           style={
-                            s.badgeTexto
+                            confiancaBaixa
+                              ? s.badgeConfBaixa
+                              : s.badgeConf
                           }
                         >
-                          Confiança{" "}
-                          {confianca}%
-                        </Text>
-                      </View>
-                    ) : null}
+                          <Text
+                            style={
+                              confiancaBaixa
+                                ? s.badgeConfBaixaTexto
+                                : s.badgeConfTexto
+                            }
+                          >
+                            {confiancaBaixa ? "⚠️ " : ""}
+                            Confiança {confianca}%
+                          </Text>
+                        </View>
+                      ) : null}
 
-                    {resposta.source_page ? (
-                      <View
-                        style={
-                          s.badge
-                        }
-                      >
-                        <Text
-                          style={
-                            s.badgeTexto
-                          }
-                        >
-                          Página{" "}
-                          {
-                            resposta.source_page
-                          }
-                        </Text>
-                      </View>
-                    ) : null}
-
-                    {resposta.hp12c_steps ? (
-                      <View
-                        style={
-                          s.badgeHp
-                        }
-                      >
-                        <Text
-                          style={
-                            s.badgeHpTexto
-                          }
-                        >
-                          🧮 HP-12C
-                        </Text>
-                      </View>
-                    ) : null}
+                      {resposta.hp12c_steps ? (
+                        <View style={s.badgeHp}>
+                          <Text style={s.badgeHpTexto}>
+                            🧮 HP-12C
+                          </Text>
+                        </View>
+                      ) : null}
+                    </View>
+                  </>
+                ) : (
+                  <View style={s.semRespostaCard}>
+                    <Text style={s.semResposta}>
+                      Sem resposta registrada.
+                    </Text>
                   </View>
-                </>
-              ) : (
-                <View
-                  style={
-                    s.semRespostaCard
-                  }
-                >
-                  <Text
-                    style={
-                      s.semResposta
-                    }
-                  >
-                    Sem resposta
-                    registrada.
-                  </Text>
-                </View>
-              )}
-
-              <View
-                style={
-                  s.abrirContainer
-                }
-              >
-                <Text
-                  style={
-                    s.abrirTexto
-                  }
-                >
-                  Ver detalhes
-                </Text>
-
-                <Text
-                  style={
-                    s.abrirSeta
-                  }
-                >
-                  →
-                </Text>
-              </View>
-            </Pressable>
+                )}
+              </Pressable>
+            </View>
           );
         }}
       />
@@ -904,6 +874,90 @@ const s =
     tela: {
       flex: 1,
       backgroundColor: "#F3F7FC",
+    },
+
+    grupoTitulo: {
+      fontSize: 13,
+      fontWeight: "800",
+      color: "#64748B",
+      letterSpacing: 0.4,
+      textTransform: "uppercase",
+      marginTop: 6,
+      marginBottom: 10,
+      marginLeft: 4,
+    },
+
+    perguntaLinha: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      marginTop: 4,
+    },
+
+    miniatura: {
+      width: 64,
+      height: 64,
+      borderRadius: 12,
+      backgroundColor: "#F3F4F6",
+    },
+
+    perguntaTitulo: {
+      flex: 1,
+      fontSize: 16,
+      lineHeight: 22,
+      fontWeight: "800",
+      color: "#0B1F4B",
+    },
+
+    respostaCorpo: {
+      marginTop: 10,
+      fontSize: 14,
+      lineHeight: 21,
+      color: "#475569",
+    },
+
+    respostaDestaque: {
+      fontWeight: "700",
+      color: "#111827",
+    },
+
+    badgePagina: {
+      backgroundColor: "#DBEAFE",
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+
+    badgePaginaTexto: {
+      fontSize: 12,
+      fontWeight: "700",
+      color: "#1D4ED8",
+    },
+
+    badgeConf: {
+      backgroundColor: "#F1F5F9",
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+
+    badgeConfTexto: {
+      fontSize: 12,
+      fontWeight: "600",
+      color: "#64748B",
+    },
+
+    badgeConfBaixa: {
+      backgroundColor: "#FEF3C7",
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+
+    badgeConfBaixaTexto: {
+      fontSize: 12,
+      fontWeight: "700",
+      color: "#92400E",
     },
 
     carregarMais: {
