@@ -73,7 +73,7 @@ Fase 6 - Novos recursos
 - [ ] Plano de estudos personalizado (data da prova, tempo, dificuldades)
 
 Para avaliar (pedidos do dono, 2026-11-28)
-- [ ] Pergunta repetida sem gastar credito: antes de chamar a IA, verificar se o
+- [x] (1a versao: so perguntas DIGITADAS, texto igual ignorando maiusculas/acentos/pontuacao; resposta confirmada; PRECISA DE DEPLOY da answer-question; falta: perguntas por foto e semelhanca por embeddings) Pergunta repetida sem gastar credito: antes de chamar a IA, verificar se o
       usuario ja fez a mesma pergunta (mesma apostila/escopo). Se sim, mostrar a
       resposta salva (com pagina e fonte) e NAO consumir o limite; oferecer
       "Responder de novo" (ai sim consome). A verificar:

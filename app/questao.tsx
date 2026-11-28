@@ -45,6 +45,7 @@ type ResultadoQuestao = {
   fonte: string | null;
   pagina: number | null;
   materialId: string | null;
+  reaproveitada: boolean;
   hp12c: string | null;
   confirmadoPeloMaterial: boolean;
   questionId: string | null;
@@ -675,7 +676,7 @@ export default function QuestaoScreen() {
     };
 
   const analisarQuestao =
-    async (textoPergunta?: string) => {
+    async (textoPergunta?: string, forcarNova?: boolean) => {
       const pergunta =
         typeof textoPergunta === "string"
           ? textoPergunta.trim()
@@ -747,6 +748,9 @@ export default function QuestaoScreen() {
 
                   typedQuestion:
                     pergunta || undefined,
+
+                  forceNew:
+                    forcarNova === true ? true : undefined,
 
                   imageBase64:
                     base64 || undefined,
@@ -888,6 +892,9 @@ export default function QuestaoScreen() {
           materialId:
             data?.sourceMaterialId ??
             null,
+
+          reaproveitada:
+            data?.reused === true,
 
           hp12c:
             data?.hp12cSteps ??
@@ -1497,6 +1504,31 @@ export default function QuestaoScreen() {
 
       {resultado ? (
         <>
+          {resultado.reaproveitada ? (
+            <View style={s.avisoConfirmado}>
+              <Text style={s.avisoConfirmadoTitulo}>
+                ♻️ Você já fez esta pergunta
+              </Text>
+
+              <Text style={s.avisoConfirmadoTexto}>
+                Mostrei a resposta salva. Não gastou nenhuma questão do seu
+                plano.
+              </Text>
+
+              {perguntaEnviada ? (
+                <Pressable
+                  accessibilityRole="button"
+                  style={s.abrirPdfBotao}
+                  onPress={() => analisarQuestao(perguntaEnviada, true)}
+                >
+                  <Text style={s.abrirPdfTexto}>
+                    🔄 Responder de novo (gasta 1 questão)
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
+
           {leituraFalhou ? (
             <View style={s.avisoNaoConfirmado}>
               <Text style={s.avisoNaoConfirmadoTitulo}>

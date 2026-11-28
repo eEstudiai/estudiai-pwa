@@ -21,6 +21,7 @@ type Troca = {
   resposta: string | null;
   pagina: number | null;
   confirmado: boolean;
+  reaproveitada: boolean;
   erro: string | null;
 };
 
@@ -68,7 +69,11 @@ export default function PerguntarApostilaScreen() {
     }, [id])
   );
 
-  const perguntar = async (perguntaTexto: string, chaveExistente?: string) => {
+  const perguntar = async (
+    perguntaTexto: string,
+    chaveExistente?: string,
+    forcarNova?: boolean
+  ) => {
     const pergunta = perguntaTexto.trim();
 
     if (pergunta.length < 8 || enviando) {
@@ -87,6 +92,7 @@ export default function PerguntarApostilaScreen() {
           resposta: null,
           pagina: null,
           confirmado: false,
+          reaproveitada: false,
           erro: null,
         },
         ...atual,
@@ -94,7 +100,16 @@ export default function PerguntarApostilaScreen() {
       setTexto("");
     } else {
       setTrocas((atual) =>
-        atual.map((t) => (t.chave === chave ? { ...t, erro: null } : t))
+        atual.map((t) =>
+          t.chave === chave
+            ? {
+                ...t,
+                erro: null,
+                resposta: forcarNova ? null : t.resposta,
+                reaproveitada: forcarNova ? false : t.reaproveitada,
+              }
+            : t
+        )
       );
     }
 
@@ -111,6 +126,7 @@ export default function PerguntarApostilaScreen() {
             questionText: pergunta,
             typedQuestion: pergunta,
             materialId: id,
+            forceNew: forcarNova === true ? true : undefined,
             developmentMode: false,
           },
         }
@@ -148,6 +164,7 @@ export default function PerguntarApostilaScreen() {
         ),
         pagina: data.sourcePage ?? null,
         confirmado: data.confirmedByMaterial === true,
+        reaproveitada: data.reused === true,
         erro: null,
       });
     } catch (e) {
@@ -263,6 +280,28 @@ export default function PerguntarApostilaScreen() {
                 </View>
               ) : null}
 
+              {t.reaproveitada ? (
+                <View style={s.reaproveitada}>
+                  <Text style={s.reaproveitadaTitulo}>
+                    ♻️ Você já fez esta pergunta
+                  </Text>
+                  <Text style={s.reaproveitadaTexto}>
+                    Mostrei a resposta salva. Não gastou nenhuma questão do
+                    seu plano.
+                  </Text>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={s.botaoPequeno}
+                    disabled={enviando}
+                    onPress={() => perguntar(t.pergunta, t.chave, true)}
+                  >
+                    <Text style={s.botaoTexto}>
+                      🔄 Responder de novo (gasta 1 questão)
+                    </Text>
+                  </Pressable>
+                </View>
+              ) : null}
+
               <Text style={[s.rotulo, { marginTop: 14 }]}>RESPOSTA</Text>
               <Text style={s.resposta}>{t.resposta}</Text>
 
@@ -333,6 +372,9 @@ const s = StyleSheet.create({
   carregandoTexto: { fontSize: 13, color: "#64748B" },
   naoConfirmado: { marginTop: 12, backgroundColor: "#FEF3C7", borderRadius: 12, padding: 12 },
   naoConfirmadoTexto: { fontSize: 13, lineHeight: 19, color: "#92400E" },
+  reaproveitada: { marginTop: 12, backgroundColor: "#DCFCE7", borderRadius: 12, padding: 12 },
+  reaproveitadaTitulo: { fontSize: 14, fontWeight: "800", color: "#166534" },
+  reaproveitadaTexto: { marginTop: 4, fontSize: 13, lineHeight: 19, color: "#166534" },
   erroBox: { marginTop: 12, backgroundColor: "#FEF3C7", borderRadius: 12, padding: 14 },
   erroTitulo: { fontSize: 14, fontWeight: "800", color: "#92400E" },
   erroTexto: { marginTop: 4, fontSize: 13, lineHeight: 19, color: "#92400E" },
