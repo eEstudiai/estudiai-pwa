@@ -72,6 +72,28 @@ Fase 6 - Novos recursos
       Sei / Facil)
 - [ ] Plano de estudos personalizado (data da prova, tempo, dificuldades)
 
+Para avaliar (pedidos do dono, 2026-11-28)
+- [ ] Pergunta repetida sem gastar credito: antes de chamar a IA, verificar se o
+      usuario ja fez a mesma pergunta (mesma apostila/escopo). Se sim, mostrar a
+      resposta salva (com pagina e fonte) e NAO consumir o limite; oferecer
+      "Responder de novo" (ai sim consome). A verificar:
+      * igualdade exata do texto normalizado (minusculas, sem acento/pontuacao)
+        e/ou semelhanca por embeddings (mais caro, pega perguntas parecidas);
+      * perguntas por foto: so da para comparar depois de ler a imagem (a leitura
+        e a parte barata); comparar o texto transcrito;
+      * invalidar/ignorar respostas salvas quando a apostila for trocada ou
+        reprocessada; guardar escopo (apostila x todas);
+      * onde fica: answer-question (antes de consume_feature_usage) consultando
+        questions/answers do usuario; tela mostra aviso "Voce ja perguntou isso".
+- [ ] Biblioteca: selecionar VARIOS PDFs de uma vez. A verificar:
+      * seletor com multiplos arquivos (expo-document-picker multiple:true e
+        <input multiple> na web) e envio um a um com progresso por arquivo;
+      * respeitar o limite de apostilas do plano (Free 1 / Plus 10, conta
+        criacoes): avisar quantos cabem e enviar so ate o limite;
+      * chamar process-material para cada arquivo (sequencial, para nao estourar
+        tempo/custo) e mostrar status "Enviando 2 de 5";
+      * conferir tamanho maximo por arquivo do bucket study-materials.
+
 Futuro
 - [ ] Resumo em audio, novos formatos de material, gamificacao/conquistas
 - [ ] Cache/reutilizacao de conteudo gerado para reduzir custo da API OpenAI
