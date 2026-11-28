@@ -136,7 +136,7 @@ export default function EstudarFlashcardsScreen() {
 
   const irParaFlashcards = () =>
     todas
-      ? router.replace("/" as any)
+      ? voltar("/")
       : router.replace(`/biblioteca/flashcards/${id}` as any);
 
   const tituloDoCartao =
@@ -223,7 +223,7 @@ export default function EstudarFlashcardsScreen() {
           <Pressable
             accessibilityRole="button"
             style={s.botaoSecundario}
-            onPress={() => (todas ? router.replace("/" as any) : voltar(`/biblioteca/${id}`))}
+            onPress={() => (todas ? voltar("/") : voltar(`/biblioteca/${id}`))}
           >
             <Text style={s.botaoSecundarioTexto}>
               {todas ? "Voltar ao início" : "Voltar à apostila"}

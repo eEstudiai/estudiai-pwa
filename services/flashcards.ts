@@ -190,3 +190,136 @@ export async function titulosDasApostilas(
 
   return mapa;
 }
+
+/* ---------- Gerenciar cartoes ---------- */
+
+export type PacoteGerenciado = {
+  id: string;
+  title: string;
+  created_at: string;
+  focus_errors: boolean;
+};
+
+export type CartaoGerenciado = {
+  id: string;
+  deck_id: string;
+  front: string;
+  back: string;
+  source_page: number | null;
+  due_at: string;
+  last_reviewed_at: string | null;
+};
+
+export async function carregarParaGerenciar(materialId: string): Promise<{
+  pacotes: PacoteGerenciado[];
+  cartoes: CartaoGerenciado[];
+}> {
+  const [pacotes, cartoes] = await Promise.all([
+    supabase
+      .from("flashcard_decks")
+      .select("id, title, created_at, focus_errors")
+      .eq("material_id", materialId)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("flashcards")
+      .select("id, deck_id, front, back, source_page, due_at, last_reviewed_at")
+      .eq("material_id", materialId)
+      .order("position", { ascending: true })
+      .limit(500),
+  ]);
+
+  if (pacotes.error || cartoes.error) {
+    console.log("ERRO AO CARREGAR CARTOES:", pacotes.error ?? cartoes.error);
+  }
+
+  return {
+    pacotes: (pacotes.data ?? []) as PacoteGerenciado[],
+    cartoes: (cartoes.data ?? []) as CartaoGerenciado[],
+  };
+}
+
+/* Exclui o cartao e, se o pacote ficar vazio, exclui o pacote tambem. */
+export async function excluirCartao(cartao: {
+  id: string;
+  deck_id: string;
+}): Promise<boolean> {
+  const { error } = await supabase.from("flashcards").delete().eq("id", cartao.id);
+
+  if (error) {
+    console.log("ERRO AO EXCLUIR CARTAO:", error);
+    return false;
+  }
+
+  const { count } = await supabase
+    .from("flashcards")
+    .select("id", { count: "exact", head: true })
+    .eq("deck_id", cartao.deck_id);
+
+  if ((count ?? 0) === 0) {
+    await supabase.from("flashcard_decks").delete().eq("id", cartao.deck_id);
+  }
+
+  return true;
+}
+
+export async function excluirPacote(deckId: string): Promise<boolean> {
+  const { error } = await supabase.from("flashcard_decks").delete().eq("id", deckId);
+
+  if (error) {
+    console.log("ERRO AO EXCLUIR PACOTE:", error);
+    return false;
+  }
+
+  return true;
+}
+
+function mensagemDoMotivo(motivo: string | undefined) {
+  switch (motivo) {
+    case "invalid_text":
+      return "Confira o texto: a frente precisa de pelo menos 3 caracteres (máx. 400) e o verso de até 700.";
+    case "card_limit":
+      return "Você atingiu o limite de 2000 cartões. Exclua alguns para criar novos.";
+    case "material_not_found":
+      return "Apostila não encontrada.";
+    default:
+      return "Não foi possível salvar o cartão agora. Tente novamente.";
+  }
+}
+
+export async function editarCartao(
+  cartaoId: string,
+  frente: string,
+  verso: string
+): Promise<{ ok: boolean; mensagem?: string }> {
+  const { data, error } = await supabase.rpc("update_flashcard_text", {
+    p_card_id: cartaoId,
+    p_front: frente,
+    p_back: verso,
+  });
+
+  if (error || !data?.ok) {
+    return { ok: false, mensagem: mensagemDoMotivo(data?.reason) };
+  }
+
+  return { ok: true };
+}
+
+export async function criarCartaoManual(params: {
+  materialId: string;
+  frente: string;
+  verso: string;
+  pagina: number | null;
+}): Promise<{ ok: boolean; mensagem?: string }> {
+  const { data, error } = await supabase.rpc("create_manual_flashcard", {
+    p_material_id: params.materialId,
+    p_front: params.frente,
+    p_back: params.verso,
+    p_source_page: params.pagina,
+  });
+
+  if (error || !data?.ok) {
+    return { ok: false, mensagem: mensagemDoMotivo(data?.reason) };
+  }
+
+  return { ok: true };
+}

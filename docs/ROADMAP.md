@@ -89,8 +89,14 @@ Fase 6 - Novos recursos
       Android: servidor/SQL ja servem; telas precisam de novo build.
       Fase 2 (feita): card "Revisar hoje" no Inicio (aparece so com cartoes
       vencidos, soma todas as apostilas) -> biblioteca/flashcards/estudar/todas.
-      Fase 3: editar/excluir cartoes e pacotes, cartoes a partir de questoes
-      do Historico.
+      Fase 3 (feita): tela biblioteca/flashcards/gerenciar/[id] (editar/excluir
+      cartao e pacote, confirmacao na propria tela) e botao "Criar flashcard
+      desta questao" no Historico (pacote "Meus cartoes", sem custo de IA, limite
+      de seguranca de 2000 cartoes por conta). Excluir pacote NAO devolve o
+      limite de pacotes. PRECISA DE SQL 20261128000400_flashcard_manual.sql
+      (funcoes create_manual_flashcard e update_flashcard_text).
+      Corrigido: Home piscava "Carregando/IA indisponivel" ao voltar da revisao
+      geral (usava replace; agora volta com voltar("/")).
 - [x] generate-quiz: busca restrita a apostila escolhida (vector store e
       compartilhado entre apostilas; usa o atributo material_id como na
       answer-question). Resumo e mapa mental ainda sem esse filtro: conferir.

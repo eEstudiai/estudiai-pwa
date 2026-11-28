@@ -12,6 +12,7 @@ import {
 import { avisar } from "../../services/avisos";
 import { voltar } from "../../services/navegacao";
 import ImagemAjustada from "../../components/ImagemAjustada";
+import CriarFlashcardManual from "../../components/CriarFlashcardManual";
 import { abrirApostilaNaPagina, nomeAmigavelApostila } from "../../services/pdf";
 
 import {
@@ -786,6 +787,19 @@ export default function HistoricoDetalhe() {
                 </Pressable>
               ) : null}
             </View>
+          ) : null}
+
+          {resposta.source_material_id ? (
+            <CriarFlashcardManual
+              materialId={resposta.source_material_id}
+              frenteInicial={(questao?.question_text ?? "").trim()}
+              versoInicial={`${
+                resposta.alternative
+                  ? `Alternativa ${resposta.alternative}. `
+                  : ""
+              }${limparMarkdown(resposta.answer ?? "")}`.trim()}
+              pagina={resposta.source_page}
+            />
           ) : null}
 
           {resposta.hp12c_steps ? (

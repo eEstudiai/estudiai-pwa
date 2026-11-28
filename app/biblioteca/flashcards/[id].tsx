@@ -216,6 +216,16 @@ export default function FlashcardsApostilaScreen() {
                   : "Nada para revisar hoje 🎉"}
               </Text>
             </Pressable>
+
+            <Pressable
+              accessibilityRole="button"
+              style={s.botaoSecundario}
+              onPress={() =>
+                router.push(`/biblioteca/flashcards/gerenciar/${id}` as any)
+              }
+            >
+              <Text style={s.botaoSecundarioTexto}>✏️ Gerenciar cartões</Text>
+            </Pressable>
           </>
         )}
       </View>
