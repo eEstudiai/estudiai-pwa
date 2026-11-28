@@ -89,6 +89,68 @@ export default function SimuladoMaterialScreen() {
   const [focoErros, setFocoErros] =
     useState(foco === "1");
 
+  const [assuntos, setAssuntos] = useState<
+    { name: string; pages: string }[] | null
+  >(null);
+  const [assuntosAbertos, setAssuntosAbertos] = useState(false);
+  const [carregandoAssuntos, setCarregandoAssuntos] = useState(false);
+  const [escolhidos, setEscolhidos] = useState<string[]>([]);
+
+  async function abrirAssuntos() {
+    if (assuntosAbertos) {
+      setAssuntosAbertos(false);
+      return;
+    }
+
+    setAssuntosAbertos(true);
+
+    if (assuntos || !material) return;
+
+    try {
+      setCarregandoAssuntos(true);
+
+      const { data, error } = await supabase.functions.invoke(
+        "list-material-topics",
+        { body: { materialId: material.id } }
+      );
+
+      if (error || !data?.ok || !Array.isArray(data.topics)) {
+        avisar(
+          "Assuntos indisponíveis",
+          data?.error ||
+            "Não foi possível listar os assuntos agora. Você pode gerar o simulado geral."
+        );
+        setAssuntosAbertos(false);
+        return;
+      }
+
+      setAssuntos(data.topics);
+    } catch {
+      avisar(
+        "Assuntos indisponíveis",
+        "Sem conexão com o servidor. Tente de novo."
+      );
+      setAssuntosAbertos(false);
+    } finally {
+      setCarregandoAssuntos(false);
+    }
+  }
+
+  function alternarAssunto(nome: string) {
+    setEscolhidos((atual) => {
+      if (atual.includes(nome)) {
+        return atual.filter((a) => a !== nome);
+      }
+
+      if (atual.length >= 10) {
+        avisar("Limite de assuntos", "Escolha até 10 assuntos por simulado.");
+        return atual;
+      }
+
+      return [...atual, nome];
+    });
+  }
+
   const [
     carregando,
     setCarregando,
@@ -346,6 +408,9 @@ export default function SimuladoMaterialScreen() {
 
                 focusErrors:
                   focoErros,
+
+                topics:
+                  escolhidos,
               },
             }
           );
@@ -734,6 +799,63 @@ export default function SimuladoMaterialScreen() {
           apostila. Sem erros registrados, o simulado sai geral.
         </Text>
       </Pressable>
+
+      <View style={styles.assuntosCard}>
+        <Pressable onPress={() => void abrirAssuntos()}>
+          <Text style={styles.focoTitulo}>
+            📚 Escolher assuntos{" "}
+            {escolhidos.length > 0 ? `(${escolhidos.length})` : "(opcional)"}
+          </Text>
+
+          <Text style={styles.focoDescricao}>
+            {escolhidos.length > 0
+              ? "As questões serão só sobre os assuntos marcados."
+              : "Sem escolha, o simulado cobre a apostila toda."}
+          </Text>
+        </Pressable>
+
+        {assuntosAbertos ? (
+          carregandoAssuntos ? (
+            <Text style={styles.assuntosAviso}>
+              Listando os assuntos da apostila... (só na primeira vez)
+            </Text>
+          ) : (
+            <View style={styles.assuntosLista}>
+              {(assuntos ?? []).map((assunto) => {
+                const ativo = escolhidos.includes(assunto.name);
+
+                return (
+                  <Pressable
+                    key={assunto.name}
+                    style={[
+                      styles.assuntoChip,
+                      ativo && styles.assuntoChipAtivo,
+                    ]}
+                    onPress={() => alternarAssunto(assunto.name)}
+                  >
+                    <Text
+                      style={[
+                        styles.assuntoTexto,
+                        ativo && styles.assuntoTextoAtivo,
+                      ]}
+                    >
+                      {ativo ? "✓ " : ""}
+                      {assunto.name}
+                      {assunto.pages ? ` · p. ${assunto.pages}` : ""}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+
+              {escolhidos.length > 0 ? (
+                <Pressable onPress={() => setEscolhidos([])}>
+                  <Text style={styles.assuntosLimpar}>Limpar seleção</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          )
+        ) : null}
+      </View>
 
       <View
         style={
@@ -1295,6 +1417,57 @@ const styles =
       borderColor: "#D6DEEB",
       padding: 14,
       marginBottom: 14,
+    },
+
+    assuntosCard: {
+      backgroundColor: "#FFFFFF",
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: "#D6DEEB",
+      padding: 14,
+      marginBottom: 14,
+    },
+
+    assuntosAviso: {
+      marginTop: 10,
+      fontSize: 13,
+      color: "#64748B",
+    },
+
+    assuntosLista: {
+      marginTop: 12,
+      gap: 8,
+    },
+
+    assuntoChip: {
+      borderWidth: 1,
+      borderColor: "#D6DEEB",
+      borderRadius: 12,
+      paddingVertical: 10,
+      paddingHorizontal: 12,
+      backgroundColor: "#F8FAFC",
+    },
+
+    assuntoChipAtivo: {
+      borderColor: "#1D4ED8",
+      backgroundColor: "#EFF6FF",
+    },
+
+    assuntoTexto: {
+      fontSize: 14,
+      color: "#334155",
+      fontWeight: "600",
+    },
+
+    assuntoTextoAtivo: {
+      color: "#1D4ED8",
+    },
+
+    assuntosLimpar: {
+      marginTop: 4,
+      fontSize: 13,
+      fontWeight: "700",
+      color: "#1D4ED8",
     },
 
     focoCardAtivo: {

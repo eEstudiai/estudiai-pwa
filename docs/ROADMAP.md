@@ -40,7 +40,7 @@ Fase 3 - Simulado
       [x] dificuldade (misto/facil/media/dificil) e foco nos meus erros
           (generate-quiz usa difficulty e focusErrors; PRECISA DE DEPLOY)
       [x] cronometro ao responder (pode esconder) e tempo total/media no resultado (so tela; tempo nao e salvo no banco)
-      [ ] escolher assuntos da apostila
+      [x] escolher assuntos da apostila (2026-11-28): botao "Escolher assuntos" na tela do simulado; a IA lista os assuntos uma vez (funcao list-material-topics, guardados em material_topics, nao gasta limite) e o aluno marca ate 10; generate-quiz recebe topics. PRECISA DE: SQL 20261128000500_material_topics.sql e deploy de list-material-topics e generate-quiz. Android: tela nova, precisa de build.
 - [x] (servidor: generate-quiz passa as ultimas 80 perguntas da apostila e pede questoes novas; PRECISA DE DEPLOY) Simulados sem repeticao excessiva (evitar perguntas ja usadas; ampliar
       cobertura dos assuntos da apostila)
 
