@@ -87,8 +87,10 @@ Fase 6 - Novos recursos
       20261128000300_flashcard_limits.sql, deploy de generate-flashcards
       e generate-quiz (filtro por apostila).
       Android: servidor/SQL ja servem; telas precisam de novo build.
-      Fase 2: card "Revisar hoje (N)" no Inicio; Fase 3: editar/excluir
-      cartoes e pacotes, cartoes a partir de questoes do Historico.
+      Fase 2 (feita): card "Revisar hoje" no Inicio (aparece so com cartoes
+      vencidos, soma todas as apostilas) -> biblioteca/flashcards/estudar/todas.
+      Fase 3: editar/excluir cartoes e pacotes, cartoes a partir de questoes
+      do Historico.
 - [x] generate-quiz: busca restrita a apostila escolhida (vector store e
       compartilhado entre apostilas; usa o atributo material_id como na
       answer-question). Resumo e mapa mental ainda sem esse filtro: conferir.

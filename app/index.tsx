@@ -27,6 +27,8 @@ import { supabase } from "../services/supabase";
 
 import ConnectionStatus from "../components/ConnectionStatus";
 
+import { totalParaRevisarHoje } from "../services/flashcards";
+
 export default function Home() {
   const [count, setCount] =
     useState(0);
@@ -312,6 +314,25 @@ export default function Home() {
   // atualiza em segundo plano.
   const primeiraCarga = useRef(true);
 
+  const [cartoesHoje, setCartoesHoje] =
+    useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      let ativo = true;
+
+      totalParaRevisarHoje().then((total) => {
+        if (ativo) {
+          setCartoesHoje(total);
+        }
+      });
+
+      return () => {
+        ativo = false;
+      };
+    }, [])
+  );
+
   useFocusEffect(
     useCallback(() => {
       if (primeiraCarga.current) {
@@ -434,6 +455,36 @@ export default function Home() {
           </Text>
         </View>
 
+        {cartoesHoje > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            style={s.revisaoCard}
+            onPress={() =>
+              router.push(
+                "/biblioteca/flashcards/estudar/todas" as any
+              )
+            }
+          >
+            <Text style={s.revisaoIcone}>🃏</Text>
+
+            <View style={s.revisaoTextos}>
+              <Text style={s.revisaoTitulo}>
+                Revisar hoje
+              </Text>
+
+              <Text style={s.revisaoDescricao}>
+                {cartoesHoje === 1
+                  ? "1 cartão espera por você"
+                  : `${cartoesHoje} cartões esperam por você`}
+              </Text>
+            </View>
+
+            <Text style={s.revisaoBotao}>
+              Revisar ›
+            </Text>
+          </Pressable>
+        ) : null}
+
         <Text style={s.secaoTitulo}>
           Acesso rápido
         </Text>
@@ -553,6 +604,44 @@ export default function Home() {
 }
 
 const s = StyleSheet.create({
+  revisaoCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#BFD3F5",
+    padding: 16,
+    marginTop: 16,
+  },
+
+  revisaoIcone: {
+    fontSize: 28,
+  },
+
+  revisaoTextos: {
+    flex: 1,
+  },
+
+  revisaoTitulo: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#0B1F4B",
+  },
+
+  revisaoDescricao: {
+    marginTop: 2,
+    fontSize: 13,
+    color: "#64748B",
+  },
+
+  revisaoBotao: {
+    fontSize: 14,
+    fontWeight: "800",
+    color: "#1D4ED8",
+  },
+
   tela: {
     flex: 1,
     backgroundColor: "#F3F7FC",

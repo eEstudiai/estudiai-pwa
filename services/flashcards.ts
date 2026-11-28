@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 export type Cartao = {
   id: string;
   deck_id: string;
+  material_id: string;
   front: string;
   back: string;
   source_page: number | null;
@@ -88,17 +89,25 @@ export async function salvarRevisao(
   return !error;
 }
 
+/*
+  materialId = null revisa os cartoes vencidos de todas as apostilas.
+*/
 export async function carregarCartoesParaRevisar(
-  materialId: string,
+  materialId: string | null,
   limite = 30
 ): Promise<Cartao[]> {
-  const { data, error } = await supabase
+  let consulta = supabase
     .from("flashcards")
     .select(
-      "id, deck_id, front, back, source_page, interval_days, reps, lapses, due_at"
+      "id, deck_id, material_id, front, back, source_page, interval_days, reps, lapses, due_at"
     )
-    .eq("material_id", materialId)
-    .lte("due_at", new Date().toISOString())
+    .lte("due_at", new Date().toISOString());
+
+  if (materialId) {
+    consulta = consulta.eq("material_id", materialId);
+  }
+
+  const { data, error } = await consulta
     .order("due_at", { ascending: true })
     .limit(limite);
 
@@ -143,4 +152,41 @@ export async function resumoCartoes(
     paraRevisar: vencidos.count ?? 0,
     novos: novos.count ?? 0,
   };
+}
+
+export async function totalParaRevisarHoje(): Promise<number> {
+  const { count, error } = await supabase
+    .from("flashcards")
+    .select("id", { count: "exact", head: true })
+    .lte("due_at", new Date().toISOString());
+
+  if (error) {
+    console.log("ERRO AO CONTAR FLASHCARDS DE HOJE:", error);
+    return 0;
+  }
+
+  return count ?? 0;
+}
+
+export async function titulosDasApostilas(
+  ids: string[]
+): Promise<Record<string, string>> {
+  const unicos = [...new Set(ids)];
+
+  if (unicos.length === 0) {
+    return {};
+  }
+
+  const { data } = await supabase
+    .from("materials")
+    .select("id, title")
+    .in("id", unicos);
+
+  const mapa: Record<string, string> = {};
+
+  (data ?? []).forEach((m: any) => {
+    mapa[m.id] = m.title ?? "";
+  });
+
+  return mapa;
 }

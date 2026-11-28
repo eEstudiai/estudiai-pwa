@@ -20,6 +20,7 @@ import {
   carregarCartoesParaRevisar,
   salvarRevisao,
   textoIntervalo,
+  titulosDasApostilas,
 } from "../../../../services/flashcards";
 
 type CartaoSessao = Cartao & { repetido?: boolean };
@@ -34,7 +35,11 @@ const NOTAS: { nota: Nota; rotulo: string; cor: string }[] = [
 export default function EstudarFlashcardsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
+  // id "todas" = revisao de hoje com os cartoes de todas as apostilas.
+  const todas = id === "todas";
+
   const [titulo, setTitulo] = useState("");
+  const [titulos, setTitulos] = useState<Record<string, string>>({});
   const [carregando, setCarregando] = useState(true);
   const [fila, setFila] = useState<CartaoSessao[]>([]);
   const [total, setTotal] = useState(0);
@@ -55,16 +60,28 @@ export default function EstudarFlashcardsScreen() {
       (async () => {
         setCarregando(true);
 
-        const [{ data: material }, cartoes] = await Promise.all([
-          supabase.from("materials").select("title").eq("id", id).maybeSingle(),
-          carregarCartoesParaRevisar(String(id), 30),
+        const [material, cartoes] = await Promise.all([
+          todas
+            ? Promise.resolve(null)
+            : supabase
+                .from("materials")
+                .select("title")
+                .eq("id", id)
+                .maybeSingle()
+                .then((r) => r.data),
+          carregarCartoesParaRevisar(todas ? null : String(id), 30),
         ]);
+
+        const mapa = await titulosDasApostilas(
+          cartoes.map((c) => c.material_id)
+        );
 
         if (!ativo) {
           return;
         }
 
         setTitulo(material?.title ?? "");
+        setTitulos(mapa);
         setFila(cartoes);
         setTotal(cartoes.length);
         setFeitos(0);
@@ -76,7 +93,7 @@ export default function EstudarFlashcardsScreen() {
       return () => {
         ativo = false;
       };
-    }, [id])
+    }, [id, todas])
   );
 
   const atual = fila[0] ?? null;
@@ -118,9 +135,16 @@ export default function EstudarFlashcardsScreen() {
   };
 
   const irParaFlashcards = () =>
-    router.replace(`/biblioteca/flashcards/${id}` as any);
+    todas
+      ? router.replace("/" as any)
+      : router.replace(`/biblioteca/flashcards/${id}` as any);
 
-  const nomeApostila = titulo ? nomeAmigavelApostila(titulo) : "Apostila";
+  const tituloDoCartao =
+    todas && atual ? titulos[atual.material_id] ?? "" : titulo;
+
+  const nomeApostila = tituloDoCartao
+    ? nomeAmigavelApostila(tituloDoCartao)
+    : "Apostila";
 
   if (carregando) {
     return (
@@ -151,7 +175,9 @@ export default function EstudarFlashcardsScreen() {
             style={s.botao}
             onPress={irParaFlashcards}
           >
-            <Text style={s.botaoTexto}>Ir para os flashcards</Text>
+            <Text style={s.botaoTexto}>
+              {todas ? "Voltar ao início" : "Ir para os flashcards"}
+            </Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -197,9 +223,11 @@ export default function EstudarFlashcardsScreen() {
           <Pressable
             accessibilityRole="button"
             style={s.botaoSecundario}
-            onPress={() => voltar(`/biblioteca/${id}`)}
+            onPress={() => (todas ? router.replace("/" as any) : voltar(`/biblioteca/${id}`))}
           >
-            <Text style={s.botaoSecundarioTexto}>Voltar à apostila</Text>
+            <Text style={s.botaoSecundarioTexto}>
+              {todas ? "Voltar ao início" : "Voltar à apostila"}
+            </Text>
           </Pressable>
         </View>
       </ScrollView>
