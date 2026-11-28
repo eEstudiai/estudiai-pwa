@@ -36,6 +36,8 @@ type Resposta = {
   created_at: string;
 };
 
+const TAMANHO_PAGINA = 15;
+
 type QuestaoHistorico = {
   id: string;
   question_text: string | null;
@@ -58,39 +60,167 @@ export default function Historico() {
   const [erroConexao, setErroConexao] =
     useState(false);
 
-  const gerarUrlImagem = async (
-    imagePath: string | null
+  const [total, setTotal] = useState(0);
+
+  const quantidadeCarregada = useRef(0);
+
+  const [carregandoMais, setCarregandoMais] =
+    useState(false);
+
+  /*
+    Uma unica chamada gera as URLs de todas as imagens da pagina
+    (antes era uma chamada por questao).
+  */
+  const gerarUrlsImagens = async (
+    caminhos: string[]
   ) => {
-    if (!imagePath) {
-      return null;
+    const mapa: Record<string, string> = {};
+
+    if (caminhos.length === 0) {
+      return mapa;
     }
 
     try {
       const { data, error } =
         await supabase.storage
           .from("question-images")
-          .createSignedUrl(
-            imagePath,
+          .createSignedUrls(
+            caminhos,
             60 * 60
           );
 
       if (error) {
         console.log(
-          "ERRO AO GERAR URL DA IMAGEM:",
+          "ERRO AO GERAR URLS DAS IMAGENS:",
           error
         );
 
-        return null;
+        return mapa;
       }
 
-      return data?.signedUrl || null;
+      for (const item of data || []) {
+        if (item.path && item.signedUrl) {
+          mapa[item.path] = item.signedUrl;
+        }
+      }
     } catch (error) {
       console.log(
-        "ERRO INESPERADO NA IMAGEM:",
+        "ERRO INESPERADO NAS IMAGENS:",
         error
       );
+    }
 
-      return null;
+    return mapa;
+  };
+
+  /*
+    Busca uma pagina do historico. "answers!inner" ja descarta as
+    tentativas sem resposta e faz o contador (total) bater.
+  */
+  const buscarPagina = async (
+    userId: string,
+    inicio: number,
+    quantidade: number = TAMANHO_PAGINA
+  ) => {
+    const {
+      data,
+      error,
+      count,
+    } = await supabase
+      .from("questions")
+      .select(
+        `
+          id,
+          question_text,
+          image_path,
+          created_at,
+          answers!inner (
+            answer,
+            confidence,
+            source_page,
+            hp12c_steps,
+            created_at
+          )
+        `,
+        { count: "exact" }
+      )
+      .eq("user_id", userId)
+      .order("created_at", {
+        ascending: false,
+      })
+      .range(inicio, inicio + quantidade - 1);
+
+    if (error) {
+      throw error;
+    }
+
+    const questoes =
+      (data as QuestaoHistorico[]) || [];
+
+    const urls = await gerarUrlsImagens(
+      questoes
+        .map((q) => q.image_path)
+        .filter((c): c is string => !!c)
+    );
+
+    return {
+      itens: questoes.map((q) => ({
+        ...q,
+        image_url: q.image_path
+          ? urls[q.image_path] || null
+          : null,
+      })),
+      total: count ?? questoes.length,
+    };
+  };
+
+  const carregarMais = async () => {
+    if (
+      carregandoMais ||
+      carregando ||
+      items.length >= total
+    ) {
+      return;
+    }
+
+    try {
+      setCarregandoMais(true);
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        return;
+      }
+
+      const pagina = await buscarPagina(
+        user.id,
+        items.length
+      );
+
+      setItems((atual) => {
+        const ids = new Set(
+          atual.map((q) => q.id)
+        );
+
+        return [
+          ...atual,
+          ...pagina.itens.filter(
+            (q) => !ids.has(q.id)
+          ),
+        ];
+      });
+
+      setTotal(pagina.total);
+      quantidadeCarregada.current += pagina.itens.length;
+    } catch (error) {
+      console.log(
+        "ERRO AO CARREGAR MAIS:",
+        error
+      );
+    } finally {
+      setCarregandoMais(false);
     }
   };
 
@@ -127,36 +257,23 @@ export default function Historico() {
           return;
         }
 
-        const {
-          data,
-          error,
-        } = await supabase
-          .from("questions")
-          .select(`
-            id,
-            question_text,
-            image_path,
-            created_at,
-            answers (
-              answer,
-              confidence,
-              source_page,
-              hp12c_steps,
-              created_at
-            )
-          `)
-          .eq(
-            "user_id",
-            user.id
-          )
-          .order(
-            "created_at",
-            {
-              ascending: false,
-            }
-          );
+        let pagina;
 
-        if (error) {
+        try {
+          // Ao voltar de outra tela, recarrega o mesmo tanto que ja
+          // estava na lista (sem perder a posicao de rolagem).
+          pagina = await buscarPagina(
+            user.id,
+            0,
+            Math.min(
+              Math.max(
+                quantidadeCarregada.current,
+                TAMANHO_PAGINA
+              ),
+              100
+            )
+          );
+        } catch (error) {
           console.log(
             "ERRO AO CARREGAR HISTÓRICO:",
             error
@@ -164,42 +281,14 @@ export default function Historico() {
 
           setErroConexao(true);
           setItems([]);
+          setTotal(0);
 
           return;
         }
 
-        /*
-          Tentativas que falharam (sem resposta salva) nao aparecem
-          no Historico nem entram na contagem.
-        */
-        const questoes =
-          ((data as QuestaoHistorico[]) ||
-            []).filter(
-            (questao) =>
-              Array.isArray(questao.answers) &&
-              questao.answers.length > 0
-          );
-
-        const questoesComImagem =
-          await Promise.all(
-            questoes.map(
-              async (questao) => {
-                const imageUrl =
-                  await gerarUrlImagem(
-                    questao.image_path
-                  );
-
-                return {
-                  ...questao,
-                  image_url: imageUrl,
-                };
-              }
-            )
-          );
-
-        setItems(
-          questoesComImagem
-        );
+        setItems(pagina.itens);
+        setTotal(pagina.total);
+        quantidadeCarregada.current = pagina.itens.length;
 
         setErroConexao(false);
       } catch (error) {
@@ -415,7 +504,7 @@ export default function Historico() {
                       s.resumoNumero
                     }
                   >
-                    {items.length}
+                    {total}
                   </Text>
 
                   <Text
@@ -423,7 +512,7 @@ export default function Historico() {
                       s.resumoTexto
                     }
                   >
-                    {items.length === 1
+                    {total === 1
                       ? "questão registrada"
                       : "questões registradas"}
                   </Text>
@@ -568,6 +657,27 @@ export default function Historico() {
                 </Pressable>
               </View>
             )
+          ) : undefined
+        }
+        onEndReached={carregarMais}
+        onEndReachedThreshold={0.5}
+        ListFooterComponent={
+          items.length > 0 &&
+          items.length < total ? (
+            <Pressable
+              onPress={carregarMais}
+              disabled={carregandoMais}
+              style={s.carregarMais}
+            >
+              {carregandoMais ? (
+                <ActivityIndicator color="#1D4ED8" />
+              ) : (
+                <Text style={s.carregarMaisTexto}>
+                  Carregar mais ({total - items.length}{" "}
+                  restantes)
+                </Text>
+              )}
+            </Pressable>
           ) : undefined
         }
         renderItem={({ item }) => {
@@ -794,6 +904,24 @@ const s =
     tela: {
       flex: 1,
       backgroundColor: "#F3F7FC",
+    },
+
+    carregarMais: {
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: 14,
+      marginTop: 4,
+      marginBottom: 24,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: "#D6DEEB",
+      backgroundColor: "#FFFFFF",
+    },
+
+    carregarMaisTexto: {
+      fontSize: 14,
+      fontWeight: "700",
+      color: "#1D4ED8",
     },
 
     lista: {
