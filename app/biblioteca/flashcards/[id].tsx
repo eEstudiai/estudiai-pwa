@@ -36,18 +36,26 @@ export default function FlashcardsApostilaScreen() {
   const [gerando, setGerando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [uso, setUso] = useState<UsoFlashcards | null>(null);
+  const [usoPronto, setUsoPronto] = useState(false);
 
   const carregarUso = useCallback(async () => {
-    const { data } = await supabase.rpc("get_my_flashcard_usage");
+    try {
+      const { data } = await supabase.rpc("get_my_flashcard_usage");
 
-    if (data?.ok) {
-      setUso({
-        plan: String(data.plan),
-        used: Number(data.used ?? 0),
-        limit: Number(data.limit ?? 0),
-        remaining: Number(data.remaining ?? 0),
-        maxCards: Number(data.max_cards ?? 10),
-      });
+      if (data?.ok) {
+        setUso({
+          plan: String(data.plan),
+          used: Number(data.used ?? 0),
+          limit: Number(data.limit ?? 0),
+          remaining: Number(data.remaining ?? 0),
+          maxCards: Number(data.max_cards ?? 10),
+        });
+      }
+    } catch (e) {
+      console.log("ERRO AO CARREGAR USO DE FLASHCARDS:", e);
+    } finally {
+      // Mesmo se falhar, libera: o servidor valida o limite de qualquer forma.
+      setUsoPronto(true);
     }
   }, []);
 
@@ -85,11 +93,12 @@ export default function FlashcardsApostilaScreen() {
   );
 
   const semPacotes = uso !== null && uso.remaining <= 0;
+  const aguardandoUso = !usoPronto;
 
   const estudar = () => router.push(`/biblioteca/flashcards/estudar/${id}` as any);
 
   const criar = async () => {
-    if (gerando || semPacotes) {
+    if (gerando || semPacotes || aguardandoUso) {
       return;
     }
 
@@ -221,6 +230,7 @@ export default function FlashcardsApostilaScreen() {
         <View style={s.quantidades}>
           {QUANTIDADES.map((q) => {
             const bloqueado = uso !== null && q > uso.maxCards;
+            const emEspera = !usoPronto && q > 10;
 
             return (
               <Pressable
@@ -229,9 +239,13 @@ export default function FlashcardsApostilaScreen() {
                 style={[
                   s.chip,
                   quantidade === q && s.chipAtivo,
-                  bloqueado && s.chipBloqueado,
+                  (bloqueado || emEspera) && s.chipBloqueado,
                 ]}
                 onPress={() => {
+                  if (emEspera) {
+                    return;
+                  }
+
                   if (bloqueado) {
                     avisar(
                       "Disponível no Plus",
@@ -270,12 +284,19 @@ export default function FlashcardsApostilaScreen() {
 
         <Pressable
           accessibilityRole="button"
-          disabled={gerando || !pronta || semPacotes}
-          style={[s.botao, (gerando || !pronta || semPacotes) && s.botaoOff]}
+          disabled={gerando || !pronta || semPacotes || aguardandoUso}
+          style={[
+            s.botao,
+            (gerando || !pronta || semPacotes || aguardandoUso) && s.botaoOff,
+          ]}
           onPress={criar}
         >
           <Text style={s.botaoTexto}>
-            {gerando ? "Criando cartões..." : "✨ Criar cartões"}
+            {gerando
+              ? "Criando cartões..."
+              : aguardandoUso
+              ? "Carregando seu plano..."
+              : "✨ Criar cartões"}
           </Text>
         </Pressable>
 
