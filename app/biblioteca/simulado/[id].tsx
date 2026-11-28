@@ -410,7 +410,12 @@ export default function SimuladoMaterialScreen() {
                   focoErros,
 
                 topics:
-                  escolhidos,
+                  escolhidos.map((nome) => {
+                    const item = assuntos?.find((x) => x.name === nome);
+                    return item?.pages
+                      ? `${nome} (páginas ${item.pages})`
+                      : nome;
+                  }),
               },
             }
           );
