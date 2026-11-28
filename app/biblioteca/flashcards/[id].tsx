@@ -15,7 +15,15 @@ import { voltar } from "../../../services/navegacao";
 import { nomeAmigavelApostila } from "../../../services/pdf";
 import { resumoCartoes, ResumoCartoes } from "../../../services/flashcards";
 
-const QUANTIDADES = [10, 20];
+const QUANTIDADES = [10, 20, 30];
+
+type UsoFlashcards = {
+  plan: string;
+  used: number;
+  limit: number;
+  remaining: number;
+  maxCards: number;
+};
 
 export default function FlashcardsApostilaScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -27,6 +35,21 @@ export default function FlashcardsApostilaScreen() {
   const [focoErros, setFocoErros] = useState(false);
   const [gerando, setGerando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [uso, setUso] = useState<UsoFlashcards | null>(null);
+
+  const carregarUso = useCallback(async () => {
+    const { data } = await supabase.rpc("get_my_flashcard_usage");
+
+    if (data?.ok) {
+      setUso({
+        plan: String(data.plan),
+        used: Number(data.used ?? 0),
+        limit: Number(data.limit ?? 0),
+        remaining: Number(data.remaining ?? 0),
+        maxCards: Number(data.max_cards ?? 10),
+      });
+    }
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -49,18 +72,24 @@ export default function FlashcardsApostilaScreen() {
         if (ativo) {
           setResumo(dados);
         }
+
+        if (ativo) {
+          await carregarUso();
+        }
       })();
 
       return () => {
         ativo = false;
       };
-    }, [id])
+    }, [id, carregarUso])
   );
+
+  const semPacotes = uso !== null && uso.remaining <= 0;
 
   const estudar = () => router.push(`/biblioteca/flashcards/estudar/${id}` as any);
 
   const criar = async () => {
-    if (gerando) {
+    if (gerando || semPacotes) {
       return;
     }
 
@@ -110,6 +139,7 @@ export default function FlashcardsApostilaScreen() {
         );
       }
 
+      carregarUso();
       router.push(`/biblioteca/flashcards/estudar/${id}` as any);
     } catch (e) {
       console.log("ERRO AO CRIAR FLASHCARDS:", e);
@@ -189,18 +219,39 @@ export default function FlashcardsApostilaScreen() {
         </Text>
 
         <View style={s.quantidades}>
-          {QUANTIDADES.map((q) => (
-            <Pressable
-              key={q}
-              accessibilityRole="button"
-              style={[s.chip, quantidade === q && s.chipAtivo]}
-              onPress={() => setQuantidade(q)}
-            >
-              <Text style={[s.chipTexto, quantidade === q && s.chipTextoAtivo]}>
-                {q} cartões
-              </Text>
-            </Pressable>
-          ))}
+          {QUANTIDADES.map((q) => {
+            const bloqueado = uso !== null && q > uso.maxCards;
+
+            return (
+              <Pressable
+                key={q}
+                accessibilityRole="button"
+                style={[
+                  s.chip,
+                  quantidade === q && s.chipAtivo,
+                  bloqueado && s.chipBloqueado,
+                ]}
+                onPress={() => {
+                  if (bloqueado) {
+                    avisar(
+                      "Disponível no Plus",
+                      `Pacotes de ${q} cartões são exclusivos do plano Plus.`
+                    );
+                    return;
+                  }
+
+                  setQuantidade(q);
+                }}
+              >
+                <Text
+                  style={[s.chipTexto, quantidade === q && s.chipTextoAtivo]}
+                >
+                  {bloqueado ? "🔒 " : ""}
+                  {q} cartões
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
 
         <Pressable
@@ -219,8 +270,8 @@ export default function FlashcardsApostilaScreen() {
 
         <Pressable
           accessibilityRole="button"
-          disabled={gerando || !pronta}
-          style={[s.botao, (gerando || !pronta) && s.botaoOff]}
+          disabled={gerando || !pronta || semPacotes}
+          style={[s.botao, (gerando || !pronta || semPacotes) && s.botaoOff]}
           onPress={criar}
         >
           <Text style={s.botaoTexto}>
@@ -230,12 +281,25 @@ export default function FlashcardsApostilaScreen() {
 
         {gerando ? (
           <Text style={s.aviso}>Isso pode levar até 1 minuto.</Text>
-        ) : (
+        ) : uso ? (
           <Text style={s.aviso}>
-            Cada pacote conta como 1 uso do seu plano. Estudar e revisar não
-            gastam nada.
+            Pacotes usados: {uso.used} de {uso.limit}
+            {uso.plan === "free" ? " (acesso gratuito)" : " neste período"}.
+            Estudar e revisar não gastam nada.
           </Text>
+        ) : (
+          <Text style={s.aviso}>Estudar e revisar não gastam nada.</Text>
         )}
+
+        {semPacotes && uso?.plan === "free" ? (
+          <Pressable
+            accessibilityRole="button"
+            style={s.botaoSecundario}
+            onPress={() => router.push("/plus" as any)}
+          >
+            <Text style={s.botaoSecundarioTexto}>⭐ Conhecer o Plus</Text>
+          </Pressable>
+        ) : null}
 
         {!pronta ? (
           <Text style={s.avisoErro}>
@@ -293,6 +357,9 @@ const s = StyleSheet.create({
   chipAtivo: { backgroundColor: "#1D4ED8", borderColor: "#1D4ED8" },
   chipTexto: { fontSize: 14, fontWeight: "800", color: "#0B1F4B" },
   chipTextoAtivo: { color: "#FFFFFF" },
+  chipBloqueado: { opacity: 0.5 },
+  botaoSecundario: { marginTop: 12, borderRadius: 14, paddingVertical: 13, alignItems: "center", borderWidth: 1, borderColor: "#1D4ED8" },
+  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
   foco: {
     backgroundColor: "#FFFFFF",
     borderRadius: 14,

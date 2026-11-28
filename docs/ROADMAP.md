@@ -75,9 +75,17 @@ Fase 6 - Novos recursos
       proxima data, resumo final). Cartao mostra so a referencia em texto
       (apostila + pagina), sem botao de PDF. Agendamento no app
       (services/flashcards.ts): errei=amanha, dificil=2d, bom=4d e dobra,
-      facil=7d e x2,8. Pacote conta como 1 uso do tipo "quiz".
-      PRECISA DE: SQL supabase/migrations/20261128000200_flashcards.sql e
-      deploy de generate-flashcards (nova) e generate-quiz (filtro por apostila).
+      facil=7d e x2,8.
+      LIMITES (aprovados 2026-11-28): Gratuito 1 pacote de 10 cartoes; Plus 20
+      pacotes por periodo, ate 30 cartoes (10/20/30). Contador proprio, separado
+      do simulado: tabela flashcard_usage + plan_limits.flashcard_pack_limit /
+      flashcard_max_cards; funcoes consume/complete/refund_flashcard_usage e
+      get_my_flashcard_usage (SQL 20261128000300_flashcard_limits.sql). Custo
+      estimado ~US$0,01-0,03 por pacote (gpt-5.6-luna) - conferir no painel da OpenAI.
+      Pendente: mostrar o uso de flashcards na tela do Plus (hoje so na tela dos cartoes).
+      PRECISA DE: SQL 20261128000200_flashcards.sql (rodado) e
+      20261128000300_flashcard_limits.sql, deploy de generate-flashcards
+      e generate-quiz (filtro por apostila).
       Android: servidor/SQL ja servem; telas precisam de novo build.
       Fase 2: card "Revisar hoje (N)" no Inicio; Fase 3: editar/excluir
       cartoes e pacotes, cartoes a partir de questoes do Historico.
