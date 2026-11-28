@@ -13,6 +13,7 @@ import { supabase } from "../../../../services/supabase";
 import { avisar } from "../../../../services/avisos";
 import { voltar } from "../../../../services/navegacao";
 import { nomeAmigavelApostila } from "../../../../services/pdf";
+import CartaVirando from "../../../../components/CartaVirando";
 import {
   Cartao,
   Nota,
@@ -252,17 +253,21 @@ export default function EstudarFlashcardsScreen() {
         <View style={[s.barraPreenchida, { width: `${progresso * 100}%` }]} />
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        style={s.cartao}
-        onPress={() => setVirado(true)}
-        disabled={virado}
-      >
-        <Text style={s.lado}>{virado ? "RESPOSTA" : "PERGUNTA"}</Text>
-        <Text style={s.frente}>{atual.front}</Text>
-
-        {virado ? (
+      <CartaVirando
+        key={`${atual.id}-${atual.repetido ? "r" : "n"}`}
+        virado={virado}
+        onVirar={() => setVirado(true)}
+        frente={
           <>
+            <Text style={s.lado}>PERGUNTA</Text>
+            <Text style={s.frente}>{atual.front}</Text>
+            <Text style={s.toque}>Toque para virar o cartão</Text>
+          </>
+        }
+        verso={
+          <>
+            <Text style={s.lado}>RESPOSTA</Text>
+            <Text style={s.frente}>{atual.front}</Text>
             <View style={s.divisor} />
             <Text style={s.verso}>{atual.back}</Text>
             <Text style={s.referencia}>
@@ -270,10 +275,8 @@ export default function EstudarFlashcardsScreen() {
               {atual.source_page ? ` · página ${atual.source_page}` : ""}
             </Text>
           </>
-        ) : (
-          <Text style={s.toque}>Toque para ver a resposta</Text>
-        )}
-      </Pressable>
+        }
+      />
 
       {!virado ? (
         <Pressable

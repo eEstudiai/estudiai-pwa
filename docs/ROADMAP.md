@@ -160,3 +160,5 @@ Somente web (nao portar):
 - Primeira renovacao real do Plus: ~2026-12-27.
 - Backup privado: migrations em estudiai-backend-backup (branch
   mercadopago-sandbox).
+
+- Flashcards: efeito de carta virando (rotacao 3D) no estudo via `components/CartaVirando.tsx`. Sem SQL/deploy. No Android funciona com driver nativo; testar apos o proximo build.
