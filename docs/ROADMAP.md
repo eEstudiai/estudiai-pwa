@@ -68,8 +68,22 @@ Fase 5b - Perguntar a apostila
       Conta no limite de questoes. Resolve "escolher qual apostila usar".
 
 Fase 6 - Novos recursos
-- [ ] Flashcards inteligentes com repeticao espacada (Nao sei / Dificil /
-      Sei / Facil)
+- [x] Flashcards com repeticao espacada (Fase 1): 5o item de Ferramentas de IA
+      em biblioteca/[id] -> telas biblioteca/flashcards/[id] (criar 10/20
+      cartoes, foco nos meus erros, resumo para revisar) e
+      biblioteca/flashcards/estudar/[id] (virar, Errei/Dificil/Bom/Facil com
+      proxima data, resumo final). Cartao mostra so a referencia em texto
+      (apostila + pagina), sem botao de PDF. Agendamento no app
+      (services/flashcards.ts): errei=amanha, dificil=2d, bom=4d e dobra,
+      facil=7d e x2,8. Pacote conta como 1 uso do tipo "quiz".
+      PRECISA DE: SQL supabase/migrations/20261128000200_flashcards.sql e
+      deploy de generate-flashcards (nova) e generate-quiz (filtro por apostila).
+      Android: servidor/SQL ja servem; telas precisam de novo build.
+      Fase 2: card "Revisar hoje (N)" no Inicio; Fase 3: editar/excluir
+      cartoes e pacotes, cartoes a partir de questoes do Historico.
+- [x] generate-quiz: busca restrita a apostila escolhida (vector store e
+      compartilhado entre apostilas; usa o atributo material_id como na
+      answer-question). Resumo e mapa mental ainda sem esse filtro: conferir.
 - [ ] Plano de estudos personalizado (data da prova, tempo, dificuldades)
 
 Para avaliar (pedidos do dono, 2026-11-28)
