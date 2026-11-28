@@ -29,6 +29,7 @@ export default function PlusWebScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [materialsUsed, setMaterialsUsed] = useState<number | null>(null);
+  const [materialsUnlimited, setMaterialsUnlimited] = useState(false);
   const [flashcards, setFlashcards] = useState<FlashcardUsage | null>(null);
 
   const loadUsage = useCallback(async () => {
@@ -64,8 +65,10 @@ export default function PlusWebScreen() {
           materialsError?.message ?? materialUsage?.reason,
         );
         setMaterialsUsed(null);
+        setMaterialsUnlimited(false);
       } else {
         setMaterialsUsed(materialUsage.used ?? 0);
+        setMaterialsUnlimited((materialUsage.remaining ?? 0) >= 999);
       }
     } catch (cause) {
       console.error("Could not load EstudaIA Plus status:", cause);
@@ -131,7 +134,9 @@ export default function PlusWebScreen() {
               <Text style={styles.usageValue}>
                 {materialsUsed === null
                   ? `limite de ${usage?.materials?.limit ?? 0}`
-                  : `${materialsUsed} usadas · ${Math.max((usage?.materials?.limit ?? 0) - materialsUsed, 0)} restantes`}
+                  : materialsUnlimited
+                    ? `${materialsUsed} usadas · sem limite`
+                    : `${materialsUsed} usadas · ${Math.max((usage?.materials?.limit ?? 0) - materialsUsed, 0)} restantes`}
               </Text>
             </View>
           </>
@@ -162,7 +167,9 @@ function UsageRow({ title, usage }: { title: string; usage?: ResourceUsage }) {
   return (
     <View style={styles.usageRow}>
       <Text style={styles.usageTitle}>{title}</Text>
-      <Text style={styles.usageValue}>{usage.used} usados · {usage.remaining} restantes</Text>
+      <Text style={styles.usageValue}>
+        {usage.used} usados · {usage.remaining >= 999 ? "sem limite" : `${usage.remaining} restantes`}
+      </Text>
     </View>
   );
 }
