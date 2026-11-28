@@ -478,6 +478,16 @@ export default function DetalhesMaterial() {
     );
   };
 
+  const abrirPerguntar = () => {
+    if (!material) {
+      return;
+    }
+
+    router.push(
+      `/biblioteca/perguntar/${material.id}` as any
+    );
+  };
+
   const abrirMapaMental = () => {
     if (!material) {
       return;
@@ -1182,10 +1192,9 @@ export default function DetalhesMaterial() {
         </Pressable>
 
         <Pressable
-          style={[
-            styles.ferramentaItem,
-            styles.ferramentaItemUltimo,
-          ]}
+          style={
+            styles.ferramentaItem
+          }
           onPress={
             abrirMapaMental
           }
@@ -1224,6 +1233,59 @@ export default function DetalhesMaterial() {
             >
               Organize os principais
               tópicos da apostila.
+            </Text>
+          </View>
+
+          <Text
+            style={
+              styles.seta
+            }
+          >
+            ›
+          </Text>
+        </Pressable>
+
+        <Pressable
+          style={[
+            styles.ferramentaItem,
+            styles.ferramentaItemUltimo,
+          ]}
+          onPress={abrirPerguntar}
+        >
+          <View
+            style={
+              styles.ferramentaIcone
+            }
+          >
+            <Text
+              style={
+                styles.ferramentaIconeTexto
+              }
+            >
+              💬
+            </Text>
+          </View>
+
+          <View
+            style={
+              styles.ferramentaConteudo
+            }
+          >
+            <Text
+              style={
+                styles.ferramentaTitulo
+              }
+            >
+              Perguntar à apostila
+            </Text>
+
+            <Text
+              style={
+                styles.ferramentaTexto
+              }
+            >
+              Tire dúvidas e veja a
+              página de referência.
             </Text>
           </View>
 

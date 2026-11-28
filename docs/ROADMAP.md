@@ -61,6 +61,12 @@ Fase 5 - Fonte e confianca
       PRECISA DE DEPLOY da answer-question. Pendente: escolher qual apostila usar
       (hoje usa todas) e testar duvidas abertas (nao so questoes de alternativas).
 
+Fase 5b - Perguntar a apostila
+- [x] "Perguntar a apostila" (4o item de Ferramentas de IA em biblioteca/[id]):
+      tela biblioteca/perguntar/[id] envia typedQuestion + materialId para
+      answer-question, que responde so com aquela apostila (PRECISA DE DEPLOY).
+      Conta no limite de questoes. Resolve "escolher qual apostila usar".
+
 Fase 6 - Novos recursos
 - [ ] Flashcards inteligentes com repeticao espacada (Nao sei / Dificil /
       Sei / Facil)
