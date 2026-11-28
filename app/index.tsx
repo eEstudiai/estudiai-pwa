@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   useCallback,
+  useEffect,
   useState,
   useRef,
 } from "react";
@@ -29,30 +30,53 @@ import ConnectionStatus from "../components/ConnectionStatus";
 
 import { totalParaRevisarHoje } from "../services/flashcards";
 
+/*
+  Guarda os ultimos dados da Home fora do componente. Se a tela for recriada
+  (por exemplo, ao voltar de outra tela), mostra os valores anteriores enquanto
+  atualiza, em vez de "Carregando..." e "Recursos de IA indisponiveis".
+*/
+type CacheHome = {
+  count: number;
+  prontas: number;
+  pendentes: number;
+  totalQuestoes: number;
+  processamentoIA: boolean;
+  questoesIA: boolean;
+  email: string;
+};
+
+let cacheHome: CacheHome | null = null;
+
+supabase.auth.onAuthStateChange((evento) => {
+  if (evento === "SIGNED_OUT") {
+    cacheHome = null;
+  }
+});
+
 export default function Home() {
   const [count, setCount] =
-    useState(0);
+    useState(cacheHome?.count ?? 0);
 
   const [prontas, setProntas] =
-    useState(0);
+    useState(cacheHome?.prontas ?? 0);
 
   const [pendentes, setPendentes] =
-    useState(0);
+    useState(cacheHome?.pendentes ?? 0);
 
   const [
     totalQuestoes,
     setTotalQuestoes,
-  ] = useState(0);
+  ] = useState(cacheHome?.totalQuestoes ?? 0);
 
   const [
     processamentoIA,
     setProcessamentoIA,
-  ] = useState(false);
+  ] = useState(cacheHome?.processamentoIA ?? false);
 
   const [
     questoesIA,
     setQuestoesIA,
-  ] = useState(false);
+  ] = useState(cacheHome?.questoesIA ?? false);
 
   const [
     erroConexao,
@@ -60,12 +84,12 @@ export default function Home() {
   ] = useState(false);
 
   const [email, setEmail] =
-    useState("");
+    useState(cacheHome?.email ?? "");
 
   const [
     carregando,
     setCarregando,
-  ] = useState(true);
+  ] = useState(cacheHome === null);
 
   const [
     atualizando,
@@ -312,7 +336,31 @@ export default function Home() {
 
   // Tela cheia de carregamento so na primeira vez; ao voltar de outra tela,
   // atualiza em segundo plano.
-  const primeiraCarga = useRef(true);
+  const primeiraCarga = useRef(cacheHome === null);
+
+  useEffect(() => {
+    if (!carregando && !erroConexao && email) {
+      cacheHome = {
+        count,
+        prontas,
+        pendentes,
+        totalQuestoes,
+        processamentoIA,
+        questoesIA,
+        email,
+      };
+    }
+  }, [
+    carregando,
+    erroConexao,
+    count,
+    prontas,
+    pendentes,
+    totalQuestoes,
+    processamentoIA,
+    questoesIA,
+    email,
+  ]);
 
   const [cartoesHoje, setCartoesHoje] =
     useState(0);

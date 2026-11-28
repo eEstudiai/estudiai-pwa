@@ -797,7 +797,13 @@ export default function HistoricoDetalhe() {
                 resposta.alternative
                   ? `Alternativa ${resposta.alternative}. `
                   : ""
-              }${limparMarkdown(resposta.answer ?? "")}`.trim()}
+              }${limparMarkdown(resposta.answer ?? "")
+                .replace(
+                  /(?:^|\n)\s*P[áa]gina de refer[êe]ncia\s*:\s*\d+[^\n]*/gi,
+                  ""
+                )
+                .replace(/\n{3,}/g, "\n\n")
+                .trim()}`.trim()}
               pagina={resposta.source_page}
             />
           ) : null}
