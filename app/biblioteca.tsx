@@ -247,6 +247,9 @@ export default function Biblioteca() {
           } else {
             prontos += 1;
           }
+
+          // Mostra a apostila na lista assim que ela termina.
+          await carregarMateriais();
         } catch (error: any) {
           console.log("ERRO AO ENVIAR PDF:", arquivo.name, error);
 
