@@ -13,6 +13,7 @@ import { supabase } from "../services/supabase";
 import MercadoPagoPlusCard from "../components/MercadoPagoPlusCard";
 
 type ResourceUsage = { used: number; limit: number; remaining: number };
+type FlashcardUsage = ResourceUsage & { maxCards: number };
 type UsageStatus = {
   success: boolean;
   plan?: "free" | "plus";
@@ -28,6 +29,7 @@ export default function PlusWebScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [materialsUsed, setMaterialsUsed] = useState<number | null>(null);
+  const [flashcards, setFlashcards] = useState<FlashcardUsage | null>(null);
 
   const loadUsage = useCallback(async () => {
     setLoading(true);
@@ -38,6 +40,21 @@ export default function PlusWebScreen() {
         throw rpcError ?? new Error("Não foi possível consultar seu plano.");
       }
       setUsage(data as UsageStatus);
+      try {
+        const { data: fc } = await supabase.rpc("get_my_flashcard_usage");
+        if (fc?.ok) {
+          setFlashcards({
+            used: Number(fc.used ?? 0),
+            limit: Number(fc.limit ?? 0),
+            remaining: Number(fc.remaining ?? 0),
+            maxCards: Number(fc.max_cards ?? 10),
+          });
+        } else {
+          setFlashcards(null);
+        }
+      } catch {
+        setFlashcards(null);
+      }
       const { data: materialUsage, error: materialsError } = await supabase.rpc(
         "get_my_material_usage",
       );
@@ -93,6 +110,22 @@ export default function PlusWebScreen() {
             <UsageRow title="Resumos" usage={usage?.summaries} />
             <UsageRow title="Simulados" usage={usage?.quizzes} />
             <UsageRow title="Mapas mentais" usage={usage?.mindmaps} />
+            {flashcards ? (
+              <View style={styles.usageRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.usageTitle}>Flashcards</Text>
+                  <Text style={styles.usageHint}>
+                    pacotes de até {flashcards.maxCards} cartões
+                  </Text>
+                </View>
+                <Text style={styles.usageValue}>
+                  {flashcards.used} usados ·{" "}
+                  {flashcards.remaining >= 999
+                    ? "sem limite"
+                    : `${flashcards.remaining} restantes`}
+                </Text>
+              </View>
+            ) : null}
             <View style={styles.usageRow}>
               <Text style={styles.usageTitle}>Apostilas</Text>
               <Text style={styles.usageValue}>
@@ -111,6 +144,12 @@ export default function PlusWebScreen() {
         <Text style={styles.benefit}>• 50 questões por mês</Text>
         <Text style={styles.benefit}>• 10 resumos e simulados por mês</Text>
         <Text style={styles.benefit}>• 5 mapas mentais por mês</Text>
+        <Text style={styles.benefit}>
+          • 20 pacotes de flashcards por mês (até 30 cartões cada)
+        </Text>
+        <Text style={styles.benefitMuted}>
+          No plano gratuito: 1 pacote de flashcards com até 10 cartões.
+        </Text>
       </View>
 
       <MercadoPagoPlusCard isPlus={isPlus} onPlanUpdated={loadUsage} />
@@ -144,6 +183,8 @@ const styles = StyleSheet.create({
   usageTitle: { color: "#334155", fontWeight: "600" },
   usageValue: { color: "#64748B", textAlign: "right" },
   benefit: { color: "#53657D", fontSize: 15, lineHeight: 25 },
+  benefitMuted: { color: "#94A3B8", fontSize: 13, lineHeight: 20, marginTop: 8 },
+  usageHint: { color: "#94A3B8", fontSize: 12, marginTop: 2 },
   error: { color: "#B42318", marginBottom: 10 },
   link: { color: "#0B3FA8", fontWeight: "700" },
 });

@@ -92,6 +92,15 @@ export default function PlusScreen() {
     setErroUso,
   ] = useState(false);
 
+  const [
+    flashcards,
+    setFlashcards,
+  ] = useState<
+    (UsoRecurso & {
+      maxCards: number;
+    }) | null
+  >(null);
+
   const carregarUso =
     useCallback(async () => {
       try {
@@ -124,6 +133,30 @@ export default function PlusScreen() {
         }
 
         setUso(resultado);
+
+        try {
+          const { data: fc } =
+            await supabase.rpc(
+              "get_my_flashcard_usage",
+            );
+
+          if (fc?.ok) {
+            setFlashcards({
+              used: Number(fc.used ?? 0),
+              limit: Number(fc.limit ?? 0),
+              remaining: Number(
+                fc.remaining ?? 0,
+              ),
+              maxCards: Number(
+                fc.max_cards ?? 10,
+              ),
+            });
+          } else {
+            setFlashcards(null);
+          }
+        } catch {
+          setFlashcards(null);
+        }
       } catch (error) {
         console.log(
           "ERRO AO CONSULTAR PLANO E USO:",
@@ -685,6 +718,15 @@ export default function PlusScreen() {
               }
             />
 
+            {flashcards ? (
+              <UsoLinha
+                titulo={`Flashcards (pacotes de até ${flashcards.maxCards} cartões)`}
+                recurso={
+                  flashcards
+                }
+              />
+            ) : null}
+
             <View
               style={
                 s.usoLinha
@@ -750,6 +792,11 @@ export default function PlusScreen() {
         <Beneficio
           titulo="5 mapas mentais por mês"
           descricao="Organize visualmente os principais tópicos das suas apostilas."
+        />
+
+        <Beneficio
+          titulo="20 pacotes de flashcards por mês"
+          descricao="Até 30 cartões por pacote. No plano gratuito: 1 pacote de até 10 cartões."
         />
       </View>
 
