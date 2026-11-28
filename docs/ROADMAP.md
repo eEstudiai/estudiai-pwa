@@ -99,11 +99,11 @@ Fase 6 - Novos recursos
       geral (usava replace; agora volta com voltar("/")).
 - [x] generate-quiz: busca restrita a apostila escolhida (vector store e
       compartilhado entre apostilas; usa o atributo material_id como na
-      answer-question). Resumo e mapa mental ainda sem esse filtro: conferir.
+      answer-question). Resumo e mapa mental ganharam o mesmo filtro (2026-11-28; PRECISA DE DEPLOY de generate-summary e generate-mindmap).
 - [ ] Plano de estudos personalizado (data da prova, tempo, dificuldades)
 
 Para avaliar (pedidos do dono, 2026-11-28)
-- [x] (1a versao: so perguntas DIGITADAS, texto igual ignorando maiusculas/acentos/pontuacao; resposta confirmada; PRECISA DE DEPLOY da answer-question; falta: perguntas por foto e semelhanca por embeddings) Pergunta repetida sem gastar credito: antes de chamar a IA, verificar se o
+- [x] (1a versao: so perguntas DIGITADAS, texto igual ignorando maiusculas/acentos/pontuacao; resposta confirmada; PRECISA DE DEPLOY da answer-question; decidido manter assim: sem perguntas por foto e sem semelhanca por embeddings) Pergunta repetida sem gastar credito: antes de chamar a IA, verificar se o
       usuario ja fez a mesma pergunta (mesma apostila/escopo). Se sim, mostrar a
       resposta salva (com pagina e fonte) e NAO consumir o limite; oferecer
       "Responder de novo" (ai sim consome). A verificar:
