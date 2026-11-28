@@ -82,7 +82,7 @@ Fase 6 - Novos recursos
       flashcard_max_cards; funcoes consume/complete/refund_flashcard_usage e
       get_my_flashcard_usage (SQL 20261128000300_flashcard_limits.sql). Custo
       estimado ~US$0,01-0,03 por pacote (gpt-5.6-luna) - conferir no painel da OpenAI.
-      Pendente: mostrar o uso de flashcards na tela do Plus (hoje so na tela dos cartoes).
+      Uso de flashcards ja aparece na tela do Plus (plus.web.tsx e plus.tsx).
       PRECISA DE: SQL 20261128000200_flashcards.sql (rodado) e
       20261128000300_flashcard_limits.sql, deploy de generate-flashcards
       e generate-quiz (filtro por apostila).
@@ -161,4 +161,6 @@ Somente web (nao portar):
 - Backup privado: migrations em estudiai-backend-backup (branch
   mercadopago-sandbox).
 
-- Flashcards: efeito de carta virando (rotacao 3D) no estudo via `components/CartaVirando.tsx`. Sem SQL/deploy. No Android funciona com driver nativo; testar apos o proximo build.
+- Flashcards: carta no formato de baralho (retrato 5:7, tamanho fixo, texto longo rola dentro) com efeito de virar em 3D, via `components/CartaVirando.tsx`. Sem SQL/deploy. Testado no iPhone (web); no Android usa driver nativo, testar apos o proximo build.
+- Contas sem limite (admin_unlimited_access): get_my_usage_status e get_my_material_usage agora devolvem remaining=999 para elas (SQL rodado; originais renomeados para *_base, que nao devem ser apagadas). plus.web.tsx mostra "sem limite" quando remaining >= 999. plus.tsx (Android) nao mostra "restantes"; ao incluir, tratar 999 do mesmo jeito.
+- Hub de flashcards recarrega o resumo ("Revisao de hoje") ao terminar de criar o pacote.
