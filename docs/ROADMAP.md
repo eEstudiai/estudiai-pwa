@@ -139,9 +139,13 @@ Servidor (ja vale para Android):
   Plus 10/50/10/10/5.
 
 Telas (precisam de novo build do Android):
-- avisar(): no Android usa Alert nativo (ok). Telas que ainda usam
-  Alert.alert direto: app/index.tsx (botao voltar) e componentes de
-  notificacao - so relevantes no celular.
+- avisar(): no Android usa Alert nativo (ok). Em 2026-11-28 os avisos de
+  erro/permissao de app/questao.tsx e o aviso de biblioteca/[id].tsx passaram a
+  usar avisar() (antes eram silenciosos ou window.alert na web). As confirmacoes
+  com botoes (excluir, sair, preparar) ja tinham ramo web com window.confirm.
+  Ainda usam Alert.alert direto, so relevantes no celular: app/index.tsx (botao
+  voltar), app/plus.tsx e componentes de notificacao. Wrappers com window.alert
+  proprios em login.tsx e MercadoPagoPlusCard.tsx continuam (funcionam).
 - Biblioteca: envio de PDF agora aceita File do navegador e chama
   process-material apos criar a apostila (commit 26b51ad). CONFERIR no Android
   que o envio por URI continua funcionando e que o processamento ocorre.

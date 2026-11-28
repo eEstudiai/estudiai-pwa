@@ -5,7 +5,6 @@ import {
   ScrollView,
   Pressable,
   ActivityIndicator,
-  Alert,
   Modal,
   Image,
   TextInput,
@@ -68,12 +67,7 @@ function mostrarAvisoNaPlataforma(
   titulo: string,
   mensagem: string
 ) {
-  if (Platform.OS === "web") {
-    window.alert(`${titulo}\n\n${mensagem}`);
-    return;
-  }
-
-  Alert.alert(titulo, mensagem);
+  avisar(titulo, mensagem);
 }
 
 async function lerImagemBase64(
@@ -254,7 +248,7 @@ function CropEditor({ uri, onCancel, onApply }: {
       const render=await ctx.renderAsync();
       const salvo=await render.saveAsync({format:ImageManipulator.SaveFormat.JPEG,compress:.92});
       onApply(salvo.uri,"image/jpeg");
-    }catch(e){console.log("ERRO AO RECORTAR IMAGEM:",e);Alert.alert("Erro","Não foi possível aplicar o recorte.")}
+    }catch(e){console.log("ERRO AO RECORTAR IMAGEM:",e);avisar("Erro", "Não foi possível aplicar o recorte.")}
     finally{setAplicando(false)}
   };
   return <View style={s.cropTela}>
@@ -274,7 +268,7 @@ function CropEditor({ uri, onCancel, onApply }: {
       <Text style={s.cropSubtitulo}>Arraste os quatro cantos para manter somente a questão e as alternativas.</Text>
     </View>
     <View style={[s.cropArea,{width:areaW,height:areaH}]}>
-      <Image source={{uri}} style={s.cropImagem} resizeMode="contain" onLoad={()=>Image.getSize(uri,(width,height)=>{const tamanho={width,height};tamRef.current=tamanho;setTam(tamanho)},()=>Alert.alert("Erro","Não foi possível preparar a imagem para recorte."))}/>
+      <Image source={{uri}} style={s.cropImagem} resizeMode="contain" onLoad={()=>Image.getSize(uri,(width,height)=>{const tamanho={width,height};tamRef.current=tamanho;setTam(tamanho)},()=>avisar("Erro", "Não foi possível preparar a imagem para recorte."))}/>
       {r?<>
         <View pointerEvents="none" style={[s.cropSelecao,{left,top,width:cw,height:ch}]}/>
         <View style={[s.cropHandle,{left:left-18,top:top-18}]} {...tl.panHandlers}/>
@@ -534,9 +528,9 @@ export default function QuestaoScreen() {
       setResultado(null);
       let p=permissaoCamera;
       if(!p?.granted)p=await solicitarPermissaoCamera();
-      if(!p?.granted){Alert.alert("Permissão necessária","O EstudaIA precisa de acesso à câmera para fotografar a questão.");return;}
+      if(!p?.granted){avisar("Permissão necessária", "O EstudaIA precisa de acesso à câmera para fotografar a questão.");return;}
       setFotoRevisaoUri(null); setRecorteAberto(false); setCameraAberta(true);
-    } catch(error){console.log("ERRO AO ABRIR CÂMERA:",error);Alert.alert("Erro","Não foi possível abrir a câmera.")}
+    } catch(error){console.log("ERRO AO ABRIR CÂMERA:",error);avisar("Erro", "Não foi possível abrir a câmera.")}
   };
 
   const capturarFoto=async()=>{
@@ -546,7 +540,7 @@ export default function QuestaoScreen() {
       const foto=await cameraRef.current.takePictureAsync({quality:.9,skipProcessing:false});
       if(!foto?.uri)throw new Error("A câmera não retornou a fotografia.");
       setFotoRevisaoUri(foto.uri);setFotoRevisaoMimeType("image/jpeg");setCameraAberta(false);
-    }catch(error){console.log("ERRO AO CAPTURAR FOTO:",error);Alert.alert("Erro","Não foi possível capturar a fotografia.")}
+    }catch(error){console.log("ERRO AO CAPTURAR FOTO:",error);avisar("Erro", "Não foi possível capturar a fotografia.")}
     finally{setCapturandoFoto(false)}
   };
   const cancelarCamera=()=>{if(!capturandoFoto)setCameraAberta(false)};
@@ -564,7 +558,7 @@ export default function QuestaoScreen() {
   const usarFotoRevisada=async()=>{
     if(!fotoRevisaoUri)return;
     try{const n=await normalizarImagemParaAnalise(fotoRevisaoUri,fotoRevisaoMimeType);registrarImagem(n.uri,n.mimeType);setFotoRevisaoUri(null);setRecorteAberto(false)}
-    catch(error){console.log("ERRO AO USAR FOTO:",error);Alert.alert("Erro","Não foi possível preparar a fotografia.")}
+    catch(error){console.log("ERRO AO USAR FOTO:",error);avisar("Erro", "Não foi possível preparar a fotografia.")}
   };
 
   const escolherDaGaleria =
@@ -577,10 +571,7 @@ export default function QuestaoScreen() {
             .requestMediaLibraryPermissionsAsync();
 
         if (!permissao.granted) {
-          Alert.alert(
-            "Permissão necessária",
-            "O EstudaIA precisa de acesso às imagens para selecionar uma questão."
-          );
+          avisar("Permissão necessária", "O EstudaIA precisa de acesso às imagens para selecionar uma questão.");
 
           return;
         }
@@ -602,10 +593,7 @@ export default function QuestaoScreen() {
           selecao.assets?.[0];
 
         if (!asset?.uri) {
-          Alert.alert(
-            "Erro",
-            "Não foi possível acessar a imagem selecionada."
-          );
+          avisar("Erro", "Não foi possível acessar a imagem selecionada.");
 
           return;
         }
@@ -651,10 +639,7 @@ export default function QuestaoScreen() {
           error
         );
 
-        Alert.alert(
-          "Erro",
-          "Não foi possível abrir a galeria."
-        );
+        avisar("Erro", "Não foi possível abrir a galeria.");
       }
     };
 

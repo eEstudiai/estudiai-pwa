@@ -295,12 +295,7 @@ export default function DetalhesMaterial() {
     titulo: string,
     mensagem: string
   ) => {
-    if (Platform.OS === "web") {
-      window.alert(`${titulo}\n\n${mensagem}`);
-      return;
-    }
-
-    Alert.alert(titulo, mensagem);
+    avisar(titulo, mensagem);
   };
 
   const executarPreparacao = async () => {
