@@ -1,13 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import {
-  Animated,
-  Easing,
-  LayoutChangeEvent,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-} from "react-native";
+import React, { useEffect, useRef } from "react";
+import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 type Props = {
   frente: React.ReactNode;
@@ -16,18 +8,16 @@ type Props = {
   onVirar: () => void;
 };
 
-const ALTURA_MINIMA = 260;
 const DURACAO = 520;
 
 /*
-  Carta que vira de verdade (rotacao em 3D). Frente e verso ficam sobrepostos;
-  a altura da carta acompanha o maior dos dois lados. Para cada cartao novo, o
-  componente pai usa uma "key" diferente, entao a carta sempre nasce de frente.
+  Carta de baralho (proporcao 5:7, retrato) que vira de verdade em 3D.
+  O tamanho e sempre o mesmo, entao os botoes abaixo nao pulam. Se o texto for
+  maior que a carta, ele rola dentro dela. Cada cartao novo usa uma "key"
+  diferente no componente pai, entao a carta sempre nasce de frente.
 */
 export default function CartaVirando({ frente, verso, virado, onVirar }: Props) {
   const giro = useRef(new Animated.Value(0)).current;
-  const [alturaFrente, setAlturaFrente] = useState(0);
-  const [alturaVerso, setAlturaVerso] = useState(0);
 
   useEffect(() => {
     Animated.timing(giro, {
@@ -38,29 +28,23 @@ export default function CartaVirando({ frente, verso, virado, onVirar }: Props) 
     }).start();
   }, [virado, giro]);
 
-  const rotacaoFrente = giro.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0deg", "180deg"],
-  });
+  const rotacaoFrente = giro.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "180deg"] });
+  const rotacaoVerso = giro.interpolate({ inputRange: [0, 1], outputRange: ["180deg", "360deg"] });
+  const escala = giro.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.05, 1] });
 
-  const rotacaoVerso = giro.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["180deg", "360deg"],
-  });
-
-  // Leve "salto" no meio do giro, como uma carta levantando da mesa.
-  const escala = giro.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [1, 1.04, 1],
-  });
-
-  const altura = Math.max(ALTURA_MINIMA, alturaFrente, alturaVerso);
-
-  const medirFrente = (e: LayoutChangeEvent) =>
-    setAlturaFrente(Math.ceil(e.nativeEvent.layout.height));
-
-  const medirVerso = (e: LayoutChangeEvent) =>
-    setAlturaVerso(Math.ceil(e.nativeEvent.layout.height));
+  const face = (conteudo: React.ReactNode, rotacao: Animated.AnimatedInterpolation<string>) => (
+    <Animated.View style={[s.face, { transform: [{ perspective: 1200 }, { rotateY: rotacao }] }]}>
+      <View style={s.moldura}>
+        <ScrollView
+          contentContainerStyle={s.conteudo}
+          showsVerticalScrollIndicator={false}
+          nestedScrollEnabled
+        >
+          {conteudo}
+        </ScrollView>
+      </View>
+    </Animated.View>
+  );
 
   return (
     <Pressable
@@ -70,52 +54,41 @@ export default function CartaVirando({ frente, verso, virado, onVirar }: Props) 
       disabled={virado}
       style={s.area}
     >
-      <Animated.View style={[s.container, { height: altura, transform: [{ scale: escala }] }]}>
-        <Animated.View
-          onLayout={medirFrente}
-          style={[
-            s.face,
-            { transform: [{ perspective: 1200 }, { rotateY: rotacaoFrente }] },
-          ]}
-        >
-          <View style={s.conteudo}>{frente}</View>
-        </Animated.View>
-
-        <Animated.View
-          onLayout={medirVerso}
-          style={[
-            s.face,
-            { transform: [{ perspective: 1200 }, { rotateY: rotacaoVerso }] },
-          ]}
-        >
-          <View style={s.conteudo}>{verso}</View>
-        </Animated.View>
+      <Animated.View style={[s.carta, { transform: [{ scale: escala }] }]}>
+        {face(frente, rotacaoFrente)}
+        {face(verso, rotacaoVerso)}
       </Animated.View>
     </Pressable>
   );
 }
 
 const s = StyleSheet.create({
-  area: { marginTop: 18 },
-  container: { width: "100%" },
+  area: { marginTop: 18, alignItems: "center" },
+  carta: { width: "100%", maxWidth: 320, aspectRatio: 5 / 7 },
   face: {
     position: "absolute",
     top: 0,
     left: 0,
     right: 0,
-    minHeight: ALTURA_MINIMA,
+    bottom: 0,
     backgroundColor: "#FFFFFF",
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "#E8ECF2",
-    padding: 22,
-    justifyContent: "center",
+    borderColor: "#D5DCE8",
+    padding: 10,
     backfaceVisibility: "hidden",
     shadowColor: "#0B1F4B",
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
+    shadowOpacity: 0.14,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 5,
   },
-  conteudo: { width: "100%" },
+  moldura: {
+    flex: 1,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: "#E8ECF2",
+    overflow: "hidden",
+  },
+  conteudo: { flexGrow: 1, justifyContent: "center", padding: 16 },
 });
