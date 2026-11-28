@@ -738,7 +738,7 @@ export default function ConfiguracoesScreen() {
                     s.recursoTitulo
                   }
                 >
-                  Resolução real de questões
+                  Resolução de questões
                 </Text>
 
                 <Text
@@ -858,7 +858,11 @@ export default function ConfiguracoesScreen() {
           </Text>
 
           <Text style={s.linhaValor}>
-            Android / iOS
+            {Platform.OS === "web"
+              ? "Web (PWA)"
+              : Platform.OS === "ios"
+              ? "iOS"
+              : "Android"}
           </Text>
         </View>
       </View>

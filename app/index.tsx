@@ -177,7 +177,7 @@ export default function Home() {
           supabase
             .from("questions")
             .select(
-              "id",
+              "id, answers!inner(answer)",
               {
                 count: "exact",
                 head: true,
@@ -642,7 +642,7 @@ export default function Home() {
             ]}
           >
             {iaAtiva
-              ? "Existem recursos de inteligência artificial habilitados remotamente."
+              ? "Os recursos de inteligência artificial estão disponíveis."
               : "Os recursos de inteligência artificial estão temporariamente indisponíveis."}
           </Text>
         </View>
