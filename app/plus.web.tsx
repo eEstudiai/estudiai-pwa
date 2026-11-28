@@ -145,6 +145,11 @@ export default function PlusWebScreen() {
 
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>O que está incluído no Plus</Text>
+        {(usage?.questions?.remaining ?? 0) >= 999 ? (
+          <Text style={styles.benefitMuted}>
+            Sua conta está com uso ilimitado. Abaixo, os limites do plano Plus.
+          </Text>
+        ) : null}
         <Text style={styles.benefit}>• Até 10 materiais preparados</Text>
         <Text style={styles.benefit}>• 50 questões por mês</Text>
         <Text style={styles.benefit}>• 10 resumos e simulados por mês</Text>

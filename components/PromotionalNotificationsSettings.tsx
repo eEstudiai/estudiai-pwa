@@ -154,7 +154,7 @@ export default function PromotionalNotificationsSettings() {
         A adesão é opcional e começa desativada. Você pode cancelar o
         recebimento a qualquer momento.
         {Platform.OS === "web"
-          ? " No PWA, o navegador precisa permitir notificações e o site deve estar em HTTPS."
+          ? " No navegador, permita as notificações deste site para receber os avisos."
           : Platform.OS === "android"
           ? " Disponível no Android."
           : " Disponível no PWA e Android."}

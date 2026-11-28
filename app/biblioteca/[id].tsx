@@ -951,6 +951,9 @@ export default function DetalhesMaterial() {
         ) : null}
       </View>
 
+      {/* Apostila pronta: o status acima ja diz tudo, entao esconde a preparacao. */}
+      {material.status !== "ready" ? (
+        <>
       <View
         style={
           styles.preparacaoCard
@@ -1044,6 +1047,8 @@ export default function DetalhesMaterial() {
           disponível
         </Text>
       )}
+        </>
+      ) : null}
 
       <View
         style={
