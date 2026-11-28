@@ -747,12 +747,12 @@ export default function Historico() {
 
           const textoResposta = limparMarkdown(
             resposta?.answer
-          );
+          ).replace(/\s*(\.{3}|…)\s*$/, "");
 
           // Primeira frase (a resposta direta) em destaque.
           const corte = textoResposta.search(/[.!?](\s|$)/);
           const destaque =
-            corte > 0 && corte < 160
+            corte > 0 && corte < 100
               ? textoResposta.slice(0, corte + 1)
               : "";
           const resto = destaque
