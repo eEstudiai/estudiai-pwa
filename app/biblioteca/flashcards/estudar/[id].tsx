@@ -272,7 +272,7 @@ export default function EstudarFlashcardsScreen() {
             <Text style={s.verso}>{atual.back}</Text>
             <Text style={s.referencia}>
               📄 {nomeApostila}
-              {atual.source_page ? ` · página ${atual.source_page}` : ""}
+              {atual.source_page ? ` · página\u00A0${atual.source_page}` : ""}
             </Text>
           </>
         }

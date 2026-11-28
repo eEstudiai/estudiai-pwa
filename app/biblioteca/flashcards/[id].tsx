@@ -149,6 +149,7 @@ export default function FlashcardsApostilaScreen() {
       }
 
       carregarUso();
+      resumoCartoes(String(id)).then(setResumo).catch(() => {});
       router.push(`/biblioteca/flashcards/estudar/${id}` as any);
     } catch (e) {
       console.log("ERRO AO CRIAR FLASHCARDS:", e);
