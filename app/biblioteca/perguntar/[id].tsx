@@ -29,6 +29,7 @@ function limparTexto(texto: string) {
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/__([^_]+)__/g, "$1")
     .replace(/^\s*[-*]\s+/gm, "• ")
+    .replace(/(?:^|\n)\s*P[áa]gina de refer[êe]ncia\s*:\s*\d+[^\n]*/gi, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
