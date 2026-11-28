@@ -11,6 +11,8 @@ export type ErroSimulado = {
   marcada: string;
   explicacao: string | null;
   paginaFonte: number | null;
+  materialId: string | null;
+  materialTitulo: string;
 };
 
 const LIMITE_RESPOSTAS = 1000;
@@ -46,7 +48,7 @@ export function normalizarAlternativas(valor: unknown): Alternativas {
   return {};
 }
 
-type QuizTitulo = { title: string | null };
+type QuizTitulo = { title: string | null; material_id: string | null };
 
 type QuestaoLinha = {
   id: string;
@@ -122,7 +124,7 @@ export async function carregarErrosAtuais(): Promise<ErroSimulado[]> {
       `question_id, selected_alternative, is_correct, created_at,
        material_quiz_questions (
          id, question, alternatives, correct_alternative, explanation, source_page,
-         material_quizzes ( title )
+         material_quizzes ( title, material_id )
        )`
     )
     .order("created_at", { ascending: false })
@@ -189,8 +191,87 @@ export async function carregarErrosAtuais(): Promise<ErroSimulado[]> {
       marcada: resposta.selected_alternative.toUpperCase(),
       explicacao: questao.explanation,
       paginaFonte: questao.source_page,
+      materialId: primeiro(questao.material_quizzes)?.material_id ?? null,
+      materialTitulo: "Apostila",
     });
   }
 
+  // Nome das apostilas (para agrupar os erros por apostila).
+  const idsMateriais = [
+    ...new Set(
+      erros.map((erro) => erro.materialId).filter((id): id is string => !!id)
+    ),
+  ];
+
+  if (idsMateriais.length > 0) {
+    const { data: materiais } = await supabase
+      .from("materials")
+      .select("id, title")
+      .in("id", idsMateriais);
+
+    const nomes = new Map<string, string>();
+
+    for (const material of (materiais as { id: string; title: string }[]) ?? []) {
+      nomes.set(material.id, material.title);
+    }
+
+    for (const erro of erros) {
+      if (erro.materialId && nomes.has(erro.materialId)) {
+        erro.materialTitulo = nomes.get(erro.materialId) as string;
+      }
+    }
+  }
+
   return erros;
+}
+
+export type ApostilaComErros = {
+  materialId: string;
+  titulo: string;
+  total: number;
+  paginas: { pagina: number; quantidade: number }[];
+};
+
+/* Agrupa os erros por apostila e pagina; a apostila com mais erros vem primeiro. */
+export function agruparErrosPorApostila(erros: ErroSimulado[]): ApostilaComErros[] {
+  const grupos = new Map<string, ApostilaComErros>();
+
+  for (const erro of erros) {
+    if (!erro.materialId) {
+      continue;
+    }
+
+    let grupo = grupos.get(erro.materialId);
+
+    if (!grupo) {
+      grupo = {
+        materialId: erro.materialId,
+        titulo: erro.materialTitulo,
+        total: 0,
+        paginas: [],
+      };
+      grupos.set(erro.materialId, grupo);
+    }
+
+    grupo.total += 1;
+
+    if (erro.paginaFonte) {
+      const pagina = grupo.paginas.find((p) => p.pagina === erro.paginaFonte);
+
+      if (pagina) {
+        pagina.quantidade += 1;
+      } else {
+        grupo.paginas.push({ pagina: erro.paginaFonte, quantidade: 1 });
+      }
+    }
+  }
+
+  return [...grupos.values()]
+    .map((grupo) => ({
+      ...grupo,
+      paginas: grupo.paginas.sort(
+        (a, b) => b.quantidade - a.quantidade || a.pagina - b.pagina
+      ),
+    }))
+    .sort((a, b) => b.total - a.total);
 }

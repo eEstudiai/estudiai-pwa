@@ -55,9 +55,10 @@ type SimuladoSalvo = {
 };
 
 export default function SimuladoMaterialScreen() {
-  const { id } =
+  const { id, foco } =
     useLocalSearchParams<{
       id: string;
+      foco?: string;
     }>();
 
   const [
@@ -86,7 +87,7 @@ export default function SimuladoMaterialScreen() {
     useState<Dificuldade>("misto");
 
   const [focoErros, setFocoErros] =
-    useState(false);
+    useState(foco === "1");
 
   const [
     carregando,

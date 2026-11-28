@@ -25,6 +25,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../services/supabase";
 import ConnectionStatus from "../components/ConnectionStatus";
 import DesempenhoSimulados from "../components/DesempenhoSimulados";
+import RecomendacaoEstudo from "../components/RecomendacaoEstudo";
 import ImagemAjustada from "../components/ImagemAjustada";
 
 type Resposta = {
@@ -380,6 +381,7 @@ export default function Historico() {
             />
 
             <DesempenhoSimulados />
+            <RecomendacaoEstudo />
 
             {!carregando &&
             !erroConexao &&

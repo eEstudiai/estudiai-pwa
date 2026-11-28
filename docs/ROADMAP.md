@@ -33,7 +33,7 @@ Fase 2 - Desempenho e erros
 - [x] (1a versao no Historico: simulados) Painel de desempenho e progresso (acertos, erros, aproveitamento,
       evolucao, desempenho por assunto, atividades recentes)
 - [x] (1a versao: pratica sem salvar resultado) Revisar meus erros (refazer questoes erradas; exercicios focados)
-- [ ] Painel de recomendacoes ("Sua maior dificuldade e X -> Estudar agora")
+- [x] (1a versao: por apostila e paginas dos erros; sem "assunto" por IA) Painel de recomendacoes "Estudar agora" no Historico: reler a pagina, simulado dos meus erros (abre com foco ligado)
 
 Fase 3 - Simulado
 - [ ] Simulado 2.0 (parcial):
