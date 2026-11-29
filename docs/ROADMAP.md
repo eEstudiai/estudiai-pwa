@@ -174,4 +174,4 @@ Somente web (nao portar):
 - Termos: nova seção 12 (Plano Plus, cobrança recorrente, cancelamento, desistência de 7 dias do CDC, Google Play).
 - Privacidade: flashcards, dados de assinatura, push, login Google; prestadores Mercado Pago, Google e Expo.
 - Pendente: revisão por advogado antes de publicar na Google Play.
-- Lacuna encontrada: o app NAO tem "Esqueci minha senha" (nenhuma chamada resetPasswordForEmail nem tela de nova senha). Quem cria conta por e-mail/senha e esquece a senha nao consegue recuperar; entra pelo Google ou fica sem acesso. Sugestao: link "Esqueci minha senha" no login + tela de redefinicao (o modelo de e-mail ja esta pronto).
+- [x] Recuperar senha (2026-11-28, web): link "Esqueci minha senha" no login (resetPasswordForEmail) + tela /redefinir-senha (troca o code PKCE por sessao e chama updateUser). Funciona se o link abrir no mesmo navegador do pedido. Android: precisa de build e de adicionar estudiai://** em Authentication > URL Configuration > Redirect URLs no Supabase (hoje so ha https://eestudiai.github.io/estudiai-pwa/**). Testar de ponta a ponta apos o push.
