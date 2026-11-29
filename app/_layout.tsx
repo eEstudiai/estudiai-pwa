@@ -38,7 +38,8 @@ function AuthGate() {
       const noCallbackAuth = pathname === "/auth/callback";
       const paginaPublica =
         pathname === "/termos-de-uso" ||
-        pathname === "/politica-privacidade";
+        pathname === "/politica-privacidade" ||
+        pathname === "/redefinir-senha";
 
       if (!logado && !naTelaLogin && !noCallbackAuth && !paginaPublica) {
         router.replace("/login");
@@ -61,7 +62,8 @@ function AuthGate() {
         const noCallbackAuth = pathname === "/auth/callback";
       const paginaPublica =
         pathname === "/termos-de-uso" ||
-        pathname === "/politica-privacidade";
+        pathname === "/politica-privacidade" ||
+        pathname === "/redefinir-senha";
 
         if (!logado && !naTelaLogin && !noCallbackAuth && !paginaPublica) {
           router.replace("/login");

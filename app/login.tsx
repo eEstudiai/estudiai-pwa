@@ -252,6 +252,50 @@ export default function Login() {
     }
   }
 
+  async function recuperarSenha() {
+    if (!email.trim()) {
+      avisar(
+        "Informe seu e-mail",
+        "Digite o e-mail da sua conta no campo acima e toque em Esqueci minha senha."
+      );
+
+      return;
+    }
+
+    try {
+      setCarregando(true);
+
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo:
+            Platform.OS === "web" && typeof window !== "undefined"
+              ? `${window.location.origin}/estudiai-pwa/redefinir-senha`
+              : "estudiai://redefinir-senha",
+        }
+      );
+
+      if (error) {
+        avisar("Não foi possível enviar o e-mail", error.message);
+        return;
+      }
+
+      avisar(
+        "Verifique seu e-mail",
+        "Se existir uma conta com esse e-mail, enviamos um link para redefinir a senha. Abra o link no mesmo navegador em que fez este pedido."
+      );
+    } catch (error) {
+      console.log("ERRO AO PEDIR REDEFINIÇÃO DE SENHA:", error);
+
+      avisar(
+        "Não foi possível enviar o e-mail",
+        "Verifique sua conexão e tente novamente."
+      );
+    } finally {
+      setCarregando(false);
+    }
+  }
+
   async function entrarComGoogle() {
     try {
       setCarregando(true);
@@ -489,6 +533,15 @@ export default function Login() {
                   </View>
                 </TouchableOpacity>
               </View>
+
+              <TouchableOpacity
+                onPress={recuperarSenha}
+                disabled={carregando || carregandoCredenciais}
+                accessibilityRole="button"
+                style={styles.esqueciSenha}
+              >
+                <Text style={styles.linkLegal}>Esqueci minha senha</Text>
+              </TouchableOpacity>
 
               {Platform.OS === "web" ? (
                 <Text style={styles.lembrarDescricao}>
@@ -842,6 +895,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 7,
+  },
+
+  esqueciSenha: {
+    alignSelf: "flex-end",
+    paddingVertical: 6,
+    marginBottom: 4,
   },
 
   textoLegal: {
