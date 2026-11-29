@@ -612,6 +612,7 @@ export default function Home() {
           </View>
         </View>
 
+        {carregando ? null : (
         <View
           style={[
             s.avisoCard,
@@ -646,6 +647,7 @@ export default function Home() {
               : "Os recursos de inteligência artificial estão temporariamente indisponíveis."}
           </Text>
         </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
