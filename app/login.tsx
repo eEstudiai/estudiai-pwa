@@ -282,8 +282,13 @@ export default function Login() {
 
       avisar(
         "Verifique seu e-mail",
-        "Se existir uma conta com esse e-mail, enviamos um link para redefinir a senha. Abra o link no mesmo navegador em que fez este pedido."
+        "Se existir uma conta com esse e-mail, enviamos um código para redefinir a senha. Digite o código na próxima tela."
       );
+
+      router.push({
+        pathname: "/redefinir-senha",
+        params: { email: email.trim() },
+      });
     } catch (error) {
       console.log("ERRO AO PEDIR REDEFINIÇÃO DE SENHA:", error);
 

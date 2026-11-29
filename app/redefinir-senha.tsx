@@ -25,10 +25,24 @@ import { supabase } from "../services/supabase";
 export default function RedefinirSenha() {
   const params = useLocalSearchParams<{
     code?: string | string[];
+    email?: string | string[];
     error_description?: string | string[];
   }>();
 
-  const [pronto, setPronto] = useState(false);
+  const emailParam = Array.isArray(params.email)
+    ? params.email[0]
+    : params.email;
+  const codigoDoLink = Array.isArray(params.code)
+    ? params.code[0]
+    : params.code;
+
+  // Fluxo principal: codigo numerico enviado por e-mail, digitado no app.
+  // Fluxo secundario: link do e-mail (so funciona no mesmo navegador).
+  const modoCodigo = !codigoDoLink && !params.error_description;
+
+  const [pronto, setPronto] = useState(modoCodigo);
+  const [email, setEmail] = useState(emailParam ?? "");
+  const [codigo, setCodigo] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [senha, setSenha] = useState("");
   const [confirmacao, setConfirmacao] = useState("");
@@ -36,7 +50,7 @@ export default function RedefinirSenha() {
   const iniciou = useRef(false);
 
   useEffect(() => {
-    if (iniciou.current) {
+    if (iniciou.current || modoCodigo) {
       return;
     }
 
@@ -92,6 +106,21 @@ export default function RedefinirSenha() {
   }
 
   async function salvar() {
+    if (modoCodigo) {
+      if (!email.trim()) {
+        avisar("Informe seu e-mail", "Digite o e-mail da sua conta.");
+        return;
+      }
+
+      if (!/^\d{6,10}$/.test(codigo.trim())) {
+        avisar(
+          "Código inválido",
+          "Digite o código numérico que chegou no seu e-mail."
+        );
+        return;
+      }
+    }
+
     if (senha.length < 6) {
       avisar(
         "Senha inválida",
@@ -110,6 +139,22 @@ export default function RedefinirSenha() {
 
     try {
       setSalvando(true);
+
+      if (modoCodigo) {
+        const { error: erroCodigo } = await supabase.auth.verifyOtp({
+          email: email.trim(),
+          token: codigo.trim(),
+          type: "recovery",
+        });
+
+        if (erroCodigo) {
+          avisar(
+            "Código inválido ou expirado",
+            "Confira o código do e-mail mais recente ou volte ao login e peça um novo."
+          );
+          return;
+        }
+      }
 
       const { error } = await supabase.auth.updateUser({
         password: senha,
@@ -179,8 +224,35 @@ export default function RedefinirSenha() {
         <View style={styles.card}>
           <Text style={styles.titulo}>Nova senha</Text>
           <Text style={styles.mensagem}>
-            Escolha uma nova senha com pelo menos 6 caracteres.
+            {modoCodigo
+              ? "Digite o código que enviamos por e-mail e escolha uma nova senha com pelo menos 6 caracteres."
+              : "Escolha uma nova senha com pelo menos 6 caracteres."}
           </Text>
+
+          {modoCodigo ? (
+            <>
+              <TextInput
+                style={styles.input}
+                placeholder="E-mail da conta"
+                autoCapitalize="none"
+                keyboardType="email-address"
+                value={email}
+                onChangeText={setEmail}
+                editable={!salvando}
+              />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Código do e-mail"
+                autoCapitalize="none"
+                keyboardType="number-pad"
+                maxLength={10}
+                value={codigo}
+                onChangeText={setCodigo}
+                editable={!salvando}
+              />
+            </>
+          ) : null}
 
           <TextInput
             style={styles.input}
