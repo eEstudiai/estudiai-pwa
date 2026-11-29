@@ -9,7 +9,7 @@ import {
   Alert,
   Platform,
 } from "react-native";
-import { avisar } from "../../services/avisos";
+import { avisar, confirmar } from "../../services/avisos";
 import { voltar } from "../../services/navegacao";
 import ImagemAjustada from "../../components/ImagemAjustada";
 import CriarFlashcardManual from "../../components/CriarFlashcardManual";
@@ -346,9 +346,10 @@ export default function HistoricoDetalhe() {
 
       if (Platform.OS === "web") {
         if (
-          window.confirm(
-            `Excluir questão?\n\n${mensagemConfirmacao}`
-          )
+          await confirmar("Excluir questão?", mensagemConfirmacao, {
+            textoConfirmar: "Excluir",
+            destrutivo: true,
+          })
         ) {
           await confirmarExclusao();
         }

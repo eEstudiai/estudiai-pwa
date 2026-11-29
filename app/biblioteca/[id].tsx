@@ -3,7 +3,7 @@ import React, {
   useState,
   useRef,
 } from "react";
-import { avisar } from "../../services/avisos";
+import { avisar, confirmar } from "../../services/avisos";
 import { voltar } from "../../services/navegacao";
 
 import {
@@ -427,9 +427,9 @@ export default function DetalhesMaterial() {
 
       if (Platform.OS === "web") {
         if (
-          window.confirm(
-            `Preparar apostila?\n\n${mensagemConfirmacao}`
-          )
+          await confirmar("Preparar apostila?", mensagemConfirmacao, {
+            textoConfirmar: "Preparar",
+          })
         ) {
           await executarPreparacao();
         }
@@ -579,7 +579,7 @@ export default function DetalhesMaterial() {
     };
 
   const confirmarExclusao =
-    () => {
+    async () => {
       if (!material) {
         return;
       }
@@ -591,7 +591,12 @@ export default function DetalhesMaterial() {
           : "O PDF e o registro da apostila serão removidos. Esta ação não pode ser desfeita.";
 
       if (Platform.OS === "web") {
-        if (window.confirm(`Excluir apostila?\n\n${mensagem}`)) {
+        if (
+          await confirmar("Excluir apostila?", mensagem, {
+            textoConfirmar: "Excluir",
+            destrutivo: true,
+          })
+        ) {
           void excluirMaterial();
         }
 

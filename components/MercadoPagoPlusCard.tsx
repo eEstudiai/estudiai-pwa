@@ -9,6 +9,7 @@ import {
 } from "react-native";
 
 import { supabase } from "../services/supabase";
+import { confirmar } from "../services/avisos";
 
 type PlusOffer = {
   success: boolean;
@@ -364,8 +365,10 @@ export default function MercadoPagoPlusCard({
   };
 
   const cancelarAssinatura = async () => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmar(
+      "Cancelar a renovação?",
       "Cancelar a renovação do EstudaIA Plus pelo Mercado Pago? Seu acesso continua até o fim do período já pago.",
+      { textoConfirmar: "Cancelar renovação", textoCancelar: "Voltar", destrutivo: true },
     );
     if (!confirmed) return;
 

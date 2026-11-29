@@ -26,6 +26,7 @@ import {
 import Constants from "expo-constants";
 
 import { supabase } from "../services/supabase";
+import { confirmar } from "../services/avisos";
 import ConnectionStatus from "../components/ConnectionStatus";
 import PromotionalNotificationsSettings from "../components/PromotionalNotificationsSettings";
 
@@ -219,8 +220,10 @@ export default function ConfiguracoesScreen() {
 
   const sair = async () => {
     if (Platform.OS === "web") {
-      const confirmou = window.confirm(
-        "Deseja realmente sair do EstudaIA?"
+      const confirmou = await confirmar(
+        "Sair da conta",
+        "Deseja realmente sair do EstudaIA?",
+        { textoConfirmar: "Sair", destrutivo: true }
       );
 
       if (confirmou) {
@@ -289,18 +292,22 @@ export default function ConfiguracoesScreen() {
     São usadas duas confirmações para
     reduzir o risco de exclusão acidental.
   */
-  const excluirConta = () => {
+  const excluirConta = async () => {
     if (Platform.OS === "web") {
-      const confirmouPrimeiraEtapa = window.confirm(
-        "Excluir minha conta?\n\nEsta ação excluirá permanentemente sua conta e os dados associados ao EstudaIA. Esta ação não poderá ser desfeita."
+      const confirmouPrimeiraEtapa = await confirmar(
+        "Excluir minha conta?",
+        "Esta ação excluirá permanentemente sua conta e os dados associados ao EstudaIA. Esta ação não poderá ser desfeita.",
+        { textoConfirmar: "Continuar", destrutivo: true }
       );
 
       if (!confirmouPrimeiraEtapa) {
         return;
       }
 
-      const confirmouEtapaFinal = window.confirm(
-        "Confirmar exclusão\n\nTem certeza de que deseja excluir permanentemente sua conta?"
+      const confirmouEtapaFinal = await confirmar(
+        "Confirmar exclusão",
+        "Tem certeza de que deseja excluir permanentemente sua conta?",
+        { textoConfirmar: "Excluir conta", destrutivo: true }
       );
 
       if (confirmouEtapaFinal) {

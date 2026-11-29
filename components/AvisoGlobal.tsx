@@ -1,14 +1,41 @@
 import { useEffect, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { AvisoTela, inscreverAviso } from "../services/avisos";
+import {
+  AvisoTela,
+  ConfirmacaoTela,
+  inscreverAviso,
+  inscreverConfirmacao,
+} from "../services/avisos";
 
 const TEMPO_EXIBICAO_MS = 7000;
 
 export default function AvisoGlobal() {
   const [aviso, setAviso] = useState<AvisoTela | null>(null);
+  const [confirmacao, setConfirmacao] = useState<ConfirmacaoTela | null>(null);
 
   useEffect(() => inscreverAviso(setAviso), []);
+
+  useEffect(
+    () =>
+      inscreverConfirmacao((nova) => {
+        // Se ja havia uma pergunta aberta, ela conta como "nao".
+        setConfirmacao((anterior) => {
+          anterior?.resolver(false);
+          return nova;
+        });
+      }),
+    []
+  );
+
+  function responder(confirmou: boolean) {
+    if (!confirmacao) {
+      return;
+    }
+
+    confirmacao.resolver(confirmou);
+    setConfirmacao(null);
+  }
 
   useEffect(() => {
     if (!aviso) {
@@ -20,11 +47,52 @@ export default function AvisoGlobal() {
     return () => clearTimeout(temporizador);
   }, [aviso]);
 
-  if (Platform.OS !== "web" || !aviso) {
+  if (Platform.OS !== "web") {
     return null;
   }
 
+  const janelaConfirmacao = confirmacao ? (
+    <View style={s.fundoConfirmacao}>
+      <Pressable
+        accessibilityLabel="Cancelar"
+        onPress={() => responder(false)}
+        style={s.toqueFora}
+      />
+      <View accessibilityRole="alert" style={s.caixaConfirmacao}>
+        <Text style={s.tituloConfirmacao}>{confirmacao.titulo}</Text>
+        {confirmacao.mensagem ? (
+          <Text style={s.mensagemConfirmacao}>{confirmacao.mensagem}</Text>
+        ) : null}
+        <View style={s.botoesConfirmacao}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => responder(false)}
+            style={[s.botaoConfirmacao, s.botaoCancelar]}
+          >
+            <Text style={s.textoCancelar}>{confirmacao.textoCancelar}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => responder(true)}
+            style={[
+              s.botaoConfirmacao,
+              confirmacao.destrutivo ? s.botaoDestrutivo : s.botaoPrimario,
+            ]}
+          >
+            <Text style={s.textoConfirmar}>{confirmacao.textoConfirmar}</Text>
+          </Pressable>
+        </View>
+      </View>
+    </View>
+  ) : null;
+
+  if (!aviso) {
+    return janelaConfirmacao;
+  }
+
   return (
+    <>
+    {janelaConfirmacao}
     <View pointerEvents="box-none" style={s.camada}>
       <Pressable
         accessibilityRole="alert"
@@ -38,10 +106,78 @@ export default function AvisoGlobal() {
         <Text style={s.fechar}>Toque para fechar</Text>
       </Pressable>
     </View>
+    </>
   );
 }
 
 const s = StyleSheet.create({
+  fundoConfirmacao: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 10000,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+    backgroundColor: "rgba(15, 23, 42, 0.55)",
+  },
+  toqueFora: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  caixaConfirmacao: {
+    width: "100%",
+    maxWidth: 420,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 18,
+    padding: 20,
+  },
+  tituloConfirmacao: {
+    color: "#111827",
+    fontSize: 19,
+    fontWeight: "800",
+  },
+  mensagemConfirmacao: {
+    color: "#4B5563",
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 8,
+  },
+  botoesConfirmacao: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    marginTop: 20,
+  },
+  botaoConfirmacao: {
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    marginLeft: 10,
+  },
+  botaoCancelar: {
+    backgroundColor: "#EEF2F7",
+  },
+  botaoPrimario: {
+    backgroundColor: "#1769D2",
+  },
+  botaoDestrutivo: {
+    backgroundColor: "#DC2626",
+  },
+  textoCancelar: {
+    color: "#374151",
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  textoConfirmar: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "800",
+  },
   camada: {
     position: "absolute",
     top: 72,
