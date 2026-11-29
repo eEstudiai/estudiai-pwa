@@ -748,8 +748,13 @@ export default function Historico() {
           const textoResposta = limparMarkdown(
             resposta?.answer
           )
+            .replace(
+              /(?:^|\n)\s*P[áa]gina de refer[êe]ncia\s*:\s*\d+[^\n]*/gi,
+              ""
+            )
             .replace(/\s*\n+\s*/g, " ")
-            .replace(/\s*(\.{3}|…)\s*$/, "");
+            .replace(/\s*(\.{3}|…)\s*$/, "")
+            .trim();
 
           // Primeira frase (a resposta direta) em destaque.
           const corte = textoResposta.search(/[.!?](\s|$)/);
