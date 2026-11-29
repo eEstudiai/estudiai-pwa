@@ -48,6 +48,8 @@ export default function RedefinirSenha() {
   const [confirmacao, setConfirmacao] = useState("");
   const [salvando, setSalvando] = useState(false);
   const iniciou = useRef(false);
+  // O codigo so vale uma vez: depois de aceito, nao e enviado de novo.
+  const codigoAceito = useRef(false);
 
   useEffect(() => {
     if (iniciou.current || modoCodigo) {
@@ -140,7 +142,7 @@ export default function RedefinirSenha() {
     try {
       setSalvando(true);
 
-      if (modoCodigo) {
+      if (modoCodigo && !codigoAceito.current) {
         const { error: erroCodigo } = await supabase.auth.verifyOtp({
           email: email.trim(),
           token: codigo.trim(),
@@ -154,6 +156,8 @@ export default function RedefinirSenha() {
           );
           return;
         }
+
+        codigoAceito.current = true;
       }
 
       const { error } = await supabase.auth.updateUser({
@@ -161,7 +165,14 @@ export default function RedefinirSenha() {
       });
 
       if (error) {
-        avisar("Não foi possível alterar a senha", error.message);
+        avisar(
+          "Não foi possível alterar a senha",
+          /different from the old password/i.test(error.message)
+            ? "A nova senha precisa ser diferente da senha atual."
+            : /at least|weak|short/i.test(error.message)
+              ? "Escolha uma senha mais forte, com pelo menos 6 caracteres."
+              : error.message
+        );
         return;
       }
 
