@@ -1401,10 +1401,10 @@ export default function ResumoMaterialScreen() {
                 styles.vazioTexto
               }
             >
-              Quando a geração pela IA
-              estiver disponível, o
-              resumo desta apostila
-              aparecerá aqui.
+              Escolha o tamanho do resumo
+              acima e toque em Gerar
+              resumo. Ele aparecerá
+              aqui.
             </Text>
           </View>
         )}

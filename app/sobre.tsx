@@ -118,11 +118,14 @@ export default function SobreScreen() {
         </Text>
 
         <Text style={s.texto}>
-          Você poderá cadastrar
-          apostilas, fotografar questões
-          e receber respostas baseadas
-          no conteúdo enviado para sua
-          biblioteca.
+          Você cadastra suas apostilas,
+          fotografa ou digita questões e
+          recebe respostas baseadas no
+          conteúdo da sua biblioteca.
+          Também pode gerar resumos,
+          simulados, mapas mentais e
+          flashcards com revisão
+          espaçada de cada apostila.
         </Text>
       </View>
 
@@ -156,21 +159,23 @@ export default function SobreScreen() {
         </View>
 
         <Text style={s.texto}>
-          A proposta do EstudaIA é
-          utilizar as apostilas
-          cadastradas pelo próprio
-          usuário como fonte principal
-          para responder às questões.
+          O EstudaIA usa as apostilas
+          cadastradas por você como
+          fonte para responder às
+          questões e criar os conteúdos
+          de estudo.
         </Text>
 
         <Text style={s.texto}>
           Quando o material não oferecer
           suporte suficiente para uma
-          resposta, o aplicativo deverá
-          informar que não foi possível
-          confirmar a resposta, evitando
+          resposta, o aplicativo informa
+          que não foi possível confirmar
+          a resposta, evitando
           apresentar informações como se
-          fossem verdadeiras.
+          fossem verdadeiras. Confira
+          sempre a página de referência
+          no seu material.
         </Text>
       </View>
 
@@ -204,14 +209,16 @@ export default function SobreScreen() {
         </View>
 
         <Text style={s.texto}>
-          O objetivo é permitir que uma
-          questão seja fotografada pelo
-          celular e analisada pelo
-          EstudaIA.
+          Você pode fotografar uma
+          questão, escolher uma imagem
+          da galeria ou digitar a
+          pergunta, e o EstudaIA a
+          analisa com base nos seus
+          materiais.
         </Text>
 
         <Text style={s.texto}>
-          A resposta poderá apresentar
+          A resposta apresenta
           alternativa, explicação,
           confiança da análise, material
           utilizado como fonte e página
@@ -254,8 +261,8 @@ export default function SobreScreen() {
           Quando a questão envolver
           matemática financeira e o
           material cadastrado oferecer
-          suporte, o EstudaIA poderá
-          apresentar também os passos
+          suporte, o EstudaIA apresenta
+          também os passos
           necessários para realizar o
           cálculo na HP-12C.
         </Text>
