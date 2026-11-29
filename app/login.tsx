@@ -583,6 +583,26 @@ export default function Login() {
                   Criar minha conta
                 </Text>
               </TouchableOpacity>
+
+              <Text style={styles.textoLegal}>
+                Ao entrar ou criar sua conta, você concorda com os{" "}
+                <Text
+                  style={styles.linkLegal}
+                  onPress={() => router.push("/termos-de-uso")}
+                  accessibilityRole="link"
+                >
+                  Termos de Uso
+                </Text>{" "}
+                e com a{" "}
+                <Text
+                  style={styles.linkLegal}
+                  onPress={() => router.push("/politica-privacidade")}
+                  accessibilityRole="link"
+                >
+                  Política de Privacidade
+                </Text>
+                .
+              </Text>
             </View>
           </View>
         </ScrollView>
@@ -822,6 +842,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 7,
+  },
+
+  textoLegal: {
+    marginTop: 16,
+    fontSize: 12,
+    lineHeight: 18,
+    color: "#64748B",
+    textAlign: "center",
+  },
+
+  linkLegal: {
+    color: "#1769D2",
+    fontWeight: "700",
+    textDecorationLine: "underline",
   },
 
   textoBotaoSecundario: {

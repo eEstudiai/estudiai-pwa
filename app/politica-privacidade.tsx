@@ -34,7 +34,7 @@ export default function PoliticaPrivacidade() {
         </Text>
 
         <Text style={styles.updated}>
-          Última atualização: 16 de setembro de 2026
+          Última atualização: 28 de novembro de 2026
         </Text>
 
         <Text style={styles.intro}>
@@ -130,6 +130,31 @@ export default function PoliticaPrivacidade() {
           </Bullet>
 
           <Bullet>
+            flashcards (cartões de estudo) gerados a
+            partir dos materiais e seu progresso de
+            revisão;
+          </Bullet>
+
+          <Bullet>
+            informações sobre o plano e a assinatura
+            (situação, período e identificadores da
+            transação). Os dados completos do cartão são
+            tratados diretamente pelo Mercado Pago ou
+            pelo Google Play e não ficam armazenados no
+            EstudaIA;
+          </Bullet>
+
+          <Bullet>
+            identificador do dispositivo para envio de
+            notificações, quando o usuário autoriza;
+          </Bullet>
+
+          <Bullet>
+            nome e e-mail da conta Google, quando o
+            usuário escolhe entrar com o Google;
+          </Bullet>
+
+          <Bullet>
             informações técnicas necessárias ao
             funcionamento, segurança, diagnóstico e
             prevenção de falhas do serviço.
@@ -149,7 +174,9 @@ export default function PoliticaPrivacidade() {
             e organizar os materiais do usuário;
             processar apostilas; analisar questões;
             gerar respostas e explicações; criar
-            resumos, simulados e mapas mentais; manter
+            resumos, simulados, mapas mentais e flashcards; processar e
+            confirmar pagamentos e controlar o plano contratado;
+            enviar notificações autorizadas; manter
             histórico e resultados associados à conta;
             evitar processamento repetido
             desnecessário; manter a segurança e
@@ -288,6 +315,40 @@ export default function PoliticaPrivacidade() {
             processamento de conteúdo, interpretação de
             questões e pesquisa em materiais
             disponibilizados para essas funcionalidades.
+          </Paragraph>
+
+          <Text style={styles.provider}>
+            Mercado Pago
+          </Text>
+
+          <Paragraph>
+            Utilizado para processar a assinatura do
+            plano Plus na versão para navegador. Os
+            dados do cartão são informados e tratados
+            pelo Mercado Pago, que também possui sua
+            própria política de privacidade.
+          </Paragraph>
+
+          <Text style={styles.provider}>
+            Google
+          </Text>
+
+          <Paragraph>
+            Utilizado para o login com a conta Google e,
+            na versão para Android, para a assinatura
+            pelo Google Play e o envio de notificações.
+          </Paragraph>
+
+          <Text style={styles.provider}>
+            Expo
+          </Text>
+
+          <Paragraph>
+            Utilizado como intermediário para o envio de
+            notificações ao dispositivo, quando o
+            usuário as autoriza. O usuário pode
+            desativá-las a qualquer momento nas
+            configurações do aparelho ou do navegador.
           </Paragraph>
 
           <Paragraph>

@@ -34,7 +34,7 @@ export default function TermosDeUso() {
         </Text>
 
         <Text style={styles.updated}>
-          Última atualização: 16 de setembro de 2026
+          Última atualização: 28 de novembro de 2026
         </Text>
 
         <Text style={styles.intro}>
@@ -292,7 +292,69 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="12. Privacidade e proteção de dados">
+        <Section title="12. Plano Plus, pagamentos e cancelamento">
+          <Paragraph>
+            O EstudaIA oferece um plano gratuito, com
+            limites de uso, e o plano pago EstudaIA Plus,
+            que amplia esses limites. O valor, a
+            periodicidade e os limites de cada plano são
+            informados na tela do plano antes da
+            contratação.
+          </Paragraph>
+
+          <Paragraph>
+            Na versão para navegador, a assinatura do
+            Plus é uma cobrança recorrente mensal no
+            cartão de crédito, processada pelo Mercado
+            Pago. O EstudaIA não recebe nem armazena os
+            dados completos do cartão, que são tratados
+            pelo Mercado Pago. Na versão para Android, a
+            assinatura é contratada, cobrada e gerenciada
+            pelo Google Play, conforme as regras dessa
+            plataforma.
+          </Paragraph>
+
+          <Paragraph>
+            A assinatura é renovada automaticamente a
+            cada período até que a renovação seja
+            cancelada. O usuário pode cancelar a
+            renovação quando quiser, na tela do plano no
+            aplicativo (versão para navegador), no
+            Mercado Pago ou no Google Play, conforme o
+            caso. Após o cancelamento, o acesso ao Plus
+            continua até o fim do período já pago e não
+            há nova cobrança.
+          </Paragraph>
+
+          <Paragraph>
+            Quando a contratação ocorrer fora de
+            estabelecimento comercial, como pela
+            internet, o consumidor poderá desistir da
+            assinatura em até 7 dias a contar da
+            contratação, com devolução dos valores pagos,
+            nos termos do Código de Defesa do Consumidor.
+            Para isso, basta enviar a solicitação ao
+            e-mail de contato indicado nestes Termos. No
+            Google Play, os pedidos de reembolso também
+            seguem as regras da plataforma.
+          </Paragraph>
+
+          <Paragraph>
+            Se o pagamento não for confirmado ou a
+            renovação falhar, o acesso ao Plus poderá ser
+            encerrado e a conta voltará aos limites do
+            plano gratuito, sem perda dos materiais já
+            enviados.
+          </Paragraph>
+
+          <Paragraph>
+            Valores e condições do plano poderão ser
+            alterados para novos períodos, com aviso
+            prévio ao usuário.
+          </Paragraph>
+        </Section>
+
+        <Section title="13. Privacidade e proteção de dados">
           <Paragraph>
             O tratamento de dados pessoais relacionado
             ao uso do EstudaIA é descrito na Política de
@@ -315,7 +377,7 @@ export default function TermosDeUso() {
           </Pressable>
         </Section>
 
-        <Section title="13. Exclusão da conta">
+        <Section title="14. Exclusão da conta">
           <Paragraph>
             O usuário poderá solicitar a exclusão da
             própria conta utilizando a funcionalidade
@@ -337,7 +399,7 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="14. Limitação de responsabilidade">
+        <Section title="15. Limitação de responsabilidade">
           <Paragraph>
             O EstudaIA busca oferecer ferramentas úteis
             para estudo, mas não garante que conteúdos
@@ -360,7 +422,7 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="15. Suspensão ou encerramento">
+        <Section title="16. Suspensão ou encerramento">
           <Paragraph>
             O acesso ao EstudaIA poderá ser limitado,
             suspenso ou encerrado quando necessário para
@@ -377,7 +439,7 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="16. Alterações destes Termos">
+        <Section title="17. Alterações destes Termos">
           <Paragraph>
             Estes Termos poderão ser atualizados em
             razão de alterações no EstudaIA, em suas
@@ -393,7 +455,7 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="17. Legislação aplicável">
+        <Section title="18. Legislação aplicável">
           <Paragraph>
             Estes Termos serão interpretados de acordo
             com a legislação brasileira aplicável,
@@ -403,7 +465,7 @@ export default function TermosDeUso() {
           </Paragraph>
         </Section>
 
-        <Section title="18. Contato">
+        <Section title="19. Contato">
           <Paragraph>
             Dúvidas ou solicitações relacionadas ao
             EstudaIA ou a estes Termos de Uso poderão

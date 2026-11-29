@@ -168,3 +168,9 @@ Somente web (nao portar):
 - Flashcards: carta no formato de baralho (retrato 5:7, tamanho fixo, texto longo rola dentro) com efeito de virar em 3D, via `components/CartaVirando.tsx`. Sem SQL/deploy. Testado no iPhone (web); no Android usa driver nativo, testar apos o proximo build.
 - Contas sem limite (admin_unlimited_access): get_my_usage_status e get_my_material_usage agora devolvem remaining=999 para elas (SQL rodado; originais renomeados para *_base, que nao devem ser apagadas). plus.web.tsx mostra "sem limite" quando remaining >= 999. plus.tsx (Android) nao mostra "restantes"; ao incluir, tratar 999 do mesmo jeito.
 - Hub de flashcards recarrega o resumo ("Revisao de hoje") ao terminar de criar o pacote.
+
+## Textos legais (2026-11-28)
+- Login/cadastro com aviso e links para Termos de Uso e Política de Privacidade; as duas páginas abrem sem login.
+- Termos: nova seção 12 (Plano Plus, cobrança recorrente, cancelamento, desistência de 7 dias do CDC, Google Play).
+- Privacidade: flashcards, dados de assinatura, push, login Google; prestadores Mercado Pago, Google e Expo.
+- Pendente: revisão por advogado antes de publicar na Google Play.
