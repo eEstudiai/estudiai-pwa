@@ -703,7 +703,15 @@ export default function HistoricoDetalhe() {
                 s.respostaTexto
               }
             >
-              {limparMarkdown(resposta.answer)}
+              {resposta.source_page
+                ? limparMarkdown(resposta.answer)
+                    .replace(
+                      /(?:^|\n)\s*P[áa]gina de refer[êe]ncia\s*:\s*\d+[^\n]*/gi,
+                      ""
+                    )
+                    .replace(/\n{3,}/g, "\n\n")
+                    .trim()
+                : limparMarkdown(resposta.answer)}
             </Text>
           </View>
 

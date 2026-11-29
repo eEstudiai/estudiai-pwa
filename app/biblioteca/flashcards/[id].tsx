@@ -315,8 +315,11 @@ export default function FlashcardsApostilaScreen() {
           <Text style={s.aviso}>Isso pode levar até 1 minuto.</Text>
         ) : uso ? (
           <Text style={s.aviso}>
-            Pacotes usados: {uso.used} de {uso.limit}
-            {uso.plan === "free" ? " (acesso gratuito)" : " neste período"}.
+            {uso.remaining >= 999
+              ? `Pacotes usados: ${uso.used}. Sua conta não tem limite.`
+              : `Pacotes usados: ${uso.used} de ${uso.limit}${
+                  uso.plan === "free" ? " (acesso gratuito)" : " neste período"
+                }.`}{" "}
             Estudar e revisar não gastam nada.
           </Text>
         ) : (
