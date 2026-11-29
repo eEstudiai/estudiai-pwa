@@ -26,8 +26,8 @@ Fase 1 - Refinamentos
 - [x] (erros de PDF em biblioteca/[id] e Historico/[id] agora visiveis na web) [ ] Mensagens de carregamento/erro mais claras; feedback de falha de
       upload/conexao
 - [x] Melhorar apresentacao do Historico (2026-11-28: cartao novo - pergunta como titulo com miniatura da foto, resposta com a 1a frase em destaque, data relativa, selos de pagina (azul) e confianca (ambar se < 70%), cartao inteiro tocavel, grupos Hoje/Ontem/Esta semana/mes; antes, desempenho feito - carrega 15 questoes por vez com "Carregar mais"/rolagem, URLs das imagens em lote numa unica chamada, contador vem do total no banco; sem SQL/deploy; testar no Android apos o proximo build)
-- [ ] Revisao de textos e pequenos ajustes visuais
-- [ ] Comunicacao/branding do e-mail de confirmacao (painel Supabase)
+- [x] Revisao de textos e pequenos ajustes visuais (2026-11-28: telas revisadas, Alert.alert -> avisar na web, textos Sobre/Resumo/Ajustes/Inicio, Historico sem pagina duplicada na lista e no detalhe, flashcards com "sem limite" na conta ilimitada, links de Termos/Privacidade no login)
+- [x] Comunicacao/branding do e-mail de confirmacao (2026-11-28, painel Supabase: modelos "Confirm sign up" e "Reset password" com visual EstudaIA, botao e links de Termos/Privacidade; o corpo do Reset password estava com texto de convite). Pendente: remetente proprio (SMTP) e testar com um cadastro real
 
 Fase 2 - Desempenho e erros
 - [x] (1a versao no Historico: simulados) Painel de desempenho e progresso (acertos, erros, aproveitamento,
@@ -36,7 +36,7 @@ Fase 2 - Desempenho e erros
 - [x] (1a versao: por apostila e paginas dos erros; sem "assunto" por IA) Painel de recomendacoes "Estudar agora" no Historico: reler a pagina, simulado dos meus erros (abre com foco ligado)
 
 Fase 3 - Simulado
-- [ ] Simulado 2.0 (parcial):
+- [x] Simulado 2.0:
       [x] dificuldade (misto/facil/media/dificil) e foco nos meus erros
           (generate-quiz usa difficulty e focusErrors; PRECISA DE DEPLOY)
       [x] cronometro ao responder (pode esconder) e tempo total/media no resultado (so tela; tempo nao e salvo no banco)
@@ -174,3 +174,4 @@ Somente web (nao portar):
 - Termos: nova seção 12 (Plano Plus, cobrança recorrente, cancelamento, desistência de 7 dias do CDC, Google Play).
 - Privacidade: flashcards, dados de assinatura, push, login Google; prestadores Mercado Pago, Google e Expo.
 - Pendente: revisão por advogado antes de publicar na Google Play.
+- Lacuna encontrada: o app NAO tem "Esqueci minha senha" (nenhuma chamada resetPasswordForEmail nem tela de nova senha). Quem cria conta por e-mail/senha e esquece a senha nao consegue recuperar; entra pelo Google ou fica sem acesso. Sugestao: link "Esqueci minha senha" no login + tela de redefinicao (o modelo de e-mail ja esta pronto).
