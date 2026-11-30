@@ -30,6 +30,11 @@ const itens: ItemNav[] = [
     rota: "/biblioteca",
   },
   {
+    label: "Plano",
+    icon: "🗓️",
+    rota: "/plano",
+  },
+  {
     label: "Questão",
     icon: "📷",
     rota: "/questao",

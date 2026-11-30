@@ -483,20 +483,6 @@ export default function Biblioteca() {
         </Pressable>
       ) : null}
 
-      {!enviando ? (
-        <Pressable
-          style={({ pressed }) => [
-            s.botaoPlano,
-            pressed && s.botaoAdicionarPressionado,
-          ]}
-          onPress={() => router.push("/plano" as any)}
-          accessibilityRole="button"
-        >
-          <Text style={s.botaoPlanoTexto}>🗓️ Plano de estudo</Text>
-          <Text style={s.botaoPlanoSeta}>›</Text>
-        </Pressable>
-      ) : null}
-
       <ConnectionStatus
         visible={erroConexao}
         message="Não foi possível carregar sua biblioteca. Verifique sua conexão com a internet e puxe a tela para baixo para tentar novamente."
@@ -774,30 +760,6 @@ const s =
 
     botaoAdicionarPressionado: {
       opacity: 0.88,
-    },
-
-    botaoPlano: {
-      marginTop: 8,
-      paddingVertical: 12,
-      paddingHorizontal: 16,
-      borderRadius: 14,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      borderWidth: 1,
-      borderColor: "#CBD9EE",
-      backgroundColor: "#FFFFFF",
-    },
-
-    botaoPlanoTexto: {
-      color: "#2956A0",
-      fontSize: 15,
-      fontWeight: "800",
-    },
-
-    botaoPlanoSeta: {
-      color: "#2956A0",
-      fontSize: 22,
     },
 
     botaoCancelarEnvio: {

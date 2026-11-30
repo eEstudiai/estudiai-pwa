@@ -14,7 +14,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../services/supabase";
 import { avisar } from "../services/avisos";
-import { voltar } from "../services/navegacao";
 import {
   DIAS_SEMANA,
   criarPlano,
@@ -158,10 +157,6 @@ export default function PlanoEstudo() {
   return (
     <SafeAreaView style={s.tela}>
       <ScrollView contentContainerStyle={s.conteudo}>
-        <Pressable onPress={() => voltar("/biblioteca")} accessibilityRole="button">
-          <Text style={s.voltar}>‹ Voltar</Text>
-        </Pressable>
-
         <Text style={s.kicker}>ESTUDAIA · PLANO</Text>
         <Text style={s.titulo}>Plano de estudo</Text>
         <Text style={s.subtitulo}>
@@ -319,7 +314,6 @@ function CartaoPlano({ plano }: { plano: PlanoEstudo }) {
 const s = StyleSheet.create({
   tela: { flex: 1, backgroundColor: "#F3F7FC" },
   conteudo: { padding: 20, paddingBottom: 60 },
-  voltar: { color: "#2956A0", fontSize: 16, fontWeight: "700", marginBottom: 12 },
   kicker: { color: "#6B8FCB", fontSize: 12, fontWeight: "800", letterSpacing: 2 },
   titulo: { color: "#16213E", fontSize: 30, fontWeight: "800", marginTop: 4 },
   subtitulo: { color: "#64748B", fontSize: 14, lineHeight: 20, marginTop: 6, marginBottom: 18 },

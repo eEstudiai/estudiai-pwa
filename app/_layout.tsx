@@ -87,6 +87,7 @@ function AuthGate() {
   const telasComBarra = [
     "/",
     "/biblioteca",
+    "/plano",
     "/questao",
     "/historico",
     "/configuracoes",
