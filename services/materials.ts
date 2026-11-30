@@ -1,5 +1,15 @@
 import { supabase } from "./supabase";
 
+// Tamanho maximo de cada PDF no bucket "study-materials" (30 MB).
+// Obs.: as mensagens abaixo nao usam a palavra "limite", pois a tela de
+// Biblioteca interrompe o envio dos demais PDFs quando ve essa palavra
+// (que indica o limite do plano).
+const TAMANHO_MAXIMO_PDF_BYTES = 30 * 1024 * 1024;
+
+function formatarMb(bytes: number) {
+  return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",");
+}
+
 export async function uploadMaterial(
   uri: string,
   fileName: string,
@@ -38,6 +48,17 @@ export async function uploadMaterial(
     );
   }
 
+  const tamanhoBytes =
+    fileBody instanceof Blob
+      ? fileBody.size
+      : fileBody.byteLength;
+
+  if (tamanhoBytes > TAMANHO_MAXIMO_PDF_BYTES) {
+    throw new Error(
+      `O PDF "${fileName}" tem ${formatarMb(tamanhoBytes)} MB e o máximo permitido é ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo.`
+    );
+  }
+
   const safeFileName = fileName
     .replace(/[\\/]/g, "-")
     .trim();
@@ -67,7 +88,9 @@ export async function uploadMaterial(
 
   if (uploadError) {
     throw new Error(
-      `Não foi possível enviar o PDF: ${uploadError.message}`
+      /maximum allowed size|exceeded/i.test(uploadError.message)
+        ? `O PDF "${fileName}" é maior que o máximo permitido de ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo.`
+        : `Não foi possível enviar o PDF: ${uploadError.message}`
     );
   }
 
