@@ -1,10 +1,10 @@
 import { supabase } from "./supabase";
 
-// Tamanho maximo de cada PDF no bucket "study-materials" (30 MB).
+// Tamanho maximo de cada PDF no bucket "study-materials" (35 MB).
 // Obs.: as mensagens abaixo nao usam a palavra "limite", pois a tela de
 // Biblioteca interrompe o envio dos demais PDFs quando ve essa palavra
 // (que indica o limite do plano).
-const TAMANHO_MAXIMO_PDF_BYTES = 30 * 1024 * 1024;
+const TAMANHO_MAXIMO_PDF_BYTES = 35 * 1024 * 1024;
 
 function formatarMb(bytes: number) {
   return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",");
