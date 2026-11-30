@@ -31,8 +31,17 @@ type MaterialPronto = { id: string; title: string };
 
 const OPCOES_HORAS = [0.5, 1, 1.5, 2, 3, 4];
 
+/* Digita so numeros: 07122026 vira 07/12/2026. */
+function mascararData(texto: string) {
+  const n = texto.replace(/\D/g, "").slice(0, 8);
+  if (n.length <= 2) return n;
+  if (n.length <= 4) return `${n.slice(0, 2)}/${n.slice(2)}`;
+  return `${n.slice(0, 2)}/${n.slice(2, 4)}/${n.slice(4)}`;
+}
+
 export default function PlanoEstudo() {
   const [carregando, setCarregando] = useState(true);
+  const [recarregando, setRecarregando] = useState(true);
   const [planos, setPlanos] = useState<PlanoEstudo[]>([]);
   const [materiais, setMateriais] = useState<MaterialPronto[]>([]);
   const [criando, setCriando] = useState(false);
@@ -45,6 +54,7 @@ export default function PlanoEstudo() {
   const [escolhidos, setEscolhidos] = useState<string[]>([]);
 
   const carregar = useCallback(async () => {
+    setRecarregando(true);
     try {
       const [lista, { data }] = await Promise.all([
         listarPlanos(),
@@ -60,6 +70,7 @@ export default function PlanoEstudo() {
       avisar("Plano de estudo", e?.message || "Não foi possível carregar.");
     } finally {
       setCarregando(false);
+      setRecarregando(false);
     }
   }, []);
 
@@ -132,10 +143,17 @@ export default function PlanoEstudo() {
         itens: resultado.itens,
       });
 
-      if (resultado.apertado) {
+      if (resultado.apertado || resultado.minutosRevisao < 10) {
+        const detalhes: string[] = [];
+        if (resultado.apertado) {
+          detalhes.push(`cada assunto ficou com só ${resultado.minutosPorAssunto} min de estudo`);
+        }
+        if (resultado.minutosRevisao < 10) {
+          detalhes.push(`a revisão ficou com só ${resultado.minutosRevisao} min por assunto`);
+        }
         avisar(
-          "Ritmo apertado",
-          `Cada assunto ficou com só ${resultado.minutosPorAssunto} min. Considere mais horas por dia, mais dias da semana ou uma data de prova mais distante.`
+          "Prazo curto",
+          `Plano criado, mas ${detalhes.join(" e ")}. Considere mais horas por dia, mais dias da semana ou uma data de prova mais distante.`
         );
       }
 
@@ -190,7 +208,7 @@ export default function PlanoEstudo() {
                 <TextInput
                   style={s.campo}
                   value={dataProva}
-                  onChangeText={setDataProva}
+                  onChangeText={(t) => setDataProva(mascararData(t))}
                   placeholder="DD/MM/AAAA"
                   keyboardType="numbers-and-punctuation"
                   maxLength={10}
@@ -243,7 +261,7 @@ export default function PlanoEstudo() {
                         onPress={() => alternarMaterial(m.id)}
                       >
                         <Text style={s.caixa}>{marcado ? "☑" : "☐"}</Text>
-                        <Text style={s.apostilaTexto} numberOfLines={2}>
+                        <Text style={s.apostilaTexto}>
                           {m.title}
                         </Text>
                       </Pressable>
@@ -283,7 +301,7 @@ export default function PlanoEstudo() {
               <CartaoPlano key={p.id} plano={p} />
             ))}
 
-            {planos.length === 0 && !criando ? (
+            {planos.length === 0 && !criando && !recarregando ? (
               <Text style={s.vazio}>Você ainda não criou nenhum plano.</Text>
             ) : null}
           </>
@@ -300,7 +318,7 @@ function CartaoPlano({ plano }: { plano: PlanoEstudo }) {
       onPress={() => router.push(`/plano/${plano.id}` as any)}
       accessibilityRole="button"
     >
-      <Text style={s.cartaoPlanoTitulo} numberOfLines={2}>
+      <Text style={s.cartaoPlanoTitulo}>
         {plano.title}
       </Text>
       <Text style={s.cartaoPlanoInfo}>

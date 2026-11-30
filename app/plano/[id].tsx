@@ -177,7 +177,7 @@ export default function DetalhePlano() {
                         <Text style={[s.itemTopico, item.done && s.riscado]}>
                           {item.topic}
                         </Text>
-                        <Text style={s.itemMeta} numberOfLines={1}>
+                        <Text style={s.itemMeta}>
                           {item.material_title}
                           {item.pages ? ` · págs. ${item.pages}` : ""} · {item.minutes} min
                         </Text>

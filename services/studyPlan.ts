@@ -89,6 +89,7 @@ export type ResultadoPlano = {
   diasDeEstudo: number;
   diasDeRevisao: number;
   minutosPorAssunto: number;
+  minutosRevisao: number;
   apertado: boolean;
 };
 
@@ -96,7 +97,7 @@ export type ResultadoPlano = {
   Distribui os assuntos das apostilas pelos dias disponiveis ate a prova.
   - Dias de estudo: do inicio ate o dia anterior a prova, so nos dias da
     semana escolhidos.
-  - Os ultimos ~20% dos dias (pelo menos 1, quando houver 4 ou mais dias)
+  - Os ultimos ~25% dos dias (pelo menos 1, quando houver 4 ou mais dias)
     viram revisao dos assuntos ja estudados.
   - O tempo diario (horas) e dividido entre os assuntos do dia.
 */
@@ -130,7 +131,7 @@ export function montarPlano(entrada: EntradaPlano): ResultadoPlano {
     );
   }
 
-  const diasRevisao = dias.length >= 4 ? Math.max(1, Math.round(dias.length * 0.2)) : 0;
+  const diasRevisao = dias.length >= 4 ? Math.max(1, Math.round(dias.length * 0.25)) : 0;
   const diasEstudo = dias.length - diasRevisao;
   const orcamento = Math.round(entrada.horasPorDia * 60);
 
@@ -166,15 +167,17 @@ export function montarPlano(entrada: EntradaPlano): ResultadoPlano {
   };
 
   const minutosEstudo = distribuir(dias.slice(0, diasEstudo), topicos, "study");
-  if (diasRevisao > 0) {
-    distribuir(dias.slice(diasEstudo), topicos, "review");
-  }
+  const minutosRevisao =
+    diasRevisao > 0
+      ? distribuir(dias.slice(diasEstudo), topicos, "review")
+      : minutosEstudo;
 
   return {
     itens,
     diasDeEstudo: diasEstudo,
     diasDeRevisao: diasRevisao,
     minutosPorAssunto: minutosEstudo,
+    minutosRevisao,
     apertado: minutosEstudo < 15,
   };
 }
