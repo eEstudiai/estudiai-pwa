@@ -26,7 +26,12 @@ type UsoFlashcards = {
 };
 
 export default function FlashcardsApostilaScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // "assunto" e "paginas" chegam do Plano de estudo: os cartoes sao so desse assunto.
+  const { id, assunto, paginas } = useLocalSearchParams<{
+    id: string;
+    assunto?: string;
+    paginas?: string;
+  }>();
 
   const [titulo, setTitulo] = useState("");
   const [pronta, setPronta] = useState(true);
@@ -113,6 +118,8 @@ export default function FlashcardsApostilaScreen() {
             materialId: id,
             cardCount: quantidade,
             focusErrors: focoErros,
+            topic: assunto || undefined,
+            pages: paginas || undefined,
           },
         }
       );
@@ -234,8 +241,11 @@ export default function FlashcardsApostilaScreen() {
       <View style={s.card}>
         <Text style={s.cardTitulo}>Criar novos cartões</Text>
         <Text style={s.texto}>
-          A IA cria cartões de memorização somente com o conteúdo desta
-          apostila, indicando a página de cada resposta.
+          {assunto
+            ? `A IA cria cartões somente sobre o assunto "${assunto}"${
+                paginas ? ` (páginas ${paginas})` : ""
+              }, indicando a página de cada resposta.`
+            : "A IA cria cartões de memorização somente com o conteúdo desta apostila, indicando a página de cada resposta."}
         </Text>
 
         <View style={s.quantidades}>

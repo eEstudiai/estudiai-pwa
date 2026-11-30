@@ -72,9 +72,12 @@ type BlocoResumo =
     };
 
 export default function ResumoMaterialScreen() {
-  const { id } =
+  // "assunto" e "paginas" chegam do Plano de estudo: o resumo e so desse assunto.
+  const { id, assunto, paginas } =
     useLocalSearchParams<{
       id: string;
+      assunto?: string;
+      paginas?: string;
     }>();
 
   const [material, setMaterial] =
@@ -193,11 +196,12 @@ export default function ResumoMaterialScreen() {
           );
         }
 
-        const {
-          data: resumoData,
-          error: resumoError,
-        } = await supabase
-          .from("material_summaries")
+        const consultaResumo = supabase
+          .from(
+            assunto
+              ? "material_topic_summaries"
+              : "material_summaries"
+          )
           .select(
             `
             id,
@@ -218,8 +222,15 @@ export default function ResumoMaterialScreen() {
           .eq(
             "summary_type",
             tipoResumo
-          )
-          .maybeSingle();
+          );
+
+        const {
+          data: resumoData,
+          error: resumoError,
+        } = await (assunto
+          ? consultaResumo.eq("topic", assunto)
+          : consultaResumo
+        ).maybeSingle();
 
         if (resumoError) {
           console.log(
@@ -247,7 +258,7 @@ export default function ResumoMaterialScreen() {
       } finally {
         setCarregando(false);
       }
-    }, [id, tipoResumo]);
+    }, [id, tipoResumo, assunto]);
 
   // Tela cheia de carregamento so na primeira vez; ao voltar de outra tela,
   // atualiza em segundo plano.
@@ -315,6 +326,12 @@ export default function ResumoMaterialScreen() {
 
                 summaryType:
                   tipoResumo,
+
+                topic:
+                  assunto || undefined,
+
+                pages:
+                  paginas || undefined,
               },
             }
           );
@@ -1047,7 +1064,9 @@ export default function ResumoMaterialScreen() {
           </Text>
 
           <Text style={styles.subtitulo}>
-            Resumo com IA
+            {assunto
+              ? `Resumo do assunto: ${assunto}`
+              : "Resumo com IA"}
           </Text>
         </View>
 

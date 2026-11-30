@@ -82,12 +82,16 @@ export default function DetalhePlano() {
     }
   };
 
-  const abrir = (rota: string, materialId: string | null) => {
-    if (!materialId) {
+  // Abre a ferramenta ja filtrada no assunto da tarefa.
+  const abrir = (rota: string, item: ItemPlano) => {
+    if (!item.material_id) {
       avisar("Apostila removida", "Esta apostila não está mais na sua biblioteca.");
       return;
     }
-    router.push(`/biblioteca/${rota}/${materialId}` as any);
+    router.push({
+      pathname: `/biblioteca/${rota}/${item.material_id}`,
+      params: { assunto: item.topic, paginas: item.pages },
+    } as any);
   };
 
   const arquivar = async () => {
@@ -185,13 +189,13 @@ export default function DetalhePlano() {
                     </Pressable>
 
                     <View style={s.atalhos}>
-                      <Pressable style={s.atalho} onPress={() => abrir("resumo", item.material_id)}>
+                      <Pressable style={s.atalho} onPress={() => abrir("resumo", item)}>
                         <Text style={s.atalhoTexto}>Resumo</Text>
                       </Pressable>
-                      <Pressable style={s.atalho} onPress={() => abrir("flashcards", item.material_id)}>
+                      <Pressable style={s.atalho} onPress={() => abrir("flashcards", item)}>
                         <Text style={s.atalhoTexto}>Flashcards</Text>
                       </Pressable>
-                      <Pressable style={s.atalho} onPress={() => abrir("simulado", item.material_id)}>
+                      <Pressable style={s.atalho} onPress={() => abrir("simulado", item)}>
                         <Text style={s.atalhoTexto}>Simulado</Text>
                       </Pressable>
                     </View>

@@ -55,10 +55,13 @@ type SimuladoSalvo = {
 };
 
 export default function SimuladoMaterialScreen() {
-  const { id, foco } =
+  // "assunto" e "paginas" chegam do Plano de estudo: o simulado ja abre so nesse assunto.
+  const { id, foco, assunto, paginas } =
     useLocalSearchParams<{
       id: string;
       foco?: string;
+      assunto?: string;
+      paginas?: string;
     }>();
 
   const [
@@ -94,7 +97,9 @@ export default function SimuladoMaterialScreen() {
   >(null);
   const [assuntosAbertos, setAssuntosAbertos] = useState(false);
   const [carregandoAssuntos, setCarregandoAssuntos] = useState(false);
-  const [escolhidos, setEscolhidos] = useState<string[]>([]);
+  const [escolhidos, setEscolhidos] = useState<string[]>(
+    assunto ? [String(assunto)] : []
+  );
 
   async function abrirAssuntos() {
     if (assuntosAbertos) {
@@ -412,8 +417,11 @@ export default function SimuladoMaterialScreen() {
                 topics:
                   escolhidos.map((nome) => {
                     const item = assuntos?.find((x) => x.name === nome);
-                    return item?.pages
-                      ? `${nome} (páginas ${item.pages})`
+                    const paginasDoAssunto =
+                      item?.pages ||
+                      (nome === assunto ? paginas : "");
+                    return paginasDoAssunto
+                      ? `${nome} (páginas ${paginasDoAssunto})`
                       : nome;
                   }),
               },

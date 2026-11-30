@@ -46,6 +46,7 @@ export default function PlanoEstudo() {
   const [materiais, setMateriais] = useState<MaterialPronto[]>([]);
   const [criando, setCriando] = useState(false);
   const [gerando, setGerando] = useState(false);
+  const [andamento, setAndamento] = useState<string | null>(null);
 
   const [titulo, setTitulo] = useState("");
   const [dataProva, setDataProva] = useState("");
@@ -114,9 +115,15 @@ export default function PlanoEstudo() {
     setGerando(true);
     try {
       const apostilas: ApostilaParaPlano[] = [];
-      for (const id of escolhidos) {
+      for (let i = 0; i < escolhidos.length; i++) {
+        const id = escolhidos[i];
         const material = materiais.find((m) => m.id === id);
         if (!material) continue;
+        setAndamento(
+          escolhidos.length > 1
+            ? `Analisando apostila ${i + 1} de ${escolhidos.length}...`
+            : "Analisando a apostila..."
+        );
         const topics = await listarAssuntosDaApostila(id);
         apostilas.push({ id, title: material.title, topics });
       }
@@ -166,6 +173,7 @@ export default function PlanoEstudo() {
       avisar("Plano de estudo", e?.message || "Não foi possível gerar o plano.");
     } finally {
       setGerando(false);
+      setAndamento(null);
     }
   };
 
@@ -276,7 +284,7 @@ export default function PlanoEstudo() {
                   accessibilityRole="button"
                 >
                   <Text style={s.botaoPrincipalTexto}>
-                    {gerando ? "Montando seu plano..." : "Gerar plano"}
+                    {gerando ? andamento ?? "Montando seu plano..." : "Gerar plano"}
                   </Text>
                 </Pressable>
                 {gerando ? (
