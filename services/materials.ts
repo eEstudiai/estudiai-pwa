@@ -10,6 +10,30 @@ function formatarMb(bytes: number) {
   return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",");
 }
 
+// Detecta o sistema do usuario (web via navigator, app nativo via Platform)
+// para sugerir um jeito de reduzir ou dividir o PDF.
+function sugestaoParaReduzirPdf(): string {
+  let ua = "";
+  try {
+    ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
+  } catch {
+    ua = "";
+  }
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    return "No iPhone/iPad: use o app iLovePDF ou Smallpdf (gratuitos) para comprimir ou dividir o PDF.";
+  }
+  if (/Android/i.test(ua)) {
+    return "No Android: use o app iLovePDF, Smallpdf ou Xodo para comprimir ou dividir o PDF.";
+  }
+  if (/Macintosh|Mac OS X/i.test(ua)) {
+    return "No Mac: abra o PDF na Pré-visualização > Arquivo > Exportar > Filtro Quartz \"Reduzir tamanho do arquivo\", ou use ilovepdf.com para comprimir/dividir.";
+  }
+  if (/Windows/i.test(ua)) {
+    return "No Windows: use ilovepdf.com ou smallpdf.com (comprimir/dividir), ou o programa gratuito PDFsam Basic para dividir.";
+  }
+  return "Use o iLovePDF ou o Smallpdf (ilovepdf.com / smallpdf.com) para comprimir ou dividir o PDF.";
+}
+
 export async function uploadMaterial(
   uri: string,
   fileName: string,
@@ -55,7 +79,7 @@ export async function uploadMaterial(
 
   if (tamanhoBytes > TAMANHO_MAXIMO_PDF_BYTES) {
     throw new Error(
-      `O PDF "${fileName}" tem ${formatarMb(tamanhoBytes)} MB e o máximo permitido é ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo.`
+      `O PDF "${fileName}" tem ${formatarMb(tamanhoBytes)} MB e o máximo permitido é ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo. ${sugestaoParaReduzirPdf()}`
     );
   }
 
@@ -89,7 +113,7 @@ export async function uploadMaterial(
   if (uploadError) {
     throw new Error(
       /maximum allowed size|exceeded/i.test(uploadError.message)
-        ? `O PDF "${fileName}" é maior que o máximo permitido de ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo.`
+        ? `O PDF "${fileName}" é maior que o máximo permitido de ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo. ${sugestaoParaReduzirPdf()}`
         : `Não foi possível enviar o PDF: ${uploadError.message}`
     );
   }
