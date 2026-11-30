@@ -34,10 +34,23 @@ function sugestaoParaReduzirPdf(): string {
   return "Use o iLovePDF ou o Smallpdf (ilovepdf.com / smallpdf.com) para comprimir ou dividir o PDF.";
 }
 
+// Permite cancelar um envio em andamento. A tela marca "cancelado" e o envio
+// para no proximo ponto seguro, removendo o PDF que ja tenha subido.
+export type CancelamentoEnvio = {
+  cancelado: boolean;
+  aoCancelar?: () => void;
+};
+
+export function cancelarEnvio(token: CancelamentoEnvio) {
+  token.cancelado = true;
+  token.aoCancelar?.();
+}
+
 export async function uploadMaterial(
   uri: string,
   fileName: string,
-  browserFile?: Blob
+  browserFile?: Blob,
+  cancelamento?: CancelamentoEnvio
 ) {
   // 1. Confirma o usuário autenticado
   const {
@@ -81,6 +94,10 @@ export async function uploadMaterial(
     throw new Error(
       `O PDF "${fileName}" tem ${formatarMb(tamanhoBytes)} MB e o máximo permitido é ${formatarMb(TAMANHO_MAXIMO_PDF_BYTES)} MB por arquivo. Divida o PDF em partes menores ou comprima o arquivo e tente de novo. ${sugestaoParaReduzirPdf()}`
     );
+  }
+
+  if (cancelamento?.cancelado) {
+    throw new Error("Envio cancelado.");
   }
 
   const safeFileName = fileName
@@ -146,6 +163,12 @@ export async function uploadMaterial(
         );
       }
     };
+
+  // Cancelado durante o envio do arquivo: remove o PDF e nao cadastra.
+  if (cancelamento?.cancelado) {
+    await removerPdfEnviado();
+    throw new Error("Envio cancelado.");
+  }
 
   // 4. O servidor verifica o plano
   // e cria o registro em materials.

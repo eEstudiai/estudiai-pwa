@@ -23,7 +23,11 @@ import {
 import * as DocumentPicker from "expo-document-picker";
 
 import { supabase } from "../services/supabase";
-import { uploadMaterial } from "../services/materials";
+import {
+  uploadMaterial,
+  cancelarEnvio,
+  type CancelamentoEnvio,
+} from "../services/materials";
 import ConnectionStatus from "../components/ConnectionStatus";
 
 type Material = {
@@ -53,6 +57,16 @@ export default function Biblioteca() {
 
   const [avisoEnvio, setAvisoEnvio] =
     useState<{ texto: string; erro: boolean } | null>(null);
+
+  // Token do envio em andamento (permite o botao "Cancelar envio").
+  const cancelamentoRef = useRef<CancelamentoEnvio | null>(null);
+  const [cancelando, setCancelando] = useState(false);
+
+  const cancelarEnvioAtual = () => {
+    if (!cancelamentoRef.current) return;
+    setCancelando(true);
+    cancelarEnvio(cancelamentoRef.current);
+  };
 
   const [erroConexao, setErroConexao] =
     useState(false);
@@ -224,8 +238,19 @@ export default function Biblioteca() {
       let limiteAtingido = false;
       let ultimoErro = "";
       let ultimoErroIA = "";
+      let cancelado = false;
+
+      const cancelamento: CancelamentoEnvio = { cancelado: false };
+      cancelamentoRef.current = cancelamento;
+      setCancelando(false);
 
       for (let i = 0; i < arquivos.length; i++) {
+        if (cancelamento.cancelado) {
+          cancelado = true;
+          naoEnviados += arquivos.length - i;
+          break;
+        }
+
         const arquivo = arquivos[i];
 
         setProgressoEnvio({
@@ -235,11 +260,25 @@ export default function Biblioteca() {
         });
 
         try {
-          const resultadoEnvio = await uploadMaterial(
+          const envio = uploadMaterial(
             arquivo.uri,
             arquivo.name,
-            arquivo.file
+            arquivo.file,
+            cancelamento
           );
+          // Ao cancelar, a tela e liberada na hora; o envio termina em segundo
+          // plano removendo o PDF que ja tenha subido.
+          const aviso = new Promise<"cancelado">((resolve) => {
+            cancelamento.aoCancelar = () => resolve("cancelado");
+          });
+          const resultadoEnvio = await Promise.race([envio, aviso]);
+
+          if (resultadoEnvio === "cancelado") {
+            envio.catch(() => {});
+            cancelado = true;
+            naoEnviados += arquivos.length - i;
+            break;
+          }
 
           if (resultadoEnvio.processingError) {
             comFalhaIA += 1;
@@ -257,6 +296,13 @@ export default function Biblioteca() {
             typeof error?.message === "string" ? error.message : "";
 
           ultimoErro = mensagemErro;
+
+          if (cancelamento.cancelado) {
+            cancelado = true;
+            naoEnviados += arquivos.length - i;
+            break;
+          }
+
           naoEnviados += 1;
 
           // Limite do plano: os proximos tambem seriam recusados.
@@ -284,7 +330,11 @@ export default function Biblioteca() {
         );
       }
 
-      if (limiteAtingido) {
+      if (cancelado) {
+        partes.push(
+          `Envio cancelado. ${naoEnviados} PDF(s) não foi(ram) enviado(s).`
+        );
+      } else if (limiteAtingido) {
         partes.push(
           `Limite de apostilas do seu plano atingido. ${naoEnviados} não foi(ram) enviado(s).`
         );
@@ -311,7 +361,7 @@ export default function Biblioteca() {
 
       setAvisoEnvio({
         texto: partes.join(" "),
-        erro: comFalhaIA > 0 || naoEnviados > 0,
+        erro: !cancelado && (comFalhaIA > 0 || naoEnviados > 0),
       });
 
       await carregarMateriais();
@@ -324,6 +374,8 @@ export default function Biblioteca() {
         erro: true,
       });
     } finally {
+      cancelamentoRef.current = null;
+      setCancelando(false);
       setEnviando(false);
       setProgressoEnvio(null);
     }
@@ -413,6 +465,23 @@ export default function Biblioteca() {
         </View>
         <Text style={s.botaoAdicionarSeta}>›</Text>
       </Pressable>
+
+      {enviando ? (
+        <Pressable
+          style={({ pressed }) => [
+            s.botaoCancelarEnvio,
+            pressed && s.botaoAdicionarPressionado,
+          ]}
+          onPress={cancelarEnvioAtual}
+          disabled={cancelando}
+          accessibilityRole="button"
+          accessibilityLabel="Cancelar envio"
+        >
+          <Text style={s.botaoCancelarEnvioTexto}>
+            {cancelando ? "Cancelando..." : "Cancelar envio"}
+          </Text>
+        </Pressable>
+      ) : null}
 
       <ConnectionStatus
         visible={erroConexao}
@@ -691,6 +760,22 @@ const s =
 
     botaoAdicionarPressionado: {
       opacity: 0.88,
+    },
+
+    botaoCancelarEnvio: {
+      marginTop: 8,
+      paddingVertical: 11,
+      borderRadius: 12,
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: "#FECACA",
+      backgroundColor: "#FEF2F2",
+    },
+
+    botaoCancelarEnvioTexto: {
+      color: "#B91C1C",
+      fontSize: 14,
+      fontWeight: "700",
     },
 
     botaoAdicionando: {
