@@ -110,8 +110,87 @@ export default function ResumoMaterialScreen() {
     null
   );
 
+  // Evita que a resposta de uma carga antiga (outro tamanho de resumo)
+  // sobrescreva a mais recente quando o usuario troca de tamanho rapido.
+  const cargaRef = useRef(0);
+
+  const [
+    carregandoResumo,
+    setCarregandoResumo,
+  ] = useState(false);
+
+  // So mostra o resumo se for do tamanho selecionado.
+  const resumoAtual =
+    resumo &&
+    resumo.summary_type ===
+      tipoResumo
+      ? resumo
+      : null;
+
+  const tipoRef = useRef<TipoResumo>(tipoResumo);
+  const userIdRef = useRef<string | null>(null);
+
+  // Busca apenas o resumo do tamanho escolhido (troca rapida de tamanho).
+  const carregarSoResumo = useCallback(
+    async (tipo: TipoResumo) => {
+      const minhaCarga = ++cargaRef.current;
+      const userId = userIdRef.current;
+
+      if (!id || !userId) {
+        return false;
+      }
+
+      try {
+        const consulta = supabase
+          .from(
+            assunto
+              ? "material_topic_summaries"
+              : "material_summaries"
+          )
+          .select(
+            "id, summary_type, content, created_at, updated_at"
+          )
+          .eq("material_id", id)
+          .eq("user_id", userId)
+          .eq("summary_type", tipo);
+
+        const { data, error } = await (assunto
+          ? consulta.eq("topic", assunto)
+          : consulta
+        ).maybeSingle();
+
+        if (minhaCarga !== cargaRef.current) {
+          return true;
+        }
+
+        if (error) {
+          console.log("ERRO AO CARREGAR RESUMO:", error);
+          setResumo(null);
+        } else {
+          setResumo(data ? (data as Resumo) : null);
+        }
+      } catch (error) {
+        console.log("ERRO INESPERADO NO RESUMO:", error);
+      } finally {
+        if (minhaCarga === cargaRef.current) {
+          setCarregandoResumo(false);
+        }
+      }
+
+      return true;
+    },
+    [id, assunto]
+  );
+
   const carregarDados =
     useCallback(async () => {
+      const minhaCarga =
+        ++cargaRef.current;
+
+      const obsoleta = () =>
+        minhaCarga !==
+        cargaRef.current;
+
       try {
         setMensagemErro(null);
 
@@ -127,6 +206,12 @@ export default function ResumoMaterialScreen() {
           error: userError,
         } =
           await supabase.auth.getUser();
+
+        if (obsoleta()) {
+          return;
+        }
+
+        userIdRef.current = user?.id ?? null;
 
         if (userError || !user) {
           setMensagemErro(
@@ -163,6 +248,10 @@ export default function ResumoMaterialScreen() {
           return;
         }
 
+        if (obsoleta()) {
+          return;
+        }
+
         setMaterial(
           materialData as Material
         );
@@ -178,6 +267,10 @@ export default function ResumoMaterialScreen() {
             "summary_ai_enabled"
           )
           .maybeSingle();
+
+        if (obsoleta()) {
+          return;
+        }
 
         if (configError) {
           console.log(
@@ -221,7 +314,7 @@ export default function ResumoMaterialScreen() {
           )
           .eq(
             "summary_type",
-            tipoResumo
+            tipoRef.current
           );
 
         const {
@@ -231,6 +324,10 @@ export default function ResumoMaterialScreen() {
           ? consultaResumo.eq("topic", assunto)
           : consultaResumo
         ).maybeSingle();
+
+        if (obsoleta()) {
+          return;
+        }
 
         if (resumoError) {
           console.log(
@@ -247,6 +344,10 @@ export default function ResumoMaterialScreen() {
           );
         }
       } catch (error) {
+        if (obsoleta()) {
+          return;
+        }
+
         console.log(
           "ERRO INESPERADO NA TELA DE RESUMO:",
           error
@@ -256,9 +357,12 @@ export default function ResumoMaterialScreen() {
           "Ocorreu um erro ao carregar o resumo."
         );
       } finally {
-        setCarregando(false);
+        if (!obsoleta()) {
+          setCarregando(false);
+          setCarregandoResumo(false);
+        }
       }
-    }, [id, tipoResumo, assunto]);
+    }, [id, assunto]);
 
   // Tela cheia de carregamento so na primeira vez; ao voltar de outra tela,
   // atualiza em segundo plano.
@@ -290,7 +394,21 @@ export default function ResumoMaterialScreen() {
   const selecionarTipo = (
     tipo: TipoResumo
   ) => {
+    if (tipo === tipoResumo) {
+      return;
+    }
+
+    tipoRef.current = tipo;
+    setCarregandoResumo(true);
     setTipoResumo(tipo);
+
+    carregarSoResumo(tipo).then(
+      (ok) => {
+        if (!ok) {
+          carregarDados();
+        }
+      }
+    );
   };
 
   const gerarResumo =
@@ -1370,7 +1488,7 @@ export default function ResumoMaterialScreen() {
               : "Resumo médio"}
         </Text>
 
-        {resumo ? (
+        {resumoAtual ? (
           <>
             <View
               style={
@@ -1378,7 +1496,7 @@ export default function ResumoMaterialScreen() {
               }
             >
               {renderizarResumo(
-                resumo.content
+                resumoAtual.content
               )}
             </View>
 
@@ -1389,10 +1507,18 @@ export default function ResumoMaterialScreen() {
             >
               Atualizado em{" "}
               {formatarData(
-                resumo.updated_at
+                resumoAtual.updated_at
               )}
             </Text>
           </>
+        ) : carregandoResumo ? (
+          <View
+            style={
+              styles.vazioContainer
+            }
+          >
+            <ActivityIndicator />
+          </View>
         ) : (
           <View
             style={
