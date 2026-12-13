@@ -158,7 +158,7 @@ export default function PlusWebScreen() {
           • 20 pacotes de flashcards por mês (até 30 cartões cada)
         </Text>
         <Text style={styles.benefitMuted}>
-          No plano gratuito: 1 pacote de flashcards com até 10 cartões.
+          No plano gratuito: 2 pacotes de flashcards com até 10 cartões cada.
         </Text>
       </View>
 

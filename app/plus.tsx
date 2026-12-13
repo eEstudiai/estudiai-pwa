@@ -796,7 +796,7 @@ export default function PlusScreen() {
 
         <Beneficio
           titulo="20 pacotes de flashcards por mês"
-          descricao="Até 30 cartões por pacote. No plano gratuito: 1 pacote de até 10 cartões."
+          descricao="Até 30 cartões por pacote. No plano gratuito: 2 pacotes de até 10 cartões cada."
         />
       </View>
 
