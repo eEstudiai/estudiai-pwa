@@ -432,7 +432,7 @@ export default function MercadoPagoPlusCard({
 
       {loading ? (
         <View style={styles.loading}>
-          <ActivityIndicator color="#0B3FA8" />
+          <ActivityIndicator color="#0754D6" />
           <Text style={styles.description}>Consultando sua assinatura...</Text>
         </View>
       ) : isPlus ? (
@@ -457,7 +457,7 @@ export default function MercadoPagoPlusCard({
               ]}
             >
               {working ? (
-                <ActivityIndicator color="#0B3FA8" />
+                <ActivityIndicator color="#0754D6" />
               ) : (
                 <Text style={styles.secondaryButtonText}>
                   Cancelar renovação
@@ -540,7 +540,7 @@ export default function MercadoPagoPlusCard({
           >
             {working ? (
               <ActivityIndicator
-                color={cardPublicKey ? "#0B3FA8" : "#FFFFFF"}
+                color={cardPublicKey ? "#0754D6" : "#FFFFFF"}
               />
             ) : (
               <Text
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   price: {
-    color: "#0B3FA8",
+    color: "#0754D6",
     fontSize: 27,
     fontWeight: "900",
     marginBottom: 8,
@@ -632,7 +632,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     alignItems: "center",
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     borderRadius: 12,
     justifyContent: "center",
     marginTop: 16,
@@ -647,7 +647,7 @@ const styles = StyleSheet.create({
   secondaryButton: {
     alignItems: "center",
     backgroundColor: "#FFFFFF",
-    borderColor: "#0B3FA8",
+    borderColor: "#0754D6",
     borderRadius: 12,
     borderWidth: 1,
     justifyContent: "center",
@@ -656,14 +656,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   secondaryButtonText: {
-    color: "#0B3FA8",
+    color: "#0754D6",
     fontSize: 14,
     fontWeight: "800",
   },
   notice: {
     backgroundColor: "#EEF4FF",
     borderRadius: 10,
-    color: "#183D7A",
+    color: "#101010",
     fontSize: 13,
     lineHeight: 19,
     marginTop: 14,

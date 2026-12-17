@@ -53,7 +53,7 @@ export default function CriarFlashcardManual({
   if (criado) {
     return (
       <View style={s.criado}>
-        <Text style={s.criadoTitulo}>✅ Flashcard criado</Text>
+        <Text style={s.criadoTitulo}>Flashcard criado</Text>
         <Text style={s.criadoTexto}>
           Ele já entra na sua revisão de hoje, no pacote "Meus cartões" desta
           apostila.
@@ -69,14 +69,14 @@ export default function CriarFlashcardManual({
         style={s.botaoAbrir}
         onPress={() => setAberto(true)}
       >
-        <Text style={s.botaoAbrirTexto}>🃏 Criar flashcard desta questão</Text>
+        <Text style={s.botaoAbrirTexto}>Criar flashcard desta questão</Text>
       </Pressable>
     );
   }
 
   return (
     <View style={s.card}>
-      <Text style={s.titulo}>🃏 Novo flashcard</Text>
+      <Text style={s.titulo}>Novo flashcard</Text>
 
       <Text style={s.rotulo}>FRENTE (pergunta)</Text>
       <TextInput
@@ -138,10 +138,10 @@ const s = StyleSheet.create({
     paddingVertical: 13,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1D4ED8",
+    borderColor: "#0754D6",
     backgroundColor: "#FFFFFF",
   },
-  botaoAbrirTexto: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
+  botaoAbrirTexto: { fontSize: 14, fontWeight: "800", color: "#0754D6" },
   card: {
     marginTop: 14,
     backgroundColor: "#FFFFFF",
@@ -150,7 +150,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E8ECF2",
   },
-  titulo: { fontSize: 16, fontWeight: "900", color: "#0B1F4B" },
+  titulo: { fontSize: 16, fontWeight: "900", color: "#101010" },
   rotulo: { marginTop: 12, fontSize: 11, fontWeight: "800", color: "#6B7280", letterSpacing: 0.5 },
   campo: {
     marginTop: 4,
@@ -166,7 +166,7 @@ const s = StyleSheet.create({
   },
   dica: { marginTop: 10, fontSize: 12, lineHeight: 17, color: "#94A3B8" },
   linha: { flexDirection: "row", gap: 12, marginTop: 12, alignItems: "center" },
-  botaoSalvar: { backgroundColor: "#1D4ED8", borderRadius: 12, paddingVertical: 11, paddingHorizontal: 18 },
+  botaoSalvar: { backgroundColor: "#0754D6", borderRadius: 12, paddingVertical: 11, paddingHorizontal: 18 },
   botaoSalvarTexto: { fontSize: 14, fontWeight: "800", color: "#FFFFFF" },
   botaoCancelar: { borderRadius: 12, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 1, borderColor: "#CBD5E1" },
   botaoCancelarTexto: { fontSize: 14, fontWeight: "800", color: "#334155" },

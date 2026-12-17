@@ -119,13 +119,13 @@ export default function PromotionalNotificationsSettings() {
         </View>
 
         {carregando || processando ? (
-          <ActivityIndicator color="#0B3FA8" />
+          <ActivityIndicator color="#0754D6" />
         ) : erroPreferencia ? (
           <Pressable
             accessibilityRole="button"
             onPress={() => setTentativaConsulta((tentativa) => tentativa + 1)}
           >
-            <Text style={{ color: "#0B3FA8", fontWeight: "700" }}>
+            <Text style={{ color: "#0754D6", fontWeight: "700" }}>
               Tentar novamente
             </Text>
           </Pressable>
@@ -138,7 +138,7 @@ export default function PromotionalNotificationsSettings() {
               processando
             }
             trackColor={{ false: "#CBD5E1", true: "#93B4F5" }}
-            thumbColor={ativado ? "#0B3FA8" : "#F8FAFC"}
+            thumbColor={ativado ? "#0754D6" : "#F8FAFC"}
           />
         )}
       </View>

@@ -1,3 +1,6 @@
+import AvisoIA from "../../../components/AvisoIA";
+import Pulso from "../../../components/Pulso";
+import Icone, { NomeIcone } from "../../../components/Icone";
 import React, {
   useCallback,
   useMemo,
@@ -607,61 +610,61 @@ export default function MapaMentalScreen() {
     switch (tipo) {
       case "topic":
         return {
-          icone: "📚",
+          icone: "livro",
           texto: "Tópico",
         };
 
       case "concept":
         return {
-          icone: "💡",
+          icone: "lampada",
           texto: "Conceito",
         };
 
       case "rule":
         return {
-          icone: "📌",
+          icone: "pin",
           texto: "Regra",
         };
 
       case "formula":
         return {
-          icone: "🧮",
+          icone: "calculadora",
           texto: "Fórmula",
         };
 
       case "deadline":
         return {
-          icone: "⏱️",
+          icone: "relogio",
           texto: "Prazo",
         };
 
       case "exception":
         return {
-          icone: "↪️",
+          icone: "seta",
           texto: "Exceção",
         };
 
       case "comparison":
         return {
-          icone: "⚖️",
+          icone: "balanca",
           texto: "Comparação",
         };
 
       case "process":
         return {
-          icone: "➡️",
+          icone: "seta",
           texto: "Processo",
         };
 
       case "warning":
         return {
-          icone: "⚠️",
+          icone: "alerta",
           texto: "Atenção",
         };
 
       case "data":
         return {
-          icone: "📊",
+          icone: "grafico",
           texto: "Dado",
         };
 
@@ -678,7 +681,7 @@ export default function MapaMentalScreen() {
   ) => {
     switch (importancia) {
       case "high":
-        return "⭐ Importante";
+        return "Importante";
 
       case "medium":
         return "Relevante";
@@ -788,7 +791,7 @@ export default function MapaMentalScreen() {
         const info =
           obterTipo(tipo);
 
-        return `${info.icone} ${info.texto}`;
+        return `${info.texto}`;
       });
 
   const renderizarNo = (
@@ -862,13 +865,7 @@ export default function MapaMentalScreen() {
                 styles.noTituloArea
               }
             >
-              <Text
-                style={
-                  styles.tipoIcone
-                }
-              >
-                {tipo.icone}
-              </Text>
+              <View style={styles.tipoIcone}><IconeTipo valor={tipo.icone} tamanho={22} cor="#0754D6" /></View>
 
               <View
                 style={{
@@ -958,7 +955,7 @@ export default function MapaMentalScreen() {
                       styles.badgePaginaTexto
                     }
                   >
-                    📖 {paginas}
+                    {paginas}
                   </Text>
                 </View>
               ) : null}
@@ -1081,7 +1078,7 @@ export default function MapaMentalScreen() {
         <View style={styles.linhaCentralVertical} />
         <Pressable style={styles.ramoPrincipalCard} onPress={() => { if (possuiFilhos) alternarNo(no.id); }}>
           <View style={styles.ramoPrincipalTopo}>
-            <Text style={styles.ramoPrincipalIcone}>{tipo.icone}</Text>
+            <View style={styles.ramoPrincipalIcone}><IconeTipo valor={tipo.icone} tamanho={22} cor="#0754D6" /></View>
             <View style={styles.ramoPrincipalTextoArea}>
               <Text style={styles.ramoPrincipalTitulo}>{no.title}</Text>
               <Text style={styles.ramoPrincipalTipo}>{tipo.texto}</Text>
@@ -1091,7 +1088,7 @@ export default function MapaMentalScreen() {
           {no.summary ? <Text style={styles.ramoPrincipalResumo}>{no.summary}</Text> : null}
           {(importancia || paginas) ? <View style={styles.metadados}>
             {importancia ? <View style={styles.badgeImportancia}><Text style={styles.badgeImportanciaTexto}>{importancia}</Text></View> : null}
-            {paginas ? <View style={styles.badgePagina}><Text style={styles.badgePaginaTexto}>📖 {paginas}</Text></View> : null}
+            {paginas ? <View style={styles.badgePagina}><Text style={styles.badgePaginaTexto}>{paginas}</Text></View> : null}
           </View> : null}
         </Pressable>
         <Pressable
@@ -1103,7 +1100,7 @@ export default function MapaMentalScreen() {
           }}
         >
           <Text style={styles.estudarBotaoTexto}>
-            {topicoEstudo === no.id ? "Fechar estudo do tópico" : "📚 Estudar este tópico"}
+            {topicoEstudo === no.id ? "Fechar estudo do tópico" : "Estudar este tópico"}
           </Text>
         </Pressable>
         {topicoEstudo === no.id ? (() => {
@@ -1124,7 +1121,7 @@ export default function MapaMentalScreen() {
                 onPress={() => void abrirPdfNaPagina(pagina)}
               >
                 <Text style={styles.painelBotaoTexto}>
-                  {abrindoPdf ? "Abrindo PDF..." : pagina ? `📖 Abrir PDF na página ${pagina}` : "📖 Abrir PDF"}
+                  {abrindoPdf ? "Abrindo PDF..." : pagina ? `Abrir PDF na página ${pagina}` : "Abrir PDF"}
                 </Text>
               </Pressable>
               <Pressable
@@ -1132,14 +1129,14 @@ export default function MapaMentalScreen() {
                 style={styles.painelBotaoSec}
                 onPress={() => router.push(`/biblioteca/resumo/${id}` as any)}
               >
-                <Text style={styles.painelBotaoSecTexto}>✨ Ver resumo da apostila</Text>
+                <Text style={styles.painelBotaoSecTexto}>Ver resumo da apostila</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 style={styles.painelBotaoSec}
                 onPress={() => router.push(`/biblioteca/simulado/${id}` as any)}
               >
-                <Text style={styles.painelBotaoSecTexto}>📝 Fazer um simulado da apostila</Text>
+                <Text style={styles.painelBotaoSecTexto}>Fazer um simulado da apostila</Text>
               </Pressable>
               {pontos.length > 0 ? (
                 <View style={styles.painelPontos}>
@@ -1233,13 +1230,7 @@ export default function MapaMentalScreen() {
       <View
         style={styles.erroTela}
       >
-        <Text
-          style={
-            styles.erroIcone
-          }
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={
@@ -1317,7 +1308,7 @@ export default function MapaMentalScreen() {
       <Text
         style={styles.titulo}
       >
-        🧠 Mapa Mental
+        Mapa Mental
       </Text>
 
       <Text
@@ -1362,13 +1353,7 @@ export default function MapaMentalScreen() {
                 styles.temaCentralIcone
               }
             >
-              <Text
-                style={
-                  styles.temaCentralEmoji
-                }
-              >
-                🧠
-              </Text>
+              <Icone nome="mapa" tamanho={30} cor="#FFFFFF" />
             </View>
 
             <Text
@@ -1389,7 +1374,7 @@ export default function MapaMentalScreen() {
               </Text>
             ) : null}
 
-            <View
+            <Pulso><View
               style={
                 styles.salvoBadge
               }
@@ -1401,7 +1386,7 @@ export default function MapaMentalScreen() {
               >
                 ✓ Mapa salvo
               </Text>
-            </View>
+            </View></Pulso>
           </View>
 
           <View
@@ -1446,7 +1431,7 @@ export default function MapaMentalScreen() {
 
           <View style={styles.infoCard}>
             <Text style={styles.infoTitulo}>
-              💡 Como usar
+              Como usar
             </Text>
             <Text style={styles.infoTexto}>
               Toque no + de um tópico para abrir seus conceitos e subtópicos. Use Expandir tudo para visualizar o mapa completo.
@@ -1477,7 +1462,7 @@ export default function MapaMentalScreen() {
 
               {legendaDinamica.temAltaImportancia ? (
                 <Text style={styles.legendaImportancia}>
-                  ⭐ Alta importância para estudo
+                  Alta importância para estudo
                 </Text>
               ) : null}
             </View>
@@ -1510,7 +1495,7 @@ export default function MapaMentalScreen() {
             }}
           >
             <View style={styles.temaCentralMini}>
-              <Text style={styles.temaCentralMiniIcone}>🧠</Text>
+              <Icone nome="mapa" tamanho={26} cor="#FFFFFF" />
               <Text style={styles.temaCentralMiniTitulo}>{conteudo.title}</Text>
               <Text style={styles.temaCentralMiniLegenda}>TEMA CENTRAL</Text>
             </View>
@@ -1529,13 +1514,7 @@ export default function MapaMentalScreen() {
               styles.vazioCard
             }
           >
-            <Text
-              style={
-                styles.vazioIcone
-              }
-            >
-              🧠
-            </Text>
+            <Icone nome="mapa" tamanho={43} />
 
             <Text
               style={
@@ -1569,7 +1548,7 @@ export default function MapaMentalScreen() {
                     styles.iaHabilitadaTexto
                   }
                 >
-                  ✅ Mapa mental com IA habilitado
+                  Mapa mental com IA habilitado
                 </Text>
               </View>
 
@@ -1604,7 +1583,7 @@ export default function MapaMentalScreen() {
                       styles.botaoGerarTexto
                     }
                   >
-                    🧠 Gerar mapa mental
+                    Gerar mapa mental
                   </Text>
                 )}
               </Pressable>
@@ -1628,6 +1607,7 @@ export default function MapaMentalScreen() {
           )}
         </>
       )}
+      <AvisoIA />
     </ScrollView>
   );
 }
@@ -1637,7 +1617,7 @@ const styles =
     tela: {
       flex: 1,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     container: {
@@ -1652,7 +1632,7 @@ const styles =
       justifyContent:
         "center",
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1712,7 +1692,7 @@ const styles =
 
     cabecalhoMapa: {
       backgroundColor:
-        "#2563EB",
+        "#0754D6",
       borderRadius: 22,
       padding: 22,
       alignItems: "center",
@@ -1787,7 +1767,7 @@ const styles =
     controleTexto: {
       fontSize: 12,
       fontWeight: "800",
-      color: "#2563EB",
+      color: "#0754D6",
       textAlign: "center",
     },
 
@@ -1804,28 +1784,28 @@ const styles =
 
     mapaInstrucao: { marginTop: -4, marginBottom: 14, fontSize: 12, lineHeight: 18, color: "#6B7280" },
     indiceCard: { backgroundColor: "#FFFFFF", borderRadius: 18, borderWidth: 1, borderColor: "#DBEAFE", padding: 14, marginBottom: 14 },
-    indiceTitulo: { fontSize: 14, fontWeight: "800", color: "#1E3A8A", marginBottom: 10 },
+    indiceTitulo: { fontSize: 14, fontWeight: "800", color: "#101010", marginBottom: 10 },
     indiceChips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     indiceChip: { backgroundColor: "#EFF6FF", borderWidth: 1, borderColor: "#BFDBFE", borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
-    indiceChipTexto: { fontSize: 12, fontWeight: "700", color: "#1D4ED8" },
+    indiceChipTexto: { fontSize: 12, fontWeight: "700", color: "#0754D6" },
     estudarBotao: { width: "92%", alignSelf: "center", marginTop: 8, paddingVertical: 9, borderRadius: 12, backgroundColor: "#DBEAFE", alignItems: "center" },
-    estudarBotaoTexto: { fontSize: 13, fontWeight: "800", color: "#1D4ED8" },
+    estudarBotaoTexto: { fontSize: 13, fontWeight: "800", color: "#0754D6" },
     painelEstudo: { width: "92%", alignSelf: "center", marginTop: 8, backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#BFDBFE", borderRadius: 16, padding: 14 },
-    painelEstudoTitulo: { fontSize: 15, fontWeight: "900", color: "#1E3A8A", marginBottom: 6 },
+    painelEstudoTitulo: { fontSize: 15, fontWeight: "900", color: "#101010", marginBottom: 6 },
     painelTexto: { fontSize: 13, lineHeight: 19, color: "#374151" },
     painelPontos: { marginTop: 14 },
-    painelSubtitulo: { fontSize: 12, fontWeight: "800", color: "#1D4ED8", marginBottom: 4 },
+    painelSubtitulo: { fontSize: 12, fontWeight: "800", color: "#0754D6", marginBottom: 4 },
     painelPontoItem: { marginBottom: 8 },
-    painelPontoTitulo: { fontSize: 13, fontWeight: "800", color: "#1E3A8A" },
+    painelPontoTitulo: { fontSize: 13, fontWeight: "800", color: "#101010" },
     painelPonto: { fontSize: 12, lineHeight: 18, color: "#374151", marginTop: 1 },
     painelVerMais: { marginTop: 4, paddingVertical: 8, alignItems: "center" },
-    painelVerMaisTexto: { fontSize: 13, fontWeight: "800", color: "#1D4ED8" },
-    painelBotao: { marginTop: 12, backgroundColor: "#1D4ED8", borderRadius: 12, paddingVertical: 11, alignItems: "center" },
+    painelVerMaisTexto: { fontSize: 13, fontWeight: "800", color: "#0754D6" },
+    painelBotao: { marginTop: 12, backgroundColor: "#0754D6", borderRadius: 12, paddingVertical: 11, alignItems: "center" },
     painelBotaoTexto: { fontSize: 13, fontWeight: "800", color: "#FFFFFF" },
     painelBotaoSec: { marginTop: 8, backgroundColor: "#EFF6FF", borderRadius: 12, paddingVertical: 11, alignItems: "center" },
-    painelBotaoSecTexto: { fontSize: 13, fontWeight: "800", color: "#1D4ED8" },
+    painelBotaoSecTexto: { fontSize: 13, fontWeight: "800", color: "#0754D6" },
     mapaVisualArea: { backgroundColor: "#FFFFFF", borderRadius: 22, paddingHorizontal: 14, paddingTop: 18, paddingBottom: 20, marginBottom: 16, overflow: "hidden" },
-    temaCentralMini: { alignSelf: "center", width: "88%", backgroundColor: "#1D4ED8", borderRadius: 18, paddingHorizontal: 16, paddingVertical: 15, alignItems: "center" },
+    temaCentralMini: { alignSelf: "center", width: "88%", backgroundColor: "#0754D6", borderRadius: 18, paddingHorizontal: 16, paddingVertical: 15, alignItems: "center" },
     temaCentralMiniIcone: { fontSize: 24, marginBottom: 5 },
     temaCentralMiniTitulo: { fontSize: 17, lineHeight: 22, fontWeight: "900", color: "#FFFFFF", textAlign: "center" },
     temaCentralMiniLegenda: { marginTop: 5, fontSize: 9, fontWeight: "900", color: "#BFDBFE", letterSpacing: 1 },
@@ -1836,11 +1816,11 @@ const styles =
     ramoPrincipalTopo: { flexDirection: "row", alignItems: "center" },
     ramoPrincipalIcone: { fontSize: 22, marginRight: 10 },
     ramoPrincipalTextoArea: { flex: 1 },
-    ramoPrincipalTitulo: { fontSize: 16, lineHeight: 21, fontWeight: "900", color: "#1D4ED8" },
+    ramoPrincipalTitulo: { fontSize: 16, lineHeight: 21, fontWeight: "900", color: "#0754D6" },
     ramoPrincipalTipo: { marginTop: 2, fontSize: 9, fontWeight: "900", color: "#60A5FA", textTransform: "uppercase", letterSpacing: 0.7 },
     ramoPrincipalResumo: { marginTop: 10, fontSize: 12, lineHeight: 18, color: "#4B5563" },
     ramoExpandirBotao: { width: 34, height: 34, borderRadius: 11, backgroundColor: "#DBEAFE", alignItems: "center", justifyContent: "center", marginLeft: 10 },
-    ramoExpandirTexto: { fontSize: 23, lineHeight: 25, fontWeight: "800", color: "#2563EB" },
+    ramoExpandirTexto: { fontSize: 23, lineHeight: 25, fontWeight: "800", color: "#0754D6" },
     subRamosArea: { position: "relative", paddingTop: 20, paddingLeft: 10, paddingRight: 2 },
     conectorVertical: { position: "absolute", top: 0, left: 25, width: 2, height: 22, backgroundColor: "#BFDBFE" },
     subRamoVertical: { position: "relative", paddingLeft: 28, marginBottom: 8 },
@@ -1913,7 +1893,7 @@ const styles =
 
     noTituloPrincipal: {
       fontSize: 17,
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     tipoTexto: {
@@ -1941,7 +1921,7 @@ const styles =
       fontSize: 23,
       lineHeight: 25,
       fontWeight: "700",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     resumoNo: {
@@ -2046,7 +2026,7 @@ const styles =
     infoTitulo: {
       fontSize: 15,
       fontWeight: "900",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     infoTexto: {
@@ -2109,7 +2089,7 @@ const styles =
       marginTop: 14,
       borderRadius: 15,
       backgroundColor:
-        "#2563EB",
+        "#0754D6",
       alignItems: "center",
       justifyContent:
         "center",
@@ -2152,7 +2132,7 @@ const styles =
       alignItems: "center",
       padding: 30,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     erroIcone: {
@@ -2190,3 +2170,11 @@ const styles =
       fontWeight: "800",
     },
   });
+
+function IconeTipo({ valor, tamanho, cor }: { valor: string; tamanho: number; cor: string }) {
+  if (valor === "•") {
+    return <Text style={{ fontSize: tamanho, lineHeight: tamanho * 1.1, color: cor, fontWeight: "900" }}>•</Text>;
+  }
+
+  return <Icone nome={valor as NomeIcone} tamanho={tamanho} cor={cor} />;
+}

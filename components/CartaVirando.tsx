@@ -77,7 +77,7 @@ const s = StyleSheet.create({
     borderColor: "#D5DCE8",
     padding: 10,
     backfaceVisibility: "hidden",
-    shadowColor: "#0B1F4B",
+    shadowColor: "#101010",
     shadowOpacity: 0.14,
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },

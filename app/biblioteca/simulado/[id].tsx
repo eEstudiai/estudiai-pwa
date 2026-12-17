@@ -1,3 +1,4 @@
+import Icone from "../../../components/Icone";
 ﻿import React, {
   useCallback,
   useState,
@@ -541,7 +542,7 @@ export default function SimuladoMaterialScreen() {
       >
         <ActivityIndicator
           size="large"
-          color="#1769D2"
+          color="#0754D6"
         />
 
         <Text
@@ -564,11 +565,7 @@ export default function SimuladoMaterialScreen() {
         style={styles.erroTela}
         edges={["top"]}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -643,7 +640,7 @@ export default function SimuladoMaterialScreen() {
       <Text
         style={styles.titulo}
       >
-        🎯 Simulado com IA
+        Simulado com IA
       </Text>
 
       <Text
@@ -804,7 +801,7 @@ export default function SimuladoMaterialScreen() {
         onPress={() => setFocoErros((v) => !v)}
       >
         <Text style={styles.focoTitulo}>
-          {focoErros ? "✅" : "⬜"} 🎯 Focar nos meus erros
+          {focoErros ? "☑" : "☐"} Focar nos meus erros
         </Text>
 
         <Text style={styles.focoDescricao}>
@@ -816,7 +813,7 @@ export default function SimuladoMaterialScreen() {
       <View style={styles.assuntosCard}>
         <Pressable onPress={() => void abrirAssuntos()}>
           <Text style={styles.focoTitulo}>
-            📚 Escolher assuntos{" "}
+            Escolher assuntos{" "}
             {escolhidos.length > 0 ? `(${escolhidos.length})` : "(opcional)"}
           </Text>
 
@@ -880,7 +877,7 @@ export default function SimuladoMaterialScreen() {
             styles.configuracaoTitulo
           }
         >
-          📋 Como será o simulado
+          Como será o simulado
         </Text>
 
         <View
@@ -1011,7 +1008,7 @@ export default function SimuladoMaterialScreen() {
               styles.avisoMaterialTitulo
             }
           >
-            ⏳ Apostila ainda não
+            Apostila ainda não
             preparada
           </Text>
 
@@ -1039,7 +1036,7 @@ export default function SimuladoMaterialScreen() {
               styles.avisoIATitulo
             }
           >
-            🔒 Geração pela IA
+            Geração pela IA
             desativada
           </Text>
 
@@ -1068,7 +1065,7 @@ export default function SimuladoMaterialScreen() {
               styles.avisoIAAtivaTitulo
             }
           >
-            ✅ Simulado com IA
+            Simulado com IA
             habilitado
           </Text>
         </View>
@@ -1090,7 +1087,7 @@ export default function SimuladoMaterialScreen() {
       >
         {gerando ? (
           <>
-            <ActivityIndicator />
+            <ActivityIndicator color="#FFFFFF" />
 
             <Text
               style={
@@ -1106,7 +1103,7 @@ export default function SimuladoMaterialScreen() {
               styles.botaoGerarTexto
             }
           >
-            🎯 Gerar novo simulado
+            Gerar novo simulado
           </Text>
         )}
       </Pressable>
@@ -1136,13 +1133,7 @@ export default function SimuladoMaterialScreen() {
             styles.vazioCard
           }
         >
-          <Text
-            style={
-              styles.vazioIcone
-            }
-          >
-            🎯
-          </Text>
+          <Icone nome="simulado" tamanho={38} />
 
           <Text
             style={
@@ -1197,13 +1188,7 @@ export default function SimuladoMaterialScreen() {
                       styles.simuladoIcone
                     }
                   >
-                    <Text
-                      style={
-                        styles.simuladoIconeTexto
-                      }
-                    >
-                      🎯
-                    </Text>
+                    <Icone nome="simulado" tamanho={21} />
                   </View>
 
                   <View
@@ -1277,7 +1262,7 @@ const styles =
   StyleSheet.create({
     tela: {
       flex: 1,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     scroll: {
@@ -1295,7 +1280,7 @@ const styles =
       alignItems: "center",
       justifyContent:
         "center",
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1318,7 +1303,7 @@ const styles =
     voltarTopoTexto: {
       fontSize: 16,
       fontWeight: "700",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     titulo: {
@@ -1326,7 +1311,7 @@ const styles =
       lineHeight: 35,
       fontWeight: "800",
       letterSpacing: -0.4,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     subtitulo: {
@@ -1344,7 +1329,7 @@ const styles =
       borderWidth: 1,
       borderColor: "#E5EDF7",
       marginBottom: 22,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1363,7 +1348,7 @@ const styles =
       fontSize: 17,
       lineHeight: 24,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     materialStatus: {
@@ -1375,13 +1360,13 @@ const styles =
       backgroundColor: "#E8F1FF",
       fontSize: 13,
       fontWeight: "700",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     secaoTitulo: {
       fontSize: 16,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     secaoDescricao: {
@@ -1409,8 +1394,8 @@ const styles =
     },
 
     dificuldadeBotaoAtivo: {
-      backgroundColor: "#0B1F4B",
-      borderColor: "#0B1F4B",
+      backgroundColor: "#101010",
+      borderColor: "#101010",
     },
 
     dificuldadeTexto: {
@@ -1462,7 +1447,7 @@ const styles =
     },
 
     assuntoChipAtivo: {
-      borderColor: "#1D4ED8",
+      borderColor: "#0754D6",
       backgroundColor: "#EFF6FF",
     },
 
@@ -1473,25 +1458,25 @@ const styles =
     },
 
     assuntoTextoAtivo: {
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     assuntosLimpar: {
       marginTop: 4,
       fontSize: 13,
       fontWeight: "700",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     focoCardAtivo: {
-      borderColor: "#1D4ED8",
+      borderColor: "#0754D6",
       backgroundColor: "#EFF6FF",
     },
 
     focoTitulo: {
       fontSize: 15,
       fontWeight: "800",
-      color: "#0B1F4B",
+      color: "#101010",
     },
 
     focoDescricao: {
@@ -1521,7 +1506,7 @@ const styles =
     },
 
     quantidadeBotaoAtivo: {
-      borderColor: "#1769D2",
+      borderColor: "#0754D6",
       backgroundColor: "#E8F1FF",
     },
 
@@ -1532,7 +1517,7 @@ const styles =
     },
 
     quantidadeNumeroAtivo: {
-      color: "#1456A0",
+      color: "#0754D6",
     },
 
     quantidadeTexto: {
@@ -1542,7 +1527,7 @@ const styles =
     },
 
     quantidadeTextoAtivo: {
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     configuracaoCard: {
@@ -1552,7 +1537,7 @@ const styles =
       borderColor: "#E5EDF7",
       padding: 18,
       marginBottom: 16,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1562,7 +1547,7 @@ const styles =
     configuracaoTitulo: {
       fontSize: 17,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       marginBottom: 12,
     },
 
@@ -1657,12 +1642,12 @@ const styles =
     botaoGerar: {
       minHeight: 56,
       borderRadius: 16,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       alignItems: "center",
       justifyContent:
         "center",
       marginBottom: 26,
-      shadowColor: "#1456A0",
+      shadowColor: "#0754D6",
       shadowOffset: { width: 0, height: 5 },
       shadowOpacity: 0.16,
       shadowRadius: 10,
@@ -1684,7 +1669,7 @@ const styles =
     listaTitulo: {
       fontSize: 19,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     listaDescricao: {
@@ -1701,7 +1686,7 @@ const styles =
       borderWidth: 1,
       borderColor: "#E5EDF7",
       paddingHorizontal: 16,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1754,7 +1739,7 @@ const styles =
       marginTop: 4,
       fontSize: 13,
       fontWeight: "700",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     simuladoData: {
@@ -1777,7 +1762,7 @@ const styles =
     botaoResponderTexto: {
       fontSize: 14,
       fontWeight: "800",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     vazioCard: {
@@ -1818,7 +1803,7 @@ const styles =
       alignItems: "center",
       padding: 30,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     erroIcone: {

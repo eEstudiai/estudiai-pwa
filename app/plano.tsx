@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -268,7 +269,7 @@ export default function PlanoEstudo() {
                         style={[s.apostila, marcado && s.apostilaAtiva]}
                         onPress={() => alternarMaterial(m.id)}
                       >
-                        <Text style={s.caixa}>{marcado ? "☑" : "☐"}</Text>
+                        <Icone nome={marcado ? "quadradoCheck" : "quadrado"} tamanho={22} />
                         <Text style={s.apostilaTexto}>
                           {m.title}
                         </Text>
@@ -338,14 +339,14 @@ function CartaoPlano({ plano }: { plano: PlanoEstudo }) {
 }
 
 const s = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#F3F7FC" },
+  tela: { flex: 1, backgroundColor: "#F2F6FF" },
   conteudo: { padding: 20, paddingBottom: 60 },
   kicker: { color: "#6B8FCB", fontSize: 12, fontWeight: "800", letterSpacing: 2 },
   titulo: { color: "#16213E", fontSize: 30, fontWeight: "800", marginTop: 4 },
   subtitulo: { color: "#64748B", fontSize: 14, lineHeight: 20, marginTop: 6, marginBottom: 18 },
 
   botaoPrincipal: {
-    backgroundColor: "#2956A0",
+    backgroundColor: "#0754D6",
     borderRadius: 16,
     paddingVertical: 15,
     alignItems: "center",
@@ -382,7 +383,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E2E8F0",
   },
-  chipAtivo: { backgroundColor: "#2956A0", borderColor: "#2956A0" },
+  chipAtivo: { backgroundColor: "#0754D6", borderColor: "#0754D6" },
   chipTexto: { color: "#334155", fontWeight: "700", fontSize: 14 },
   chipTextoAtivo: { color: "#FFFFFF" },
 
@@ -397,8 +398,8 @@ const s = StyleSheet.create({
     backgroundColor: "#F8FAFC",
     marginBottom: 8,
   },
-  apostilaAtiva: { borderColor: "#2956A0", backgroundColor: "#EAF1FB" },
-  caixa: { fontSize: 20, color: "#2956A0" },
+  apostilaAtiva: { borderColor: "#0754D6", backgroundColor: "#EAF1FB" },
+  caixa: { fontSize: 20, color: "#0754D6" },
   apostilaTexto: { flex: 1, color: "#16213E", fontSize: 14, fontWeight: "600" },
 
   grupo: { color: "#64748B", fontSize: 13, fontWeight: "800", marginTop: 22, marginBottom: 8 },
@@ -414,5 +415,5 @@ const s = StyleSheet.create({
   },
   cartaoPlanoTitulo: { color: "#16213E", fontSize: 17, fontWeight: "800" },
   cartaoPlanoInfo: { color: "#64748B", fontSize: 13, marginTop: 4 },
-  cartaoPlanoLink: { color: "#2956A0", fontWeight: "800", marginTop: 10 },
+  cartaoPlanoLink: { color: "#0754D6", fontWeight: "800", marginTop: 10 },
 });

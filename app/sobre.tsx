@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -51,11 +52,7 @@ export default function SobreScreen() {
             s.logoIconeContainer
           }
         >
-          <Text
-            style={s.logoEmoji}
-          >
-            📘
-          </Text>
+          <Icone nome="livro" tamanho={38} />
         </View>
 
         <Text style={s.logoNome}>
@@ -93,13 +90,7 @@ export default function SobreScreen() {
               s.cardIcone
             }
           >
-            <Text
-              style={
-                s.cardIconeTexto
-              }
-            >
-              🎯
-            </Text>
+            <Icone nome="alvo" tamanho={20} />
           </View>
 
           <Text
@@ -140,13 +131,7 @@ export default function SobreScreen() {
               s.cardIcone
             }
           >
-            <Text
-              style={
-                s.cardIconeTexto
-              }
-            >
-              🤖
-            </Text>
+            <Icone nome="brilho" tamanho={20} />
           </View>
 
           <Text
@@ -190,13 +175,7 @@ export default function SobreScreen() {
               s.cardIcone
             }
           >
-            <Text
-              style={
-                s.cardIconeTexto
-              }
-            >
-              📷
-            </Text>
+            <Icone nome="camera" tamanho={20} />
           </View>
 
           <Text
@@ -239,13 +218,7 @@ export default function SobreScreen() {
               s.cardIcone
             }
           >
-            <Text
-              style={
-                s.cardIconeTexto
-              }
-            >
-              🧮
-            </Text>
+            <Icone nome="calculadora" tamanho={20} />
           </View>
 
           <Text
@@ -279,13 +252,7 @@ export default function SobreScreen() {
               s.cardIcone
             }
           >
-            <Text
-              style={
-                s.cardIconeTexto
-              }
-            >
-              🔒
-            </Text>
+            <Icone nome="cadeado" tamanho={20} />
           </View>
 
           <Text
@@ -324,13 +291,7 @@ export default function SobreScreen() {
               s.linkLegalEsquerda
             }
           >
-            <Text
-              style={
-                s.linkLegalIcone
-              }
-            >
-              🛡️
-            </Text>
+            <Icone nome="escudo" tamanho={21} />
 
             <View
               style={
@@ -378,13 +339,7 @@ export default function SobreScreen() {
               s.linkLegalEsquerda
             }
           >
-            <Text
-              style={
-                s.linkLegalIcone
-              }
-            >
-              📄
-            </Text>
+            <Icone nome="documento" tamanho={21} />
 
             <View
               style={
@@ -451,13 +406,13 @@ const s =
     voltarTexto: {
       fontSize: 15,
       fontWeight: "800",
-      color: "#0B3FA8",
+      color: "#0754D6",
     },
 
     titulo: {
       fontSize: 30,
       fontWeight: "800",
-      color: "#0B3FA8",
+      color: "#0754D6",
     },
 
     subtitulo: {
@@ -470,7 +425,7 @@ const s =
 
     logoCard: {
       backgroundColor:
-        "#0B3FA8",
+        "#0754D6",
       borderRadius: 22,
       padding: 25,
       alignItems: "center",
@@ -596,7 +551,7 @@ const s =
     linkLegalTitulo: {
       fontSize: 15,
       fontWeight: "800",
-      color: "#0B3FA8",
+      color: "#0754D6",
     },
 
     linkLegalDescricao: {

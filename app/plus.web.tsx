@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -90,7 +91,7 @@ export default function PlusWebScreen() {
       </Pressable>
 
       <View style={styles.hero}>
-        <Text style={styles.sparkle}>✨</Text>
+        <Icone nome="brilho" tamanho={38} />
         <Text style={styles.title}>EstudaIA Plus</Text>
         <Text style={styles.subtitle}>Mais recursos para estudar com seus próprios materiais.</Text>
       </View>
@@ -98,7 +99,7 @@ export default function PlusWebScreen() {
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Seu plano</Text>
         {loading ? (
-          <ActivityIndicator color="#0B3FA8" />
+          <ActivityIndicator color="#0754D6" />
         ) : error ? (
           <View>
             <Text style={styles.error}>Não foi possível consultar seu plano.</Text>
@@ -180,10 +181,10 @@ function UsageRow({ title, usage }: { title: string; usage?: ResourceUsage }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#F3F7FC" },
+  screen: { flex: 1, backgroundColor: "#F2F6FF" },
   container: { width: "100%", maxWidth: 920, alignSelf: "center", padding: 24, paddingBottom: 48 },
   back: { alignSelf: "flex-start", paddingVertical: 8, paddingHorizontal: 12, backgroundColor: "#FFFFFF", borderRadius: 12 },
-  backText: { color: "#0B3FA8", fontWeight: "700", fontSize: 15 },
+  backText: { color: "#0754D6", fontWeight: "700", fontSize: 15 },
   hero: { alignItems: "center", paddingVertical: 28 },
   sparkle: { fontSize: 40 },
   title: { color: "#0B1B32", fontSize: 30, fontWeight: "900", marginTop: 8 },
@@ -198,5 +199,5 @@ const styles = StyleSheet.create({
   benefitMuted: { color: "#94A3B8", fontSize: 13, lineHeight: 20, marginTop: 8 },
   usageHint: { color: "#94A3B8", fontSize: 12, marginTop: 2 },
   error: { color: "#B42318", marginBottom: 10 },
-  link: { color: "#0B3FA8", fontWeight: "700" },
+  link: { color: "#0754D6", fontWeight: "700" },
 });

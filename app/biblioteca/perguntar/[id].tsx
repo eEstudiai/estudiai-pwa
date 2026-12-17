@@ -1,3 +1,4 @@
+import AvisoIA from "../../../components/AvisoIA";
 import React, { useCallback, useRef, useState } from "react";
 import {
   View,
@@ -196,7 +197,7 @@ export default function PerguntarApostilaScreen() {
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>💬 Perguntar sobre a apostila</Text>
+      <Text style={s.titulo}>Perguntar sobre a apostila</Text>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>
@@ -232,7 +233,7 @@ export default function PerguntarApostilaScreen() {
           onPress={() => perguntar(texto)}
         >
           <Text style={s.botaoTexto}>
-            {enviando ? "Buscando na apostila..." : "✨ Perguntar"}
+            {enviando ? "Buscando na apostila..." : "Perguntar"}
           </Text>
         </Pressable>
 
@@ -252,7 +253,7 @@ export default function PerguntarApostilaScreen() {
 
           {t.erro ? (
             <View style={s.erroBox}>
-              <Text style={s.erroTitulo}>⚠️ Não foi possível responder</Text>
+              <Text style={s.erroTitulo}>Não foi possível responder</Text>
               <Text style={s.erroTexto}>{t.erro}</Text>
 
               <Pressable
@@ -261,7 +262,7 @@ export default function PerguntarApostilaScreen() {
                 disabled={enviando}
                 onPress={() => perguntar(t.pergunta, t.chave)}
               >
-                <Text style={s.botaoTexto}>🔄 Tentar novamente</Text>
+                <Text style={s.botaoTexto}>Tentar novamente</Text>
               </Pressable>
             </View>
           ) : t.resposta === null ? (
@@ -274,7 +275,7 @@ export default function PerguntarApostilaScreen() {
               {!t.confirmado ? (
                 <View style={s.naoConfirmado}>
                   <Text style={s.naoConfirmadoTexto}>
-                    ⚠️ Não encontrei isso com segurança na apostila. Não
+                    Não encontrei isso com segurança na apostila. Não
                     considere a resposta como confirmada.
                   </Text>
                 </View>
@@ -283,7 +284,7 @@ export default function PerguntarApostilaScreen() {
               {t.reaproveitada ? (
                 <View style={s.reaproveitada}>
                   <Text style={s.reaproveitadaTitulo}>
-                    ♻️ Você já fez esta pergunta
+                    Você já fez esta pergunta
                   </Text>
                   <Text style={s.reaproveitadaTexto}>
                     Mostrei a resposta salva. Não gastou nenhuma questão do
@@ -296,7 +297,7 @@ export default function PerguntarApostilaScreen() {
                     onPress={() => perguntar(t.pergunta, t.chave, true)}
                   >
                     <Text style={s.botaoTexto}>
-                      🔄 Responder de novo (gasta 1 questão)
+                      Responder de novo (gasta 1 questão)
                     </Text>
                   </Pressable>
                 </View>
@@ -307,7 +308,7 @@ export default function PerguntarApostilaScreen() {
 
               {t.pagina ? (
                 <>
-                  <Text style={s.pagina}>📄 Página {t.pagina}</Text>
+                  <Text style={s.pagina}>Página {t.pagina}</Text>
 
                   <Pressable
                     accessibilityRole="button"
@@ -318,7 +319,7 @@ export default function PerguntarApostilaScreen() {
                     <Text style={s.botaoTexto}>
                       {abrindoPdf === t.chave
                         ? "Abrindo PDF..."
-                        : `📖 Abrir PDF na página ${t.pagina}`}
+                        : `Abrir PDF na página ${t.pagina}`}
                     </Text>
                   </Pressable>
                 </>
@@ -327,6 +328,7 @@ export default function PerguntarApostilaScreen() {
           )}
         </View>
       ))}
+      <AvisoIA />
     </ScrollView>
   );
 }
@@ -334,8 +336,8 @@ export default function PerguntarApostilaScreen() {
 const s = StyleSheet.create({
   tela: { flex: 1, backgroundColor: "#F5F7FB" },
   container: { padding: 20, paddingTop: 56, paddingBottom: 120 },
-  voltar: { fontSize: 15, fontWeight: "800", color: "#1D4ED8", marginBottom: 14 },
-  titulo: { fontSize: 24, fontWeight: "900", color: "#0B1F4B" },
+  voltar: { fontSize: 15, fontWeight: "800", color: "#0754D6", marginBottom: 14 },
+  titulo: { fontSize: 24, fontWeight: "900", color: "#101010" },
   apostila: { marginTop: 4, marginBottom: 14, fontSize: 14, color: "#64748B" },
   card: {
     backgroundColor: "#FFFFFF",
@@ -358,16 +360,16 @@ const s = StyleSheet.create({
     backgroundColor: "#F9FAFB",
   },
   contador: { alignSelf: "flex-end", fontSize: 11, color: "#9CA3AF", marginTop: 4, marginBottom: 10 },
-  botao: { backgroundColor: "#1D4ED8", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
+  botao: { backgroundColor: "#0754D6", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
   botaoOff: { opacity: 0.45 },
-  botaoPequeno: { marginTop: 12, backgroundColor: "#1D4ED8", borderRadius: 12, paddingVertical: 11, alignItems: "center" },
+  botaoPequeno: { marginTop: 12, backgroundColor: "#0754D6", borderRadius: 12, paddingVertical: 11, alignItems: "center" },
   botaoTexto: { fontSize: 14, fontWeight: "800", color: "#FFFFFF" },
   aviso: { marginTop: 10, fontSize: 12, color: "#94A3B8", textAlign: "center" },
   avisoErro: { marginTop: 8, fontSize: 13, color: "#B45309", textAlign: "center" },
   rotulo: { fontSize: 11, fontWeight: "800", color: "#6B7280", letterSpacing: 0.5 },
   pergunta: { marginTop: 6, fontSize: 15, lineHeight: 22, color: "#111827" },
   resposta: { marginTop: 6, fontSize: 16, lineHeight: 24, fontWeight: "600", color: "#111827" },
-  pagina: { marginTop: 14, fontSize: 14, fontWeight: "800", color: "#0B1F4B" },
+  pagina: { marginTop: 14, fontSize: 14, fontWeight: "800", color: "#101010" },
   carregando: { marginTop: 16, alignItems: "center", gap: 8 },
   carregandoTexto: { fontSize: 13, color: "#64748B" },
   naoConfirmado: { marginTop: 12, backgroundColor: "#FEF3C7", borderRadius: 12, padding: 12 },

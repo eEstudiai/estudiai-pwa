@@ -1,3 +1,5 @@
+import Icone from "../components/Icone";
+import Marca from "../components/Marca";
 import { useEffect, useState } from "react";
 import {
   Image,
@@ -35,6 +37,40 @@ function avisar(titulo: string, mensagem?: string) {
   Alert.alert(titulo, mensagem);
 }
 
+const CHAVE_ULTIMO_METODO = "estudiai_ultimo_metodo";
+
+type MetodoLogin = "email" | "google";
+
+async function lerUltimoMetodo(): Promise<MetodoLogin | null> {
+  try {
+    const valor =
+      Platform.OS === "web"
+        ? typeof window !== "undefined"
+          ? window.localStorage.getItem(CHAVE_ULTIMO_METODO)
+          : null
+        : await SecureStore.getItemAsync(CHAVE_ULTIMO_METODO);
+
+    return valor === "email" || valor === "google" ? valor : null;
+  } catch {
+    return null;
+  }
+}
+
+async function gravarUltimoMetodo(metodo: MetodoLogin) {
+  try {
+    if (Platform.OS === "web") {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(CHAVE_ULTIMO_METODO, metodo);
+      }
+      return;
+    }
+
+    await SecureStore.setItemAsync(CHAVE_ULTIMO_METODO, metodo);
+  } catch {
+    // preferencia visual apenas; falha nao deve afetar o login
+  }
+}
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -43,6 +79,13 @@ export default function Login() {
   const [carregando, setCarregando] = useState(false);
   const [carregandoCredenciais, setCarregandoCredenciais] =
     useState(true);
+  const [ultimoMetodo, setUltimoMetodo] = useState<MetodoLogin | null>(
+    null
+  );
+
+  useEffect(() => {
+    void lerUltimoMetodo().then(setUltimoMetodo);
+  }, []);
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -173,6 +216,8 @@ export default function Login() {
           error
         );
       }
+
+      void gravarUltimoMetodo("email");
 
       router.replace("/");
     } catch (error) {
@@ -348,6 +393,8 @@ export default function Login() {
         );
       }
 
+      void gravarUltimoMetodo("google");
+
       const callbackUrl =
         new URL(resultado.url);
       const params =
@@ -475,13 +522,22 @@ export default function Login() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.container}>
+            <View style={styles.hero}>
+              <Image
+                source={require("../assets/login-hero.png")}
+                style={styles.heroImagem}
+                resizeMode="cover"
+                accessibilityLabel="Livro aberto com cartões de estudo"
+              />
+            </View>
+
             <View style={styles.cabecalho}>
               <Image
                 source={require("../assets/icon.png")}
                 style={styles.iconeMarca}
                 resizeMode="contain"
               />
-              <Text style={styles.logo}>EstudaIA</Text>
+              <Marca tamanho={34} />
               <Text style={styles.subtituloMarca}>
                 Estude melhor com seus próprios materiais.
               </Text>
@@ -530,12 +586,7 @@ export default function Login() {
                       : "Mostrar senha"
                   }
                 >
-                  <View style={styles.eyeIcon}>
-                    <View style={styles.eyePupil} />
-                    {!mostrarSenha && (
-                      <View style={styles.eyeSlash} />
-                    )}
-                  </View>
+                  <Icone nome={mostrarSenha ? "olho" : "olhoFechado"} tamanho={22} cor="#64748B" />
                 </TouchableOpacity>
               </View>
 
@@ -572,7 +623,7 @@ export default function Login() {
                       carregandoCredenciais
                     }
                     trackColor={{ false: "#D1D9E6", true: "#93C5FD" }}
-                    thumbColor={lembrarAcesso ? "#1769D2" : "#FFFFFF"}
+                    thumbColor={lembrarAcesso ? "#0754D6" : "#FFFFFF"}
                   />
                 </View>
               )}
@@ -596,6 +647,12 @@ export default function Login() {
                       ? "Aguarde..."
                       : "Entrar"}
                 </Text>
+
+                {ultimoMetodo === "email" ? (
+                  <View style={styles.selo}>
+                    <Text style={styles.seloTexto}>Último usado</Text>
+                  </View>
+                ) : null}
               </TouchableOpacity>
 
               <View style={styles.divisorContainer}>
@@ -627,6 +684,12 @@ export default function Login() {
                     ? "Conectando..."
                     : "Continuar com Google"}
                 </Text>
+
+                {ultimoMetodo === "google" ? (
+                  <View style={styles.selo}>
+                    <Text style={styles.seloTexto}>Último usado</Text>
+                  </View>
+                ) : null}
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -672,7 +735,7 @@ export default function Login() {
 const styles = StyleSheet.create({
   keyboardContainer: {
     flex: 1,
-    backgroundColor: "#F3F7FC",
+    backgroundColor: "#F2F6FF",
   },
 
   scrollContent: {
@@ -690,12 +753,12 @@ const styles = StyleSheet.create({
 
   cabecalho: {
     alignItems: "center",
-    marginBottom: 26,
+    marginBottom: 20,
   },
 
   iconeMarca: {
-    width: 68,
-    height: 68,
+    width: 52,
+    height: 52,
     borderRadius: 18,
     marginBottom: 10,
   },
@@ -703,7 +766,7 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 32,
     fontWeight: "800",
-    color: "#1456A0",
+    color: "#0754D6",
     textAlign: "center",
     letterSpacing: -0.6,
   },
@@ -723,7 +786,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1,
     borderColor: "#E5EDF7",
-    shadowColor: "#1E3A5F",
+    shadowColor: "#101010",
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
     shadowRadius: 20,
@@ -752,7 +815,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingHorizontal: 16,
     fontSize: 15,
-    color: "#172B4D",
+    color: "#101010",
     marginBottom: 12,
   },
 
@@ -828,13 +891,13 @@ const styles = StyleSheet.create({
 
   botao: {
     minHeight: 54,
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
     borderRadius: 15,
     paddingHorizontal: 16,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 7,
-    shadowColor: "#1769D2",
+    shadowColor: "#0754D6",
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.2,
     shadowRadius: 9,
@@ -895,6 +958,38 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 
+  hero: {
+    width: "100%",
+    aspectRatio: 1080 / 560,
+    borderRadius: 24,
+    overflow: "hidden",
+    marginBottom: 18,
+    backgroundColor: "#101010",
+  },
+
+  heroImagem: {
+    width: "100%",
+    height: "100%",
+  },
+
+  selo: {
+    position: "absolute",
+    top: -10,
+    right: 14,
+    backgroundColor: "#E8F1FF",
+    borderColor: "#6690E3",
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+  },
+
+  seloTexto: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: "#101010",
+  },
+
   botaoSecundario: {
     minHeight: 48,
     alignItems: "center",
@@ -917,13 +1012,13 @@ const styles = StyleSheet.create({
   },
 
   linkLegal: {
-    color: "#1769D2",
+    color: "#0754D6",
     fontWeight: "700",
     textDecorationLine: "underline",
   },
 
   textoBotaoSecundario: {
-    color: "#1769D2",
+    color: "#0754D6",
     fontSize: 14,
     fontWeight: "800",
   },

@@ -1,55 +1,86 @@
+import { useEffect, useRef } from "react";
 import {
-  View,
-  Text,
+  Animated,
+  Image,
+  Platform,
   Pressable,
   StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
-import {
-  router,
-  usePathname,
-} from "expo-router";
-
+import { router, usePathname } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { cores, raio, sombra } from "../lib/tema";
 
 type ItemNav = {
   label: string;
-  icon: string;
+  icon: number;
   rota: string;
 };
 
 const itens: ItemNav[] = [
-  {
-    label: "Início",
-    icon: "🏠",
-    rota: "/",
-  },
-  {
-    label: "Biblioteca",
-    icon: "📚",
-    rota: "/biblioteca",
-  },
-  {
-    label: "Plano",
-    icon: "🗓️",
-    rota: "/plano",
-  },
-  {
-    label: "Questão",
-    icon: "📷",
-    rota: "/questao",
-  },
-  {
-    label: "Histórico",
-    icon: "📝",
-    rota: "/historico",
-  },
-  {
-    label: "Ajustes",
-    icon: "⚙️",
-    rota: "/configuracoes",
-  },
+  { label: "Início", icon: require("../assets/nav/nav-inicio.png"), rota: "/" },
+  { label: "Biblioteca", icon: require("../assets/nav/nav-biblioteca.png"), rota: "/biblioteca" },
+  { label: "Plano", icon: require("../assets/nav/nav-plano.png"), rota: "/plano" },
+  { label: "Questão", icon: require("../assets/nav/nav-questao.png"), rota: "/questao" },
+  { label: "Histórico", icon: require("../assets/nav/nav-historico.png"), rota: "/historico" },
+  { label: "Ajustes", icon: require("../assets/nav/nav-ajustes.png"), rota: "/configuracoes" },
 ];
+
+function ItemBarra({
+  item,
+  ativo,
+  onPress,
+}: {
+  item: ItemNav;
+  ativo: boolean;
+  onPress: () => void;
+}) {
+  const salto = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    if (!ativo) {
+      return;
+    }
+
+    salto.setValue(0.78);
+    Animated.spring(salto, {
+      toValue: 1,
+      friction: 4,
+      tension: 180,
+      useNativeDriver: Platform.OS !== "web",
+    }).start();
+  }, [ativo, salto]);
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={item.label}
+      accessibilityState={{ selected: ativo }}
+      style={[s.item, ativo ? s.itemAtivo : s.itemInativo]}
+    >
+      <Animated.View style={{ transform: [{ scale: salto }] }}>
+        <Image
+          source={item.icon}
+          style={[
+            s.icone,
+            { tintColor: ativo ? "#FFFFFF" : cores.inativo },
+          ]}
+          resizeMode="contain"
+        />
+      </Animated.View>
+
+      {ativo ? (
+        <Text numberOfLines={1} style={s.label}>
+          {item.label}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+}
 
 export default function BottomNav() {
   const pathname = usePathname();
@@ -71,106 +102,72 @@ export default function BottomNav() {
   };
 
   return (
-    <SafeAreaView
-      style={s.container}
-      edges={["bottom"]}
-    >
-      {itens.map((item) => {
-        const ativo = estaAtivo(
-          item.rota
-        );
-
-        return (
-          <Pressable
+    <SafeAreaView style={s.externo} edges={["bottom"]}>
+      <View style={s.pilula}>
+        {itens.map((item) => (
+          <ItemBarra
             key={item.rota}
-            style={s.item}
-            onPress={() =>
-              navegar(item.rota)
-            }
-          >
-            <Text
-              style={[
-                s.icone,
-                ativo &&
-                  s.iconeAtivo,
-              ]}
-            >
-              {item.icon}
-            </Text>
-
-            <Text
-              numberOfLines={1}
-              style={[
-                s.label,
-                ativo &&
-                  s.labelAtivo,
-              ]}
-            >
-              {item.label}
-            </Text>
-
-            {ativo ? (
-              <View
-                style={
-                  s.indicador
-                }
-              />
-            ) : null}
-          </Pressable>
-        );
-      })}
+            item={item}
+            ativo={estaAtivo(item.rota)}
+            onPress={() => navegar(item.rota)}
+          />
+        ))}
+      </View>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    backgroundColor: "#FFFFFF",
-    borderTopWidth: 1,
-    borderTopColor: "#E5E7EB",
+  externo: {
+    backgroundColor: cores.fundo,
+    paddingHorizontal: 12,
     paddingTop: 8,
-    paddingBottom: 10,
-    paddingHorizontal: 4,
+    paddingBottom: 6,
+  },
+
+  pilula: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: 520,
+    backgroundColor: cores.superficie,
+    borderRadius: raio.pilula,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    padding: 6,
+    gap: 2,
+    ...sombra,
   },
 
   item: {
-    flex: 1,
+    height: 46,
+    borderRadius: raio.pilula,
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent:
-      "center",
-    minHeight: 58,
-    position: "relative",
+    justifyContent: "center",
+    gap: 4,
+  },
+
+  itemInativo: {
+    flex: 1,
+  },
+
+  itemAtivo: {
+    flex: 3,
+    backgroundColor: cores.botao,
+    paddingHorizontal: 6,
   },
 
   icone: {
-    fontSize: 21,
-    opacity: 0.6,
-  },
-
-  iconeAtivo: {
-    opacity: 1,
+    width: 22,
+    height: 22,
   },
 
   label: {
-    marginTop: 4,
-    fontSize: 10,
-    fontWeight: "600",
-    color: "#6B7280",
-  },
-
-  labelAtivo: {
-    color: "#0B3FA8",
+    fontSize: 11,
     fontWeight: "800",
-  },
-
-  indicador: {
-    position: "absolute",
-    bottom: 1,
-    width: 22,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor:
-      "#0B3FA8",
+    color: "#FFFFFF",
+    flexShrink: 1,
   },
 });

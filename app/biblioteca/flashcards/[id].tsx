@@ -1,3 +1,4 @@
+import AvisoIA from "../../../components/AvisoIA";
 import React, { useCallback, useState } from "react";
 import {
   View,
@@ -177,7 +178,7 @@ export default function FlashcardsApostilaScreen() {
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>🃏 Flashcards</Text>
+      <Text style={s.titulo}>Flashcards</Text>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>
@@ -220,7 +221,7 @@ export default function FlashcardsApostilaScreen() {
             >
               <Text style={s.botaoTexto}>
                 {resumo.paraRevisar > 0
-                  ? `📚 Estudar agora (${resumo.paraRevisar})`
+                  ? `Estudar agora (${resumo.paraRevisar})`
                   : "Nada para revisar hoje 🎉"}
               </Text>
             </Pressable>
@@ -232,7 +233,7 @@ export default function FlashcardsApostilaScreen() {
                 router.push(`/biblioteca/flashcards/gerenciar/${id}` as any)
               }
             >
-              <Text style={s.botaoSecundarioTexto}>✏️ Gerenciar cartões</Text>
+              <Text style={s.botaoSecundarioTexto}>Gerenciar cartões</Text>
             </Pressable>
           </>
         )}
@@ -281,7 +282,7 @@ export default function FlashcardsApostilaScreen() {
                 <Text
                   style={[s.chipTexto, quantidade === q && s.chipTextoAtivo]}
                 >
-                  {bloqueado ? "🔒 " : ""}
+                  {bloqueado ? "" : ""}
                   {q} cartões
                 </Text>
               </Pressable>
@@ -295,7 +296,7 @@ export default function FlashcardsApostilaScreen() {
           onPress={() => setFocoErros((v) => !v)}
         >
           <Text style={s.focoTitulo}>
-            {focoErros ? "✅" : "⬜"} 🎯 Focar nos meus erros
+            {focoErros ? "☑" : "☐"} Focar nos meus erros
           </Text>
           <Text style={s.focoDescricao}>
             Cria cartões sobre os assuntos que você errou nos simulados desta
@@ -317,7 +318,7 @@ export default function FlashcardsApostilaScreen() {
               ? "Criando cartões..."
               : aguardandoUso
               ? "Carregando seu plano..."
-              : "✨ Criar cartões"}
+              : "Criar cartões"}
           </Text>
         </Pressable>
 
@@ -342,7 +343,7 @@ export default function FlashcardsApostilaScreen() {
             style={s.botaoSecundario}
             onPress={() => router.push("/plus" as any)}
           >
-            <Text style={s.botaoSecundarioTexto}>⭐ Conhecer o Plus</Text>
+            <Text style={s.botaoSecundarioTexto}>Conhecer o Plus</Text>
           </Pressable>
         ) : null}
 
@@ -354,11 +355,12 @@ export default function FlashcardsApostilaScreen() {
 
         {erro ? (
           <View style={s.erroBox}>
-            <Text style={s.erroTitulo}>⚠️ Não foi possível criar</Text>
+            <Text style={s.erroTitulo}>Não foi possível criar</Text>
             <Text style={s.erroTexto}>{erro}</Text>
           </View>
         ) : null}
       </View>
+      <AvisoIA />
     </ScrollView>
   );
 }
@@ -366,8 +368,8 @@ export default function FlashcardsApostilaScreen() {
 const s = StyleSheet.create({
   tela: { flex: 1, backgroundColor: "#F5F7FB" },
   container: { padding: 20, paddingTop: 56, paddingBottom: 120 },
-  voltar: { fontSize: 15, fontWeight: "800", color: "#1D4ED8", marginBottom: 14 },
-  titulo: { fontSize: 24, fontWeight: "900", color: "#0B1F4B" },
+  voltar: { fontSize: 15, fontWeight: "800", color: "#0754D6", marginBottom: 14 },
+  titulo: { fontSize: 24, fontWeight: "900", color: "#101010" },
   apostila: { marginTop: 4, marginBottom: 6, fontSize: 14, color: "#64748B" },
   card: {
     backgroundColor: "#FFFFFF",
@@ -377,7 +379,7 @@ const s = StyleSheet.create({
     borderColor: "#E8ECF2",
     marginTop: 14,
   },
-  cardTitulo: { fontSize: 16, fontWeight: "900", color: "#0B1F4B" },
+  cardTitulo: { fontSize: 16, fontWeight: "900", color: "#101010" },
   texto: { marginTop: 8, fontSize: 13, lineHeight: 19, color: "#6B7280" },
   numeros: { flexDirection: "row", gap: 10, marginTop: 12, marginBottom: 14 },
   numeroBox: {
@@ -387,7 +389,7 @@ const s = StyleSheet.create({
     paddingVertical: 12,
     alignItems: "center",
   },
-  numero: { fontSize: 22, fontWeight: "900", color: "#1D4ED8" },
+  numero: { fontSize: 22, fontWeight: "900", color: "#0754D6" },
   numeroRotulo: { marginTop: 2, fontSize: 11, color: "#64748B" },
   quantidades: { flexDirection: "row", gap: 8, marginTop: 14, marginBottom: 12 },
   chip: {
@@ -399,12 +401,12 @@ const s = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#FFFFFF",
   },
-  chipAtivo: { backgroundColor: "#1D4ED8", borderColor: "#1D4ED8" },
-  chipTexto: { fontSize: 14, fontWeight: "800", color: "#0B1F4B" },
+  chipAtivo: { backgroundColor: "#0754D6", borderColor: "#0754D6" },
+  chipTexto: { fontSize: 14, fontWeight: "800", color: "#101010" },
   chipTextoAtivo: { color: "#FFFFFF" },
   chipBloqueado: { opacity: 0.5 },
-  botaoSecundario: { marginTop: 12, borderRadius: 14, paddingVertical: 13, alignItems: "center", borderWidth: 1, borderColor: "#1D4ED8" },
-  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
+  botaoSecundario: { marginTop: 12, borderRadius: 14, paddingVertical: 13, alignItems: "center", borderWidth: 1, borderColor: "#0754D6" },
+  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#0754D6" },
   foco: {
     backgroundColor: "#FFFFFF",
     borderRadius: 14,
@@ -413,10 +415,10 @@ const s = StyleSheet.create({
     padding: 14,
     marginBottom: 14,
   },
-  focoAtivo: { borderColor: "#1D4ED8", backgroundColor: "#EFF6FF" },
-  focoTitulo: { fontSize: 15, fontWeight: "800", color: "#0B1F4B" },
+  focoAtivo: { borderColor: "#0754D6", backgroundColor: "#EFF6FF" },
+  focoTitulo: { fontSize: 15, fontWeight: "800", color: "#101010" },
   focoDescricao: { marginTop: 4, fontSize: 13, lineHeight: 19, color: "#64748B" },
-  botao: { backgroundColor: "#1D4ED8", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
+  botao: { backgroundColor: "#0754D6", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
   botaoOff: { opacity: 0.45 },
   botaoTexto: { fontSize: 14, fontWeight: "800", color: "#FFFFFF" },
   aviso: { marginTop: 10, fontSize: 12, color: "#94A3B8", textAlign: "center" },

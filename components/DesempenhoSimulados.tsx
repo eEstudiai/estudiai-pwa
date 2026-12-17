@@ -258,7 +258,7 @@ const s = StyleSheet.create({
   titulo: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
   legenda: {
     marginTop: 2,
@@ -280,7 +280,7 @@ const s = StyleSheet.create({
   metricaNumero: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#1769D2",
+    color: "#0754D6",
   },
   metricaTexto: {
     marginTop: 2,
@@ -299,7 +299,7 @@ const s = StyleSheet.create({
   evolucaoTitulo: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#172B4D",
+    color: "#101010",
   },
   barras: {
     flexDirection: "row",
@@ -321,11 +321,11 @@ const s = StyleSheet.create({
   barra: {
     width: "100%",
     borderRadius: 6,
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
   },
   botaoErros: {
     marginTop: 14,
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
     borderRadius: 14,
     paddingVertical: 12,
     alignItems: "center",
@@ -349,6 +349,6 @@ const s = StyleSheet.create({
   avisoTexto: {
     fontSize: 13,
     lineHeight: 19,
-    color: "#172B4D",
+    color: "#101010",
   },
 });

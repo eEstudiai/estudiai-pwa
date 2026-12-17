@@ -1,3 +1,5 @@
+import AvisoIA from "../../components/AvisoIA";
+import Icone from "../../components/Icone";
 import {
   View,
   Text,
@@ -477,7 +479,7 @@ export default function HistoricoDetalhe() {
       >
         <ActivityIndicator
           size="large"
-          color="#1769D2"
+          color="#0754D6"
         />
 
         <Text
@@ -500,9 +502,7 @@ export default function HistoricoDetalhe() {
         style={s.centro}
         edges={["top"]}
       >
-        <Text style={s.erroIcone}>
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text style={s.erroTitulo}>
           Não foi possível abrir
@@ -631,7 +631,7 @@ export default function HistoricoDetalhe() {
                 s.badgeConfirmadoTitulo
               }
             >
-              ✅ Confirmada pelo material
+              Confirmada pelo material
             </Text>
 
             <Text
@@ -654,7 +654,7 @@ export default function HistoricoDetalhe() {
                 s.badgeDesenvolvimentoTitulo
               }
             >
-              🧪 Modo de desenvolvimento
+              Não confirmado pelo material
             </Text>
 
             <Text
@@ -662,9 +662,7 @@ export default function HistoricoDetalhe() {
                 s.badgeDesenvolvimentoTexto
               }
             >
-              Esta é uma resposta de
-              teste. A IA real permanece
-              desativada.
+              O EstudaIA não conseguiu confirmar esta resposta nos materiais cadastrados. Não a considere confirmada.
             </Text>
           </View>
         )
@@ -752,7 +750,7 @@ export default function HistoricoDetalhe() {
                 {nomeAmigavelApostila(fonteTitulo) ||
                   (resposta.confirmed_by_material
                     ? "Material de estudo"
-                    : "Modo de desenvolvimento")}
+                    : "Sem fonte nas apostilas")}
               </Text>
             </View>
           </View>
@@ -791,7 +789,7 @@ export default function HistoricoDetalhe() {
                   <Text style={s.abrirPdfTexto}>
                     {abrindoPdf
                       ? "Abrindo PDF..."
-                      : `📖 Abrir PDF na página ${resposta.source_page}`}
+                      : `Abrir PDF na página ${resposta.source_page}`}
                   </Text>
                 </Pressable>
               ) : null}
@@ -828,7 +826,7 @@ export default function HistoricoDetalhe() {
                   s.hp12cTitulo
                 }
               >
-                🧮 HP-12C
+                HP-12C
               </Text>
 
               <Text
@@ -884,9 +882,10 @@ export default function HistoricoDetalhe() {
         >
           {excluindo
             ? "Excluindo..."
-            : "🗑️ Excluir do histórico"}
+            : "Excluir do histórico"}
         </Text>
       </Pressable>
+        <AvisoIA />
       </ScrollView>
     </SafeAreaView>
   );
@@ -896,7 +895,7 @@ const s =
   StyleSheet.create({
     tela: {
       flex: 1,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     scroll: {
@@ -915,7 +914,7 @@ const s =
       justifyContent:
         "center",
       padding: 30,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -938,7 +937,7 @@ const s =
     voltarTexto: {
       fontSize: 15,
       fontWeight: "800",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     titulo: {
@@ -946,7 +945,7 @@ const s =
       lineHeight: 35,
       fontWeight: "800",
       letterSpacing: -0.4,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     data: {
@@ -963,7 +962,7 @@ const s =
       marginBottom: 14,
       borderWidth: 1,
       borderColor: "#E5EDF7",
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1034,7 +1033,7 @@ const s =
     alternativaLabel: {
       fontSize: 11,
       fontWeight: "800",
-      color: "#1456A0",
+      color: "#0754D6",
       letterSpacing: 0.7,
     },
 
@@ -1042,7 +1041,7 @@ const s =
       marginTop: 8,
       fontSize: 42,
       fontWeight: "900",
-      color: "#1456A0",
+      color: "#0754D6",
     },
 
     card: {
@@ -1052,7 +1051,7 @@ const s =
       marginBottom: 14,
       borderWidth: 1,
       borderColor: "#E5EDF7",
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1077,7 +1076,7 @@ const s =
       fontSize: 18,
       lineHeight: 28,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     informacoesLinha: {
@@ -1103,7 +1102,7 @@ const s =
 
     abrirPdfBotao: {
       marginTop: 12,
-      backgroundColor: "#1D4ED8",
+      backgroundColor: "#0754D6",
       borderRadius: 12,
       paddingVertical: 11,
       alignItems: "center",
@@ -1119,7 +1118,7 @@ const s =
       fontSize: 13,
       lineHeight: 18,
       fontWeight: "700",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     paginaTexto: {
@@ -1162,7 +1161,7 @@ const s =
     semRespostaTitulo: {
       fontSize: 16,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     semRespostaTexto: {
@@ -1205,7 +1204,7 @@ const s =
       marginTop: 14,
       fontSize: 20,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     erroTexto: {
@@ -1218,7 +1217,7 @@ const s =
 
     botaoVoltarErro: {
       marginTop: 20,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       borderRadius: 14,
       paddingHorizontal: 24,
       paddingVertical: 13,

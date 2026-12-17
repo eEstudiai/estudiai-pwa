@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -19,9 +20,7 @@ export default function ConnectionStatus({
 
   return (
     <View style={s.container}>
-      <Text style={s.icone}>
-        ⚠️
-      </Text>
+      <Icone nome="alerta" tamanho={19} cor="#B45309" />
 
       <View style={s.textoContainer}>
         <Text style={s.titulo}>

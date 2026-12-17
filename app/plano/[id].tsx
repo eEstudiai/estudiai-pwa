@@ -1,3 +1,5 @@
+import FestaAnimada from "../../components/FestaAnimada";
+import Icone from "../../components/Icone";
 import {
   View,
   Text,
@@ -160,6 +162,15 @@ export default function DetalhePlano() {
                 {feitos} de {itens.length} tarefas · {percentual}%
               </Text>
             </View>
+            {itens.length > 0 && feitos === itens.length ? (
+              <View style={s.metaConcluida}>
+                <FestaAnimada tamanho={40} />
+                <Text style={s.metaTitulo}>Plano concluído!</Text>
+                <Text style={s.metaTexto}>
+                  Você fechou {itens.length} {itens.length === 1 ? "tarefa" : "tarefas"} de estudo. Bom trabalho!
+                </Text>
+              </View>
+            ) : null}
 
             {dias.map(([data, lista]) => (
               <View key={data} style={s.dia}>
@@ -176,7 +187,7 @@ export default function DetalhePlano() {
                       accessibilityRole="checkbox"
                       accessibilityState={{ checked: item.done }}
                     >
-                      <Text style={s.caixa}>{item.done ? "☑" : "☐"}</Text>
+                      <Icone nome={item.done ? "quadradoCheck" : "quadrado"} tamanho={22} />
                       <View style={{ flex: 1 }}>
                         <Text style={[s.itemTopico, item.done && s.riscado]}>
                           {item.topic}
@@ -222,21 +233,24 @@ export default function DetalhePlano() {
 }
 
 const s = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#F3F7FC" },
+  tela: { flex: 1, backgroundColor: "#F2F6FF" },
   conteudo: { padding: 20, paddingBottom: 60 },
-  voltar: { color: "#2956A0", fontSize: 16, fontWeight: "700", marginBottom: 12 },
+  voltar: { color: "#0754D6", fontSize: 16, fontWeight: "700", marginBottom: 12 },
   titulo: { color: "#16213E", fontSize: 26, fontWeight: "800" },
   info: { color: "#64748B", fontSize: 13, marginTop: 4 },
   vazio: { color: "#64748B", fontSize: 14, marginTop: 20 },
 
+  metaConcluida: { marginTop: 14, alignItems: "center", backgroundColor: "#FFF1E8", borderWidth: 1, borderColor: "#FFC9A8", borderRadius: 18, padding: 18 },
+  metaTitulo: { marginTop: 8, fontSize: 20, fontWeight: "900", color: "#101010" },
+  metaTexto: { marginTop: 4, fontSize: 14, color: "#101010", textAlign: "center" },
   progresso: { marginTop: 16, marginBottom: 6 },
   barra: { height: 10, borderRadius: 999, backgroundColor: "#DCE6F5", overflow: "hidden" },
-  barraCheia: { height: 10, backgroundColor: "#2956A0" },
+  barraCheia: { height: 10, backgroundColor: "#0754D6" },
   progressoTexto: { color: "#334155", fontSize: 13, fontWeight: "700", marginTop: 6 },
 
   dia: { marginTop: 18 },
   diaTitulo: { color: "#64748B", fontSize: 13, fontWeight: "800", marginBottom: 8 },
-  diaHoje: { color: "#2956A0" },
+  diaHoje: { color: "#0754D6" },
 
   item: {
     backgroundColor: "#FFFFFF",
@@ -248,7 +262,7 @@ const s = StyleSheet.create({
   },
   itemFeito: { backgroundColor: "#F0FDF4", borderColor: "#BBF7D0" },
   itemTopo: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
-  caixa: { fontSize: 22, color: "#2956A0", lineHeight: 26 },
+  caixa: { fontSize: 22, color: "#0754D6", lineHeight: 26 },
   itemTopico: { color: "#16213E", fontSize: 15, fontWeight: "700", lineHeight: 20 },
   riscado: { textDecorationLine: "line-through", color: "#64748B" },
   itemMeta: { color: "#64748B", fontSize: 12, marginTop: 2 },
@@ -260,7 +274,7 @@ const s = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "#EAF1FB",
   },
-  atalhoTexto: { color: "#2956A0", fontSize: 12, fontWeight: "800" },
+  atalhoTexto: { color: "#0754D6", fontSize: 12, fontWeight: "800" },
 
   rodape: { marginTop: 28, gap: 10 },
   botaoSecundario: {

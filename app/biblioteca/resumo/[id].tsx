@@ -1,3 +1,5 @@
+import AvisoIA from "../../../components/AvisoIA";
+import Icone from "../../../components/Icone";
 import React, {
   useCallback,
   useState,
@@ -1002,7 +1004,7 @@ export default function ResumoMaterialScreen() {
                   styles.formulaLabel
                 }
               >
-                📟 FÓRMULA
+                FÓRMULA
               </Text>
 
               <Text
@@ -1066,7 +1068,7 @@ export default function ResumoMaterialScreen() {
       >
         <ActivityIndicator
           size="large"
-          color="#1769D2"
+          color="#0754D6"
         />
 
         <Text
@@ -1089,11 +1091,7 @@ export default function ResumoMaterialScreen() {
         style={styles.erroTela}
         edges={["top"]}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -1245,13 +1243,7 @@ export default function ResumoMaterialScreen() {
             )
           }
         >
-          <Text
-            style={
-              styles.opcaoIcone
-            }
-          >
-            ⚡
-          </Text>
+          <Icone nome="raio" tamanho={20} />
 
           <Text
             style={[
@@ -1286,13 +1278,7 @@ export default function ResumoMaterialScreen() {
             )
           }
         >
-          <Text
-            style={
-              styles.opcaoIcone
-            }
-          >
-            📄
-          </Text>
+          <Icone nome="documento" tamanho={20} />
 
           <Text
             style={[
@@ -1327,13 +1313,7 @@ export default function ResumoMaterialScreen() {
             )
           }
         >
-          <Text
-            style={
-              styles.opcaoIcone
-            }
-          >
-            📚
-          </Text>
+          <Icone nome="livro" tamanho={20} />
 
           <Text
             style={[
@@ -1368,7 +1348,7 @@ export default function ResumoMaterialScreen() {
               styles.avisoMaterialTitulo
             }
           >
-            ⏳ Apostila ainda não
+            Apostila ainda não
             preparada
           </Text>
 
@@ -1395,7 +1375,7 @@ export default function ResumoMaterialScreen() {
               styles.avisoIATitulo
             }
           >
-            🔒 Geração pela IA
+            Geração pela IA
             desativada
           </Text>
 
@@ -1421,7 +1401,7 @@ export default function ResumoMaterialScreen() {
               styles.avisoIAAtivaTitulo
             }
           >
-            ✅ Resumo com IA
+            Resumo com IA
             habilitado
           </Text>
           </View>
@@ -1450,7 +1430,7 @@ export default function ResumoMaterialScreen() {
               styles.botaoGerarLinha
             }
           >
-            <ActivityIndicator />
+            <ActivityIndicator color="#FFFFFF" />
 
             <Text
               style={
@@ -1466,7 +1446,7 @@ export default function ResumoMaterialScreen() {
               styles.botaoGerarTexto
             }
           >
-            ✨ Gerar resumo
+            Gerar resumo
           </Text>
         )}
         </Pressable>
@@ -1525,13 +1505,7 @@ export default function ResumoMaterialScreen() {
               styles.vazioContainer
             }
           >
-            <Text
-              style={
-                styles.vazioIcone
-              }
-            >
-              📝
-            </Text>
+            <Icone nome="editar" tamanho={36} />
 
             <Text
               style={
@@ -1554,6 +1528,7 @@ export default function ResumoMaterialScreen() {
           </View>
         )}
         </View>
+        <AvisoIA />
       </ScrollView>
     </SafeAreaView>
   );
@@ -1563,7 +1538,7 @@ const styles =
   StyleSheet.create({
     tela: {
       flex: 1,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     scroll: {
@@ -1580,7 +1555,7 @@ const styles =
       flex: 1,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1607,14 +1582,14 @@ const styles =
       fontSize: 28,
       lineHeight: 30,
       fontWeight: "500",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     voltarTopoLabel: {
       marginLeft: 5,
       fontSize: 14,
       fontWeight: "700",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     cabecalho: {
@@ -1623,7 +1598,7 @@ const styles =
 
     etiqueta: {
       marginBottom: 7,
-      color: "#1769D2",
+      color: "#0754D6",
       fontSize: 11,
       fontWeight: "800",
       letterSpacing: 1,
@@ -1634,7 +1609,7 @@ const styles =
       lineHeight: 32,
       fontWeight: "800",
       letterSpacing: -0.4,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     subtitulo: {
@@ -1651,7 +1626,7 @@ const styles =
       borderColor: "#E5EDF7",
       padding: 16,
       marginBottom: 22,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1674,14 +1649,14 @@ const styles =
       backgroundColor: "#E8F1FF",
       fontSize: 13,
       fontWeight: "700",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     secaoTitulo: {
       marginBottom: 10,
       fontSize: 16,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     opcoesContainer: {
@@ -1703,7 +1678,7 @@ const styles =
     },
 
     opcaoAtiva: {
-      borderColor: "#1769D2",
+      borderColor: "#0754D6",
       backgroundColor: "#E8F1FF",
     },
 
@@ -1719,7 +1694,7 @@ const styles =
     },
 
     opcaoTituloAtivo: {
-      color: "#1456A0",
+      color: "#0754D6",
     },
 
     opcaoDescricao: {
@@ -1787,11 +1762,11 @@ const styles =
     botaoGerar: {
       minHeight: 56,
       borderRadius: 16,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       alignItems: "center",
       justifyContent: "center",
       marginBottom: 22,
-      shadowColor: "#1456A0",
+      shadowColor: "#0754D6",
       shadowOffset: { width: 0, height: 5 },
       shadowOpacity: 0.16,
       shadowRadius: 10,
@@ -1822,7 +1797,7 @@ const styles =
       borderWidth: 1,
       borderColor: "#E5EDF7",
       padding: 18,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1832,7 +1807,7 @@ const styles =
     resumoTitulo: {
       fontSize: 18,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       marginBottom: 18,
     },
 
@@ -1841,7 +1816,7 @@ const styles =
     },
 
     tituloResumoBloco: {
-      backgroundColor: "#1456A0",
+      backgroundColor: "#0754D6",
       borderRadius: 16,
       paddingVertical: 16,
       paddingHorizontal: 16,
@@ -1869,7 +1844,7 @@ const styles =
 
     topicoIndicador: {
       width: 4,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
     },
 
     topicoTexto: {
@@ -1879,7 +1854,7 @@ const styles =
       fontSize: 17,
       lineHeight: 24,
       fontWeight: "800",
-      color: "#1456A0",
+      color: "#0754D6",
     },
 
     subtopicoContainer: {
@@ -1894,7 +1869,7 @@ const styles =
       fontSize: 16,
       lineHeight: 23,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     formulaCard: {
@@ -1911,7 +1886,7 @@ const styles =
     formulaLabel: {
       fontSize: 12,
       fontWeight: "900",
-      color: "#1769D2",
+      color: "#0754D6",
       marginBottom: 8,
     },
 
@@ -1919,7 +1894,7 @@ const styles =
       fontSize: 17,
       lineHeight: 25,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     paragrafoTexto: {
@@ -1945,7 +1920,7 @@ const styles =
       width: 7,
       height: 7,
       borderRadius: 4,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       marginTop: 8,
       marginRight: 10,
     },
@@ -1980,7 +1955,7 @@ const styles =
       marginTop: 10,
       fontSize: 16,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     vazioTexto: {
@@ -1997,7 +1972,7 @@ const styles =
         "center",
       alignItems: "center",
       padding: 24,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     erroIcone: {
@@ -2008,7 +1983,7 @@ const styles =
       marginTop: 12,
       fontSize: 20,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       textAlign: "center",
     },
 
@@ -2025,7 +2000,7 @@ const styles =
       borderRadius: 14,
       paddingHorizontal: 28,
       paddingVertical: 14,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
     },
 
     botaoVoltarTexto: {
@@ -2033,4 +2008,4 @@ const styles =
       fontSize: 16,
       fontWeight: "800",
     },
-  });
+  });

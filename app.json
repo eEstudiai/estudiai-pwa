@@ -14,7 +14,7 @@
                                  [
                                      "expo-splash-screen",
                                      {
-                                         "backgroundColor":  "#0B3FA8",
+                                         "backgroundColor":  "#0754D6",
                                          "image":  "./assets/splash.png",
                                          "imageWidth":  300,
                                          "resizeMode":  "contain"
@@ -44,7 +44,7 @@
                                  "googleServicesFile":  "./google-services.json",
                                  "adaptiveIcon":  {
                                                       "foregroundImage":  "./assets/icon.png",
-                                                      "backgroundColor":  "#0B4DBA"
+                                                      "backgroundColor":  "#0754D6"
                                                   }
                              },
                  "extra":  {

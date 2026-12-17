@@ -1,3 +1,7 @@
+import AvisoIA from "../../../../components/AvisoIA";
+import Pulso from "../../../../components/Pulso";
+import FestaAnimada from "../../../../components/FestaAnimada";
+import Icone from "../../../../components/Icone";
 import React, {
   useCallback,
   useEffect,
@@ -608,7 +612,7 @@ export default function ResponderSimuladoScreen() {
       >
         <ActivityIndicator
           size="large"
-          color="#1769D2"
+          color="#0754D6"
         />
 
         <Text
@@ -632,11 +636,7 @@ export default function ResponderSimuladoScreen() {
         style={styles.erroTela}
         edges={["top"]}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -721,13 +721,7 @@ export default function ResponderSimuladoScreen() {
             styles.resultadoCard
           }
         >
-          <Text
-            style={
-              styles.resultadoIcone
-            }
-          >
-            🏆
-          </Text>
+          {percentual >= 70 ? <FestaAnimada tamanho={46} /> : <Icone nome="trofeu" tamanho={44} />}
 
           <Text
             style={
@@ -770,7 +764,7 @@ export default function ResponderSimuladoScreen() {
               { marginTop: 8 },
             ]}
           >
-            ⏱ Tempo: {formatarTempo(segundos)}
+            Tempo: {formatarTempo(segundos)}
             {questoes.length > 0
               ? ` • média de ${formatarTempo(
                   Math.round(segundos / questoes.length)
@@ -869,17 +863,17 @@ export default function ResponderSimuladoScreen() {
           }
         >
           {salvando ? (
-            <ActivityIndicator />
+            <ActivityIndicator color="#FFFFFF" />
           ) : (
-            <Text
+            <Pulso gatilho={tentativaSalva}><Text
               style={
                 styles.botaoPrincipalTexto
               }
             >
               {tentativaSalva
-                ? "✅ Resultado salvo"
-                : "💾 Salvar resultado"}
-            </Text>
+                ? "Resultado salvo"
+                : "Salvar resultado"}
+            </Text></Pulso>
           )}
         </Pressable>
 
@@ -894,9 +888,10 @@ export default function ResponderSimuladoScreen() {
               styles.botaoSecundarioTexto
             }
           >
-            🔄 Refazer simulado
+            Refazer simulado
           </Text>
         </Pressable>
+          <AvisoIA />
         </ScrollView>
       </SafeAreaView>
     );
@@ -941,7 +936,7 @@ export default function ResponderSimuladoScreen() {
         style={styles.titulo}
         numberOfLines={2}
       >
-        🎯 {quiz.title ||
+        {quiz.title ||
           "Simulado"}
       </Text>
 
@@ -970,12 +965,12 @@ export default function ResponderSimuladoScreen() {
             style={{
               fontSize: 14,
               fontWeight: "800",
-              color: "#1D4ED8",
+              color: "#0754D6",
             }}
           >
             {mostrarTempo
-              ? `⏱ ${formatarTempo(segundos)}`
-              : "⏱ Mostrar tempo"}
+              ? `${formatarTempo(segundos)}`
+              : "Mostrar tempo"}
           </Text>
         </Pressable>
       </View>
@@ -1153,8 +1148,8 @@ export default function ResponderSimuladoScreen() {
             >
               {alternativaSelecionada ===
               questaoAtual.correct_alternative
-                ? "✅ Resposta correta!"
-                : "❌ Resposta incorreta"}
+                ? "Resposta correta!"
+                : "Resposta incorreta"}
             </Text>
 
             {alternativaSelecionada !==
@@ -1189,7 +1184,7 @@ export default function ResponderSimuladoScreen() {
                   styles.paginaFonte
                 }
               >
-                📖 Página de referência:{" "}
+                Página de referência:{" "}
                 {
                   questaoAtual.source_page
                 }
@@ -1218,6 +1213,7 @@ export default function ResponderSimuladoScreen() {
           </Pressable>
         </>
       )}
+      <AvisoIA />
     </ScrollView>
     </SafeAreaView>
   );
@@ -1227,7 +1223,7 @@ const styles =
   StyleSheet.create({
     tela: {
       flex: 1,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     scroll: {
@@ -1245,7 +1241,7 @@ const styles =
       alignItems: "center",
       justifyContent:
         "center",
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1268,7 +1264,7 @@ const styles =
     voltarTopoTexto: {
       fontSize: 16,
       fontWeight: "700",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     titulo: {
@@ -1276,7 +1272,7 @@ const styles =
       lineHeight: 33,
       fontWeight: "800",
       letterSpacing: -0.4,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     progressoTexto: {
@@ -1298,7 +1294,7 @@ const styles =
     progressoBarra: {
       height: "100%",
       borderRadius: 4,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
     },
 
     questaoCard: {
@@ -1308,7 +1304,7 @@ const styles =
       borderColor: "#E5EDF7",
       padding: 20,
       marginBottom: 18,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1318,7 +1314,7 @@ const styles =
     questaoNumero: {
       fontSize: 11,
       fontWeight: "900",
-      color: "#1769D2",
+      color: "#0754D6",
       marginBottom: 10,
     },
 
@@ -1326,7 +1322,7 @@ const styles =
       fontSize: 18,
       lineHeight: 28,
       fontWeight: "700",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     alternativasContainer: {
@@ -1347,7 +1343,7 @@ const styles =
 
     alternativaSelecionada: {
       borderWidth: 2,
-      borderColor: "#1769D2",
+      borderColor: "#0754D6",
       backgroundColor: "#E8F1FF",
     },
 
@@ -1378,7 +1374,7 @@ const styles =
     },
 
     letraCirculoSelecionada: {
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
     },
 
     letraCirculoCorreta: {
@@ -1411,12 +1407,12 @@ const styles =
     botaoPrincipal: {
       minHeight: 56,
       borderRadius: 16,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       alignItems: "center",
       justifyContent:
         "center",
       marginBottom: 12,
-      shadowColor: "#1456A0",
+      shadowColor: "#0754D6",
       shadowOffset: { width: 0, height: 5 },
       shadowOpacity: 0.16,
       shadowRadius: 10,
@@ -1459,7 +1455,7 @@ const styles =
     feedbackTitulo: {
       fontSize: 17,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     feedbackResposta: {
@@ -1491,7 +1487,7 @@ const styles =
       padding: 24,
       alignItems: "center",
       marginBottom: 14,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1506,7 +1502,7 @@ const styles =
       marginTop: 10,
       fontSize: 24,
       fontWeight: "900",
-      color: "#172B4D",
+      color: "#101010",
       textAlign: "center",
     },
 
@@ -1521,10 +1517,11 @@ const styles =
       marginTop: 18,
       fontSize: 50,
       fontWeight: "900",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     resultadoAcertos: {
+      textAlign: "center",
       marginTop: 4,
       fontSize: 15,
       fontWeight: "700",
@@ -1553,7 +1550,7 @@ const styles =
     resumoNumero: {
       fontSize: 24,
       fontWeight: "900",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     resumoLabel: {
@@ -1588,7 +1585,7 @@ const styles =
     botaoSecundarioTexto: {
       fontSize: 15,
       fontWeight: "800",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     erroTela: {
@@ -1597,7 +1594,7 @@ const styles =
         "center",
       alignItems: "center",
       padding: 30,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     erroIcone: {
@@ -1608,7 +1605,7 @@ const styles =
       marginTop: 12,
       fontSize: 20,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       textAlign: "center",
     },
 
@@ -1622,7 +1619,7 @@ const styles =
 
     botaoVoltar: {
       marginTop: 20,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       paddingHorizontal: 28,
       paddingVertical: 14,
       borderRadius: 12,
@@ -1633,4 +1630,4 @@ const styles =
       fontSize: 16,
       fontWeight: "800",
     },
-  });
+  });

@@ -96,7 +96,7 @@ export default function RevisarErros() {
 
         {carregando ? (
           <View style={s.centro}>
-            <ActivityIndicator size="large" color="#1769D2" />
+            <ActivityIndicator size="large" color="#0754D6" />
             <Text style={s.texto}>Carregando seus erros...</Text>
           </View>
         ) : falhou ? (
@@ -207,7 +207,7 @@ export default function RevisarErros() {
 }
 
 const s = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#F3F7FC" },
+  tela: { flex: 1, backgroundColor: "#F2F6FF" },
   conteudo: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 40 },
   voltar: {
     alignSelf: "flex-start",
@@ -218,13 +218,13 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#D8E7FA",
   },
-  voltarTexto: { fontSize: 14, fontWeight: "700", color: "#1769D2" },
+  voltarTexto: { fontSize: 14, fontWeight: "700", color: "#0754D6" },
   titulo: {
     marginTop: 14,
     marginBottom: 12,
     fontSize: 27,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
   centro: { alignItems: "center", paddingVertical: 40 },
   card: {
@@ -234,10 +234,10 @@ const s = StyleSheet.create({
     borderColor: "#D8E7FA",
     padding: 16,
   },
-  cardTitulo: { fontSize: 18, fontWeight: "800", color: "#172B4D", marginBottom: 6 },
+  cardTitulo: { fontSize: 18, fontWeight: "800", color: "#101010", marginBottom: 6 },
   texto: { fontSize: 14, lineHeight: 21, color: "#475569", marginTop: 4 },
   progresso: { fontSize: 13, color: "#64748B", marginBottom: 8 },
-  enunciado: { fontSize: 16, lineHeight: 24, fontWeight: "700", color: "#172B4D", marginBottom: 12 },
+  enunciado: { fontSize: 16, lineHeight: 24, fontWeight: "700", color: "#101010", marginBottom: 12 },
   alternativa: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -251,14 +251,14 @@ const s = StyleSheet.create({
   },
   alternativaCorreta: { backgroundColor: "#E8F6EC", borderColor: "#15803D" },
   alternativaErrada: { backgroundColor: "#FDECEC", borderColor: "#DC2626" },
-  letra: { fontSize: 14, fontWeight: "800", color: "#1769D2", width: 18 },
-  alternativaTexto: { flex: 1, fontSize: 14, lineHeight: 20, color: "#172B4D" },
+  letra: { fontSize: 14, fontWeight: "800", color: "#0754D6", width: 18 },
+  alternativaTexto: { flex: 1, fontSize: 14, lineHeight: 20, color: "#101010" },
   resultado: { marginTop: 8 },
-  resultadoTitulo: { fontSize: 15, fontWeight: "800", color: "#172B4D" },
+  resultadoTitulo: { fontSize: 15, fontWeight: "800", color: "#101010" },
   fonte: { marginTop: 8, fontSize: 12, color: "#64748B" },
   botao: {
     marginTop: 14,
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
     borderRadius: 14,
     paddingVertical: 12,
     alignItems: "center",
@@ -271,6 +271,6 @@ const s = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#EEF4FD",
   },
-  botaoSecundarioTexto: { color: "#1769D2", fontSize: 15, fontWeight: "800" },
+  botaoSecundarioTexto: { color: "#0754D6", fontSize: 15, fontWeight: "800" },
   aviso: { marginTop: 12, fontSize: 12, lineHeight: 18, color: "#64748B", textAlign: "center" },
 });

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 import {
   AvisoTela,
@@ -9,6 +9,16 @@ import {
 } from "../services/avisos";
 
 const TEMPO_EXIBICAO_MS = 7000;
+
+// Entrada suave: o fundo escurece e a caixa cresce de 94% a 100% (180 ms).
+function Entrada({ children, estilo, caixa }: { children: React.ReactNode; estilo: any; caixa?: boolean }) {
+  const v = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(v, { toValue: 1, duration: 180, useNativeDriver: Platform.OS !== "web" }).start();
+  }, [v]);
+  const transform = caixa ? [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }] : undefined;
+  return <Animated.View accessibilityRole={caixa ? "alert" : undefined} style={[estilo, { opacity: v }, transform ? { transform } : null]}>{children}</Animated.View>;
+}
 
 export default function AvisoGlobal() {
   const [aviso, setAviso] = useState<AvisoTela | null>(null);
@@ -52,13 +62,13 @@ export default function AvisoGlobal() {
   }
 
   const janelaConfirmacao = confirmacao ? (
-    <View style={s.fundoConfirmacao}>
+    <Entrada estilo={s.fundoConfirmacao}>
       <Pressable
         accessibilityLabel="Cancelar"
         onPress={() => responder(false)}
         style={s.toqueFora}
       />
-      <View accessibilityRole="alert" style={s.caixaConfirmacao}>
+      <Entrada caixa estilo={s.caixaConfirmacao}>
         <Text style={s.tituloConfirmacao}>{confirmacao.titulo}</Text>
         {confirmacao.mensagem ? (
           <Text style={s.mensagemConfirmacao}>{confirmacao.mensagem}</Text>
@@ -82,8 +92,8 @@ export default function AvisoGlobal() {
             <Text style={s.textoConfirmar}>{confirmacao.textoConfirmar}</Text>
           </Pressable>
         </View>
-      </View>
-    </View>
+      </Entrada>
+    </Entrada>
   ) : null;
 
   if (!aviso) {
@@ -121,7 +131,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
-    backgroundColor: "rgba(15, 23, 42, 0.55)",
+    backgroundColor: "rgba(16, 16, 16, 0.6)",
   },
   toqueFora: {
     position: "absolute",
@@ -163,7 +173,7 @@ const s = StyleSheet.create({
     backgroundColor: "#EEF2F7",
   },
   botaoPrimario: {
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
   },
   botaoDestrutivo: {
     backgroundColor: "#DC2626",
@@ -189,7 +199,7 @@ const s = StyleSheet.create({
   caixa: {
     width: "92%",
     maxWidth: 640,
-    backgroundColor: "#0B1F4B",
+    backgroundColor: "#101010",
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,

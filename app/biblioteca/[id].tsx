@@ -1,3 +1,4 @@
+import Icone from "../../components/Icone";
 import React, {
   useCallback,
   useState,
@@ -646,17 +647,17 @@ export default function DetalhesMaterial() {
   ) => {
     switch (status) {
       case "ready":
-        return "✅";
+        return <Icone nome="check" tamanho={30} cor="#15803D" />;
 
       case "processing":
-        return "🔄";
+        return <Icone nome="atualizar" tamanho={30} cor="#0754D6" />;
 
       case "error":
-        return "❌";
+        return <Icone nome="fechar" tamanho={30} cor="#B91C1C" />;
 
       case "pending":
       default:
-        return "🕒";
+        return <Icone nome="relogio" tamanho={30} cor="#B45309" />;
     }
   };
 
@@ -721,11 +722,7 @@ export default function DetalhesMaterial() {
       <View
         style={styles.erroTela}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -817,13 +814,7 @@ export default function DetalhesMaterial() {
             styles.arquivoIcone
           }
         >
-          <Text
-            style={
-              styles.arquivoIconeTexto
-            }
-          >
-            📄
-          </Text>
+          <Icone nome="documento" tamanho={26} />
         </View>
 
         <View
@@ -875,7 +866,7 @@ export default function DetalhesMaterial() {
               styles.botaoPDFTexto
             }
           >
-            📖 Abrir PDF
+            Abrir PDF
           </Text>
         )}
       </Pressable>
@@ -898,7 +889,7 @@ export default function DetalhesMaterial() {
             styles.statusLinha
           }
         >
-          <Text
+          <View
             style={
               styles.statusIcone
             }
@@ -906,7 +897,7 @@ export default function DetalhesMaterial() {
             {statusIcone(
               material.status
             )}
-          </Text>
+          </View>
 
           <View
             style={
@@ -969,7 +960,7 @@ export default function DetalhesMaterial() {
             styles.preparacaoTitulo
           }
         >
-          🤖 Preparação pela IA
+          Preparação pela IA
         </Text>
 
         <Text
@@ -1015,11 +1006,11 @@ export default function DetalhesMaterial() {
         >
           {material.status ===
           "processing"
-            ? "🔄 Preparando apostila..."
+            ? "Preparando apostila..."
             : material.status ===
                 "ready"
-              ? "✅ Apostila preparada"
-              : "🤖 Preparar para estudo"}
+              ? "Apostila preparada"
+              : "Preparar para estudo"}
         </Text>
       </Pressable>
 
@@ -1029,7 +1020,7 @@ export default function DetalhesMaterial() {
             styles.processamentoIndisponivel
           }
         >
-          🔒 Processamento pela IA
+          Processamento pela IA
           temporariamente indisponível
         </Text>
       ) : material.status ===
@@ -1039,7 +1030,7 @@ export default function DetalhesMaterial() {
             styles.processamentoDisponivel
           }
         >
-          ✅ Apostila pronta para as
+          Apostila pronta para as
           ferramentas de IA
         </Text>
       ) : (
@@ -1048,7 +1039,7 @@ export default function DetalhesMaterial() {
             styles.processamentoDisponivel
           }
         >
-          ✅ Processamento pela IA
+          Processamento pela IA
           disponível
         </Text>
       )}
@@ -1065,7 +1056,7 @@ export default function DetalhesMaterial() {
             styles.ferramentasTitulo
           }
         >
-          ✨ Ferramentas de IA
+          Ferramentas de IA
         </Text>
 
         <Text
@@ -1091,7 +1082,7 @@ export default function DetalhesMaterial() {
                 styles.avisoFerramentasTexto
               }
             >
-              ⚠️ A geração pela IA
+              A geração pela IA
               ficará disponível após a
               preparação desta
               apostila.
@@ -1110,13 +1101,7 @@ export default function DetalhesMaterial() {
               styles.ferramentaIcone
             }
           >
-            <Text
-              style={
-                styles.ferramentaIconeTexto
-              }
-            >
-              📝
-            </Text>
+            <Icone nome="editar" tamanho={23} />
           </View>
 
           <View
@@ -1165,13 +1150,7 @@ export default function DetalhesMaterial() {
               styles.ferramentaIcone
             }
           >
-            <Text
-              style={
-                styles.ferramentaIconeTexto
-              }
-            >
-              🎯
-            </Text>
+            <Icone nome="simulado" tamanho={23} />
           </View>
 
           <View
@@ -1219,13 +1198,7 @@ export default function DetalhesMaterial() {
               styles.ferramentaIcone
             }
           >
-            <Text
-              style={
-                styles.ferramentaIconeTexto
-              }
-            >
-              🧠
-            </Text>
+            <Icone nome="mapa" tamanho={23} />
           </View>
 
           <View
@@ -1271,13 +1244,7 @@ export default function DetalhesMaterial() {
               styles.ferramentaIcone
             }
           >
-            <Text
-              style={
-                styles.ferramentaIconeTexto
-              }
-            >
-              💬
-            </Text>
+            <Icone nome="balao" tamanho={23} />
           </View>
 
           <View
@@ -1324,13 +1291,7 @@ export default function DetalhesMaterial() {
               styles.ferramentaIcone
             }
           >
-            <Text
-              style={
-                styles.ferramentaIconeTexto
-              }
-            >
-              🃏
-            </Text>
+            <Icone nome="cartas" tamanho={24} />
           </View>
 
           <View
@@ -1406,7 +1367,7 @@ export default function DetalhesMaterial() {
                 styles.botaoExcluirTexto
               }
             >
-              🗑️ Excluir apostila
+              Excluir apostila
             </Text>
           )}
         </Pressable>
@@ -1420,7 +1381,7 @@ const styles =
     tela: {
       flex: 1,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     container: {
@@ -1435,7 +1396,7 @@ const styles =
       justifyContent:
         "center",
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1525,7 +1486,7 @@ const styles =
       minHeight: 56,
       borderRadius: 15,
       backgroundColor:
-        "#2563EB",
+        "#0754D6",
       alignItems: "center",
       justifyContent:
         "center",
@@ -1620,7 +1581,7 @@ const styles =
       minHeight: 56,
       borderRadius: 15,
       backgroundColor:
-        "#2563EB",
+        "#0754D6",
       alignItems: "center",
       justifyContent:
         "center",
@@ -1797,7 +1758,7 @@ const styles =
       alignItems: "center",
       padding: 30,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     erroIcone: {

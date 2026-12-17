@@ -1,3 +1,5 @@
+import FestaAnimada from "../../../../components/FestaAnimada";
+import Icone from "../../../../components/Icone";
 import React, { useCallback, useRef, useState } from "react";
 import {
   View,
@@ -30,7 +32,7 @@ const NOTAS: { nota: Nota; rotulo: string; cor: string }[] = [
   { nota: "errei", rotulo: "Errei", cor: "#DC2626" },
   { nota: "dificil", rotulo: "Difícil", cor: "#D97706" },
   { nota: "bom", rotulo: "Bom", cor: "#16A34A" },
-  { nota: "facil", rotulo: "Fácil", cor: "#1D4ED8" },
+  { nota: "facil", rotulo: "Fácil", cor: "#0754D6" },
 ];
 
 export default function EstudarFlashcardsScreen() {
@@ -150,7 +152,7 @@ export default function EstudarFlashcardsScreen() {
   if (carregando) {
     return (
       <View style={[s.tela, s.centro]}>
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color="#0754D6" />
         <Text style={s.carregandoTexto}>Carregando cartões...</Text>
       </View>
     );
@@ -164,7 +166,7 @@ export default function EstudarFlashcardsScreen() {
         </Pressable>
 
         <View style={s.card}>
-          <Text style={s.fimEmoji}>🎉</Text>
+          <FestaAnimada tamanho={42} />
           <Text style={s.fimTitulo}>Nada para revisar agora</Text>
           <Text style={s.fimTexto}>
             Seus cartões voltam na data certa. Você também pode criar novos
@@ -191,7 +193,7 @@ export default function EstudarFlashcardsScreen() {
     return (
       <ScrollView style={s.tela} contentContainerStyle={s.container}>
         <View style={s.card}>
-          <Text style={s.fimEmoji}>🏁</Text>
+          <FestaAnimada tamanho={44} />
           <Text style={s.fimTitulo}>Revisão concluída!</Text>
           <Text style={s.fimTexto}>
             Você revisou {total} {total === 1 ? "cartão" : "cartões"}.
@@ -271,7 +273,7 @@ export default function EstudarFlashcardsScreen() {
             <View style={s.divisor} />
             <Text style={s.verso}>{atual.back}</Text>
             <Text style={s.referencia}>
-              📄 {nomeApostila}
+              {nomeApostila}
               {atual.source_page ? ` · página\u00A0${atual.source_page}` : ""}
             </Text>
           </>
@@ -319,7 +321,7 @@ const s = StyleSheet.create({
   centro: { alignItems: "center", justifyContent: "center", gap: 10 },
   container: { padding: 20, paddingTop: 56, paddingBottom: 120 },
   carregandoTexto: { fontSize: 13, color: "#64748B" },
-  voltar: { fontSize: 15, fontWeight: "800", color: "#1D4ED8", marginBottom: 14 },
+  voltar: { fontSize: 15, fontWeight: "800", color: "#0754D6", marginBottom: 14 },
   progressoLinha: { flexDirection: "row", justifyContent: "space-between" },
   progressoTexto: { fontSize: 13, fontWeight: "700", color: "#64748B" },
   barra: {
@@ -329,7 +331,7 @@ const s = StyleSheet.create({
     marginTop: 8,
     overflow: "hidden",
   },
-  barraPreenchida: { height: 8, backgroundColor: "#1D4ED8", borderRadius: 999 },
+  barraPreenchida: { height: 8, backgroundColor: "#0754D6", borderRadius: 999 },
   cartao: {
     backgroundColor: "#FFFFFF",
     borderRadius: 20,
@@ -341,12 +343,12 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   lado: { fontSize: 11, fontWeight: "800", letterSpacing: 0.6, color: "#94A3B8", marginBottom: 10 },
-  frente: { fontSize: 19, lineHeight: 26, fontWeight: "800", color: "#0B1F4B" },
+  frente: { fontSize: 19, lineHeight: 26, fontWeight: "800", color: "#101010" },
   toque: { marginTop: 22, fontSize: 13, color: "#94A3B8", textAlign: "center" },
   divisor: { height: 1, backgroundColor: "#E5E7EB", marginVertical: 16 },
   verso: { fontSize: 16, lineHeight: 24, color: "#111827" },
   referencia: { marginTop: 16, fontSize: 13, fontWeight: "700", color: "#475569" },
-  pergunta: { marginTop: 20, marginBottom: 10, fontSize: 14, fontWeight: "800", color: "#0B1F4B", textAlign: "center" },
+  pergunta: { marginTop: 20, marginBottom: 10, fontSize: 14, fontWeight: "800", color: "#101010", textAlign: "center" },
   notas: { flexDirection: "row", gap: 8 },
   notaBotao: { flex: 1, borderRadius: 14, paddingVertical: 12, alignItems: "center" },
   notaTexto: { fontSize: 14, fontWeight: "900", color: "#FFFFFF" },
@@ -361,14 +363,14 @@ const s = StyleSheet.create({
     alignItems: "center",
   },
   fimEmoji: { fontSize: 42 },
-  fimTitulo: { marginTop: 8, fontSize: 20, fontWeight: "900", color: "#0B1F4B", textAlign: "center" },
+  fimTitulo: { marginTop: 8, fontSize: 20, fontWeight: "900", color: "#101010", textAlign: "center" },
   fimTexto: { marginTop: 8, marginBottom: 6, fontSize: 14, lineHeight: 21, color: "#64748B", textAlign: "center" },
   resumoLinha: { flexDirection: "row", gap: 8, marginTop: 12, marginBottom: 8, alignSelf: "stretch" },
   resumoBox: { flex: 1, backgroundColor: "#F3F6FC", borderRadius: 12, paddingVertical: 10, alignItems: "center" },
   resumoNumero: { fontSize: 20, fontWeight: "900" },
   resumoRotulo: { marginTop: 2, fontSize: 11, color: "#64748B" },
-  botao: { alignSelf: "stretch", marginTop: 16, backgroundColor: "#1D4ED8", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
+  botao: { alignSelf: "stretch", marginTop: 16, backgroundColor: "#0754D6", borderRadius: 14, paddingVertical: 14, alignItems: "center" },
   botaoTexto: { fontSize: 14, fontWeight: "800", color: "#FFFFFF" },
-  botaoSecundario: { alignSelf: "stretch", marginTop: 10, borderRadius: 14, paddingVertical: 13, alignItems: "center", borderWidth: 1, borderColor: "#1D4ED8" },
-  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
+  botaoSecundario: { alignSelf: "stretch", marginTop: 10, borderRadius: 14, paddingVertical: 13, alignItems: "center", borderWidth: 1, borderColor: "#0754D6" },
+  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#0754D6" },
 });

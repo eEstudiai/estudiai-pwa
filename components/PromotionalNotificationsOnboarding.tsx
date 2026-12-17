@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 ﻿import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -144,7 +145,7 @@ export default function PromotionalNotificationsOnboarding() {
     >
       <View style={styles.overlay}>
         <View style={styles.card}>
-          <Text style={styles.icone}>🔔</Text>
+          <Icone nome="sino" tamanho={36} />
 
           <Text style={styles.titulo}>
             Fique por dentro do EstudaIA!
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
   botaoPrincipal: {
     width: "100%",
     minHeight: 48,
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",

@@ -1,3 +1,5 @@
+import AvisoIA from "../components/AvisoIA";
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -1058,8 +1060,8 @@ export default function QuestaoScreen() {
       </View>
       <Text style={s.subtitulo}>Confira a fotografia antes de usá-la. Você pode recortar a imagem para manter somente a questão e as alternativas.</Text>
       <View style={s.revisaoCard}><ImagemAjustada uri={fotoRevisaoUri} alturaMaxima={520}/></View>
-      <Pressable style={s.botaoRecortar} onPress={()=>setRecorteAberto(true)}><Text style={s.botaoRecortarTexto}>✂️ Recortar foto</Text></Pressable>
-      <Pressable style={s.botaoRevisaoSecundario} onPress={tirarNovamenteNaRevisao}><Text style={s.botaoRevisaoSecundarioTexto}>📷 Tirar novamente</Text></Pressable>
+      <Pressable style={s.botaoRecortar} onPress={()=>setRecorteAberto(true)}><Text style={s.botaoRecortarTexto}>Recortar foto</Text></Pressable>
+      <Pressable style={s.botaoRevisaoSecundario} onPress={tirarNovamenteNaRevisao}><Text style={s.botaoRevisaoSecundarioTexto}>Tirar novamente</Text></Pressable>
       <Pressable style={s.botaoUsarFoto} onPress={usarFotoRevisada}><Text style={s.botaoUsarFotoTexto}>✓ Usar foto</Text></Pressable>
     </ScrollView>;
   }
@@ -1098,13 +1100,7 @@ export default function QuestaoScreen() {
                 s.cameraIconeContainer
               }
             >
-              <Text
-                style={
-                  s.cameraIcone
-                }
-              >
-                📷
-              </Text>
+              <Icone nome="camera" tamanho={38} />
             </View>
 
             <Text
@@ -1138,7 +1134,7 @@ export default function QuestaoScreen() {
                   s.botaoCameraTexto
                 }
               >
-                📷 Tirar foto
+                Tirar foto
               </Text>
             </Pressable>
 
@@ -1157,14 +1153,14 @@ export default function QuestaoScreen() {
                   s.botaoGaleriaTexto
                 }
               >
-                🖼️ Escolher da galeria
+                Escolher da galeria
               </Text>
             </Pressable>
           </View>
 
           <View style={s.digitarCard}>
             <Text style={s.digitarTitulo}>
-              ✍️ Ou digite uma pergunta
+              Ou digite uma pergunta
             </Text>
 
             <Text style={s.digitarTexto}>
@@ -1196,7 +1192,7 @@ export default function QuestaoScreen() {
               onPress={() => analisarQuestao(textoDigitado)}
             >
               <Text style={s.botaoAnalisarTexto}>
-                ✨ Responder pergunta
+                Responder pergunta
               </Text>
             </Pressable>
           </View>
@@ -1209,7 +1205,7 @@ export default function QuestaoScreen() {
                 s.dicasTitulo
               }
             >
-              💡 Para uma boa leitura
+              Para uma boa leitura
             </Text>
 
             <View
@@ -1278,7 +1274,7 @@ export default function QuestaoScreen() {
             <Text
               style={s.iaAtivaTitulo}
             >
-              ✅ Análise com IA habilitada
+              Análise com IA habilitada
             </Text>
 
             <Text
@@ -1342,7 +1338,7 @@ export default function QuestaoScreen() {
                     s.botaoRefazerTexto
                   }
                 >
-                  📷 Tirar outra foto
+                  Tirar outra foto
                 </Text>
               </Pressable>
 
@@ -1361,7 +1357,7 @@ export default function QuestaoScreen() {
                     s.botaoOutraImagemTexto
                   }
                 >
-                  🖼️ Escolher outra imagem
+                  Escolher outra imagem
                 </Text>
               </Pressable>
 
@@ -1383,7 +1379,7 @@ export default function QuestaoScreen() {
                     s.botaoAnalisarTexto
                   }
                 >
-                  ✨ Analisar questão
+                  Analisar questão
                 </Text>
               </Pressable>
             </View>
@@ -1403,7 +1399,7 @@ export default function QuestaoScreen() {
       {erroAnalise && !carregando && !resultado ? (
         <View style={s.avisoNaoConfirmado}>
           <Text style={s.avisoNaoConfirmadoTitulo}>
-            ⚠️ {erroAnalise.titulo}
+            {erroAnalise.titulo}
           </Text>
 
           <Text style={s.avisoNaoConfirmadoTexto}>
@@ -1417,20 +1413,20 @@ export default function QuestaoScreen() {
               analisarQuestao(perguntaEnviada ?? undefined)
             }
           >
-            <Text style={s.abrirPdfTexto}>🔄 Tentar novamente</Text>
+            <Text style={s.abrirPdfTexto}>Tentar novamente</Text>
           </Pressable>
 
           {perguntaEnviada ? (
             <Pressable
               accessibilityRole="button"
-              style={[s.abrirPdfBotao, { backgroundColor: "#0B1F4B" }]}
+              style={[s.abrirPdfBotao, { backgroundColor: "#101010" }]}
               onPress={() => {
                 setTextoDigitado(perguntaEnviada);
                 setPerguntaEnviada(null);
                 setErroAnalise(null);
               }}
             >
-              <Text style={s.abrirPdfTexto}>✏️ Editar pergunta</Text>
+              <Text style={s.abrirPdfTexto}>Editar pergunta</Text>
             </Pressable>
           ) : null}
 
@@ -1439,7 +1435,7 @@ export default function QuestaoScreen() {
             style={{ marginTop: 12, alignItems: "center" }}
             onPress={novaQuestao}
           >
-            <Text style={{ color: "#1D4ED8", fontWeight: "800", fontSize: 14 }}>
+            <Text style={{ color: "#0754D6", fontWeight: "800", fontSize: 14 }}>
               ← Voltar
             </Text>
           </Pressable>
@@ -1475,7 +1471,7 @@ export default function QuestaoScreen() {
                 style={[
                   s.carregandoTexto,
                   { textAlign: "left" },
-                  i === etapaAnalise && { fontWeight: "800", color: "#0B1F4B" },
+                  i === etapaAnalise && { fontWeight: "800", color: "#101010" },
                   i > etapaAnalise && { opacity: 0.45 },
                 ]}
               >
@@ -1492,7 +1488,7 @@ export default function QuestaoScreen() {
           {resultado.reaproveitada ? (
             <View style={s.avisoConfirmado}>
               <Text style={s.avisoConfirmadoTitulo}>
-                ♻️ Você já fez esta pergunta
+                Você já fez esta pergunta
               </Text>
 
               <Text style={s.avisoConfirmadoTexto}>
@@ -1507,7 +1503,7 @@ export default function QuestaoScreen() {
                   onPress={() => analisarQuestao(perguntaEnviada, true)}
                 >
                   <Text style={s.abrirPdfTexto}>
-                    🔄 Responder de novo (gasta 1 questão)
+                    Responder de novo (gasta 1 questão)
                   </Text>
                 </Pressable>
               ) : null}
@@ -1517,7 +1513,7 @@ export default function QuestaoScreen() {
           {leituraFalhou ? (
             <View style={s.avisoNaoConfirmado}>
               <Text style={s.avisoNaoConfirmadoTitulo}>
-                📷 Não consegui ler a foto
+                Não consegui ler a foto
               </Text>
 
               <Text style={s.avisoNaoConfirmadoTexto}>
@@ -1541,7 +1537,7 @@ export default function QuestaoScreen() {
                 style={s.abrirPdfBotao}
                 onPress={refazerFoto}
               >
-                <Text style={s.abrirPdfTexto}>📷 Tirar outra foto</Text>
+                <Text style={s.abrirPdfTexto}>Tirar outra foto</Text>
               </Pressable>
             </View>
           ) : !resultado
@@ -1556,7 +1552,7 @@ export default function QuestaoScreen() {
                   s.avisoNaoConfirmadoTitulo
                 }
               >
-                ⚠️ Não confirmado pelo material
+                Não confirmado pelo material
               </Text>
 
               <Text
@@ -1582,7 +1578,7 @@ export default function QuestaoScreen() {
                   s.avisoConfirmadoTitulo
                 }
               >
-                ✅ Confirmado pelo material
+                Confirmado pelo material
               </Text>
 
               <Text
@@ -1660,7 +1656,7 @@ export default function QuestaoScreen() {
                 onPress={() => setExplicacaoAberta((v) => !v)}
                 style={{ marginTop: 12 }}
               >
-                <Text style={{ color: "#1D4ED8", fontWeight: "800", fontSize: 14 }}>
+                <Text style={{ color: "#0754D6", fontWeight: "800", fontSize: 14 }}>
                   {explicacaoAberta
                     ? "Ver menos ▲"
                     : "Ver explicação completa ▼"}
@@ -1750,7 +1746,7 @@ export default function QuestaoScreen() {
                   <Text style={s.abrirPdfTexto}>
                     {abrindoPdf
                       ? "Abrindo PDF..."
-                      : `📖 Abrir PDF na página ${resultado.pagina}`}
+                      : `Abrir PDF na página ${resultado.pagina}`}
                   </Text>
                 </Pressable>
               ) : null}
@@ -1768,7 +1764,7 @@ export default function QuestaoScreen() {
                   s.hp12cTitulo
                 }
               >
-                🧮 HP-12C
+                HP-12C
               </Text>
 
               <Text
@@ -1794,11 +1790,12 @@ export default function QuestaoScreen() {
                 s.botaoNovaQuestaoTexto
               }
             >
-              ➕ Resolver nova questão
+              Resolver nova questão
             </Text>
           </Pressable>
         </>
       ) : null}
+      <AvisoIA />
     </ScrollView>
   );
 }
@@ -1819,7 +1816,7 @@ const s = StyleSheet.create({
   titulo: {
     fontSize: 30,
     fontWeight: "800",
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   subtitulo: {
@@ -1870,7 +1867,7 @@ const s = StyleSheet.create({
   botaoCamera: {
     marginTop: 22,
     width: "100%",
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",
@@ -1890,11 +1887,11 @@ const s = StyleSheet.create({
     paddingVertical: 15,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#0B3FA8",
+    borderColor: "#0754D6",
   },
 
   botaoGaleriaTexto: {
-    color: "#0B3FA8",
+    color: "#0754D6",
     fontSize: 15,
     fontWeight: "800",
   },
@@ -1974,7 +1971,7 @@ const s = StyleSheet.create({
   dicaMarcador: {
     width: 18,
     fontSize: 15,
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   dicaTexto: {
@@ -2077,7 +2074,7 @@ const s = StyleSheet.create({
   },
 
   botaoAnalisar: {
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",
@@ -2167,14 +2164,14 @@ const s = StyleSheet.create({
   alternativaLabel: {
     fontSize: 12,
     fontWeight: "800",
-    color: "#1D4ED8",
+    color: "#0754D6",
   },
 
   alternativa: {
     marginTop: 8,
     fontSize: 46,
     fontWeight: "900",
-    color: "#1D4ED8",
+    color: "#0754D6",
   },
 
   card: {
@@ -2230,7 +2227,7 @@ const s = StyleSheet.create({
 
   abrirPdfBotao: {
     marginTop: 12,
-    backgroundColor: "#1D4ED8",
+    backgroundColor: "#0754D6",
     borderRadius: 12,
     paddingVertical: 11,
     alignItems: "center",
@@ -2278,7 +2275,7 @@ const s = StyleSheet.create({
   },
 
   botaoNovaQuestao: {
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: "center",
@@ -2305,14 +2302,14 @@ const s = StyleSheet.create({
   revisaoContainer:{paddingHorizontal:22,paddingTop:58,paddingBottom:40,flexGrow:1},
   revisaoTopo:{flexDirection:"row",alignItems:"center",gap:12,marginBottom:8},
   revisaoBotaoVoltar:{width:44,height:44,borderRadius:22,backgroundColor:"#FFFFFF",borderWidth:1,borderColor:"#D1D5DB",alignItems:"center",justifyContent:"center"},
-  revisaoBotaoVoltarTexto:{fontSize:26,lineHeight:32,color:"#0B3FA8"},
+  revisaoBotaoVoltarTexto:{fontSize:26,lineHeight:32,color:"#0754D6"},
   revisaoCard:{backgroundColor:"#FFFFFF",borderRadius:20,padding:12,borderWidth:1,borderColor:"#E8ECF2",marginBottom:14},
   revisaoImagem:{width:"100%",height:470,borderRadius:14,backgroundColor:"#E5E7EB"},
-  botaoRecortar:{backgroundColor:"#FFFFFF",borderRadius:14,paddingVertical:16,alignItems:"center",borderWidth:1.5,borderColor:"#0B3FA8",marginBottom:10},
-  botaoRecortarTexto:{color:"#0B3FA8",fontSize:16,fontWeight:"800"},
+  botaoRecortar:{backgroundColor:"#FFFFFF",borderRadius:14,paddingVertical:16,alignItems:"center",borderWidth:1.5,borderColor:"#0754D6",marginBottom:10},
+  botaoRecortarTexto:{color:"#0754D6",fontSize:16,fontWeight:"800"},
   botaoRevisaoSecundario:{backgroundColor:"#FFFFFF",borderRadius:14,paddingVertical:16,alignItems:"center",borderWidth:1,borderColor:"#D1D5DB",marginBottom:10},
   botaoRevisaoSecundarioTexto:{color:"#374151",fontSize:15,fontWeight:"800"},
-  botaoUsarFoto:{backgroundColor:"#0B3FA8",borderRadius:14,paddingVertical:17,alignItems:"center"},
+  botaoUsarFoto:{backgroundColor:"#0754D6",borderRadius:14,paddingVertical:17,alignItems:"center"},
   botaoUsarFotoTexto:{color:"#FFFFFF",fontSize:16,fontWeight:"800"},
   cropTela:{flex:1,width:"100%",backgroundColor:"#0B0F18",paddingTop:16,paddingBottom:16,alignItems:"center"},
   cropTopo:{width:"100%",paddingHorizontal:20,marginBottom:14},
@@ -2324,9 +2321,9 @@ const s = StyleSheet.create({
   cropArea:{position:"relative",backgroundColor:"#000000",overflow:"hidden"},
   cropImagem:{...StyleSheet.absoluteFill},
   cropSelecao:{position:"absolute",borderWidth:2,borderColor:"#FFFFFF",backgroundColor:"rgba(255,255,255,0.04)"},
-  cropHandle:{position:"absolute",width:36,height:36,borderRadius:18,backgroundColor:"#FFFFFF",borderWidth:4,borderColor:"#0B3FA8"},
+  cropHandle:{position:"absolute",width:36,height:36,borderRadius:18,backgroundColor:"#FFFFFF",borderWidth:4,borderColor:"#0754D6"},
   cropCarregando:{...StyleSheet.absoluteFill,alignItems:"center",justifyContent:"center"},
   cropAcoes:{width:"100%",paddingHorizontal:20,marginTop:16,flexDirection:"row",gap:10},
-  cropBotaoAplicar:{flex:1,backgroundColor:"#0B3FA8",borderRadius:14,paddingVertical:15,alignItems:"center"},
+  cropBotaoAplicar:{flex:1,backgroundColor:"#0754D6",borderRadius:14,paddingVertical:15,alignItems:"center"},
   cropBotaoAplicarTexto:{color:"#FFFFFF",fontSize:15,fontWeight:"800"},
 });

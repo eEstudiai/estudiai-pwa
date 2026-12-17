@@ -304,7 +304,7 @@ export default function RedefinirSenha() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#F3F7FC",
+    backgroundColor: "#F2F6FF",
   },
 
   conteudo: {
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
 
   centro: {
     flex: 1,
-    backgroundColor: "#F3F7FC",
+    backgroundColor: "#F2F6FF",
     padding: 24,
     alignItems: "center",
     justifyContent: "center",
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 34,
     fontWeight: "800",
-    color: "#0B3FA8",
+    color: "#0754D6",
     textAlign: "center",
     marginBottom: 24,
   },
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
 
   botao: {
     marginTop: 8,
-    backgroundColor: "#1769D2",
+    backgroundColor: "#0754D6",
     borderRadius: 12,
     paddingVertical: 15,
     paddingHorizontal: 20,

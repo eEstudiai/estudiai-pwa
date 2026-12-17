@@ -124,7 +124,7 @@ export default function GerenciarFlashcardsScreen() {
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>✏️ Gerenciar cartões</Text>
+      <Text style={s.titulo}>Gerenciar cartões</Text>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>
@@ -133,7 +133,7 @@ export default function GerenciarFlashcardsScreen() {
       ) : null}
 
       {carregando ? (
-        <ActivityIndicator style={{ marginTop: 30 }} color="#1D4ED8" />
+        <ActivityIndicator style={{ marginTop: 30 }} color="#0754D6" />
       ) : pacotes.length === 0 ? (
         <View style={s.card}>
           <Text style={s.vazio}>
@@ -187,7 +187,7 @@ export default function GerenciarFlashcardsScreen() {
                   accessibilityRole="button"
                   onPress={() => setConfirmando(`p:${pacote.id}`)}
                 >
-                  <Text style={s.linkPerigo}>🗑️ Excluir pacote</Text>
+                  <Text style={s.linkPerigo}>Excluir pacote</Text>
                 </Pressable>
               )}
 
@@ -235,7 +235,7 @@ export default function GerenciarFlashcardsScreen() {
                       <Text style={s.verso}>{cartao.back}</Text>
                       {cartao.source_page ? (
                         <Text style={s.pagina}>
-                          📄 página {cartao.source_page}
+                          página {cartao.source_page}
                         </Text>
                       ) : null}
 
@@ -291,8 +291,8 @@ export default function GerenciarFlashcardsScreen() {
 const s = StyleSheet.create({
   tela: { flex: 1, backgroundColor: "#F5F7FB" },
   container: { padding: 20, paddingTop: 56, paddingBottom: 120 },
-  voltar: { fontSize: 15, fontWeight: "800", color: "#1D4ED8", marginBottom: 14 },
-  titulo: { fontSize: 24, fontWeight: "900", color: "#0B1F4B" },
+  voltar: { fontSize: 15, fontWeight: "800", color: "#0754D6", marginBottom: 14 },
+  titulo: { fontSize: 24, fontWeight: "900", color: "#101010" },
   apostila: { marginTop: 4, marginBottom: 6, fontSize: 14, color: "#64748B" },
   card: {
     backgroundColor: "#FFFFFF",
@@ -304,7 +304,7 @@ const s = StyleSheet.create({
   },
   vazio: { fontSize: 14, color: "#64748B", textAlign: "center" },
   pacoteTopo: { flexDirection: "row", alignItems: "center" },
-  pacoteTitulo: { fontSize: 16, fontWeight: "900", color: "#0B1F4B" },
+  pacoteTitulo: { fontSize: 16, fontWeight: "900", color: "#101010" },
   pacoteInfo: { marginTop: 2, fontSize: 12, color: "#64748B", marginBottom: 8 },
   cartao: {
     marginTop: 12,
@@ -312,7 +312,7 @@ const s = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: "#E5E7EB",
   },
-  frente: { fontSize: 15, fontWeight: "800", color: "#0B1F4B" },
+  frente: { fontSize: 15, fontWeight: "800", color: "#101010" },
   verso: { marginTop: 4, fontSize: 14, lineHeight: 20, color: "#334155" },
   pagina: { marginTop: 6, fontSize: 12, fontWeight: "700", color: "#64748B" },
   rotulo: { marginTop: 8, fontSize: 11, fontWeight: "800", color: "#6B7280", letterSpacing: 0.5 },
@@ -329,7 +329,7 @@ const s = StyleSheet.create({
     backgroundColor: "#F9FAFB",
   },
   linha: { flexDirection: "row", gap: 16, marginTop: 10, alignItems: "center" },
-  link: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
+  link: { fontSize: 14, fontWeight: "800", color: "#0754D6" },
   linkPerigo: { fontSize: 14, fontWeight: "800", color: "#B91C1C" },
   confirmaBox: { marginTop: 10, backgroundColor: "#FEF2F2", borderRadius: 12, padding: 12 },
   confirmaTexto: { fontSize: 13, lineHeight: 19, color: "#991B1B" },
@@ -337,7 +337,7 @@ const s = StyleSheet.create({
   botaoPerigoTexto: { fontSize: 13, fontWeight: "800", color: "#FFFFFF" },
   botaoNeutro: { borderRadius: 10, paddingVertical: 9, paddingHorizontal: 14, borderWidth: 1, borderColor: "#CBD5E1" },
   botaoNeutroTexto: { fontSize: 13, fontWeight: "800", color: "#334155" },
-  botaoPrimario: { backgroundColor: "#1D4ED8", borderRadius: 10, paddingVertical: 9, paddingHorizontal: 18 },
+  botaoPrimario: { backgroundColor: "#0754D6", borderRadius: 10, paddingVertical: 9, paddingHorizontal: 18 },
   botaoPrimarioTexto: { fontSize: 13, fontWeight: "800", color: "#FFFFFF" },
   off: { opacity: 0.5 },
 });

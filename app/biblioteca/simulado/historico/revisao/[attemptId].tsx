@@ -1,3 +1,4 @@
+import Icone from "../../../../../components/Icone";
 import React, {
   useCallback,
   useState,
@@ -562,11 +563,7 @@ export default function RevisaoTentativaScreen() {
       <View
         style={styles.erroTela}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -642,7 +639,7 @@ export default function RevisaoTentativaScreen() {
       <Text
         style={styles.titulo}
       >
-        📝 Revisão do simulado
+        Revisão do simulado
       </Text>
 
       <Text
@@ -777,13 +774,7 @@ export default function RevisaoTentativaScreen() {
             styles.vazioCard
           }
         >
-          <Text
-            style={
-              styles.vazioIcone
-            }
-          >
-            📭
-          </Text>
+          <Icone nome="caixa" tamanho={38} />
 
           <Text
             style={
@@ -854,8 +845,8 @@ export default function RevisaoTentativaScreen() {
                     ]}
                   >
                     {questao.isCorrect
-                      ? "✅ Acertou"
-                      : "❌ Errou"}
+                      ? "Acertou"
+                      : "Errou"}
                   </Text>
                 </View>
 
@@ -986,7 +977,7 @@ export default function RevisaoTentativaScreen() {
                         styles.explicacaoTitulo
                       }
                     >
-                      💡 Explicação
+                      Explicação
                     </Text>
 
                     <Text
@@ -1008,7 +999,7 @@ export default function RevisaoTentativaScreen() {
                       styles.fonte
                     }
                   >
-                    📖 Página{" "}
+                    Página{" "}
                     {
                       questao.sourcePage
                     }{" "}
@@ -1029,7 +1020,7 @@ const styles =
     tela: {
       flex: 1,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     container: {
@@ -1044,7 +1035,7 @@ const styles =
       justifyContent:
         "center",
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -1137,7 +1128,7 @@ const styles =
     resultadoNumeroAzul: {
       fontSize: 23,
       fontWeight: "900",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     resultadoTexto: {
@@ -1320,7 +1311,7 @@ const styles =
     explicacaoTitulo: {
       fontSize: 14,
       fontWeight: "800",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     explicacaoTexto: {
@@ -1375,7 +1366,7 @@ const styles =
       alignItems: "center",
       padding: 30,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     erroIcone: {
@@ -1412,4 +1403,4 @@ const styles =
       fontSize: 16,
       fontWeight: "800",
     },
-  });
+  });

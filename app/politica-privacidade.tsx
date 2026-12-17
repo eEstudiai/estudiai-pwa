@@ -620,7 +620,7 @@ function Bullet({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F8FA",
+    backgroundColor: "#F2F6FF",
   },
 
   content: {
@@ -639,7 +639,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   title: {
@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
     fontSize: 18,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   updated: {
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
     width: 20,
     fontSize: 17,
     lineHeight: 23,
-    color: "#0B4DBA",
+    color: "#0754D6",
     fontWeight: "800",
   },
 
@@ -723,7 +723,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 23,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
     marginBottom: 8,
   },
 
@@ -740,4 +740,4 @@ const styles = StyleSheet.create({
     color: "#9CA3AF",
     textAlign: "center",
   },
-});
+});

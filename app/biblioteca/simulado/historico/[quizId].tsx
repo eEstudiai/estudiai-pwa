@@ -1,3 +1,4 @@
+import Icone from "../../../../components/Icone";
 import React, {
   useCallback,
   useState,
@@ -287,7 +288,7 @@ export default function HistoricoSimuladoScreen() {
       return {
         texto:
           "Excelente resultado",
-        icone: "🏆",
+        icone: "trofeu",
       };
     }
 
@@ -297,14 +298,14 @@ export default function HistoricoSimuladoScreen() {
       return {
         texto:
           "Bom resultado",
-        icone: "👍",
+        icone: "check",
       };
     }
 
     return {
       texto:
         "Continue estudando",
-      icone: "📚",
+      icone: "livro",
     };
   };
 
@@ -336,11 +337,7 @@ export default function HistoricoSimuladoScreen() {
       <View
         style={styles.erroTela}
       >
-        <Text
-          style={styles.erroIcone}
-        >
-          ⚠️
-        </Text>
+        <Icone nome="alerta" tamanho={40} cor="#B45309" />
 
         <Text
           style={styles.erroTitulo}
@@ -423,7 +420,7 @@ export default function HistoricoSimuladoScreen() {
       <Text
         style={styles.titulo}
       >
-        📊 Histórico de resultados
+        Histórico de resultados
       </Text>
 
       <Text
@@ -540,13 +537,7 @@ export default function HistoricoSimuladoScreen() {
             styles.vazioCard
           }
         >
-          <Text
-            style={
-              styles.vazioIcone
-            }
-          >
-            📊
-          </Text>
+          <Icone nome="grafico" tamanho={40} />
 
           <Text
             style={
@@ -672,9 +663,6 @@ export default function HistoricoSimuladoScreen() {
                     }
                   >
                     {
-                      resultado.icone
-                    }{" "}
-                    {
                       resultado.texto
                     }
                   </Text>
@@ -695,7 +683,7 @@ export default function HistoricoSimuladoScreen() {
                       styles.botaoRevisarTexto
                     }
                   >
-                    📝 Revisar respostas
+                    Revisar respostas
                   </Text>
 
                   <Text
@@ -720,7 +708,7 @@ const styles =
     tela: {
       flex: 1,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     container: {
@@ -735,7 +723,7 @@ const styles =
       justifyContent:
         "center",
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     carregandoTexto: {
@@ -797,7 +785,7 @@ const styles =
       marginTop: 7,
       fontSize: 13,
       fontWeight: "700",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     resumoCard: {
@@ -831,7 +819,7 @@ const styles =
     resumoNumeroAzul: {
       fontSize: 28,
       fontWeight: "900",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     resumoLabel: {
@@ -876,7 +864,7 @@ const styles =
     tentativaNumeroTexto: {
       fontSize: 17,
       fontWeight: "900",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     tentativaInfo: {
@@ -898,7 +886,7 @@ const styles =
     tentativaPercentual: {
       fontSize: 25,
       fontWeight: "900",
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     resultadoLinha: {
@@ -937,12 +925,12 @@ const styles =
     botaoRevisarTexto: {
       fontSize: 14,
       fontWeight: "800",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     botaoRevisarSeta: {
       fontSize: 27,
-      color: "#2563EB",
+      color: "#0754D6",
     },
 
     vazioCard: {
@@ -983,7 +971,7 @@ const styles =
       alignItems: "center",
       padding: 30,
       backgroundColor:
-        "#F7F8FA",
+        "#F2F6FF",
     },
 
     erroIcone: {
@@ -1020,4 +1008,4 @@ const styles =
       fontSize: 16,
       fontWeight: "800",
     },
-  });
+  });

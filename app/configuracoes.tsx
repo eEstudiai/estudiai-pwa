@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -296,7 +297,7 @@ export default function ConfiguracoesScreen() {
     if (Platform.OS === "web") {
       const confirmouPrimeiraEtapa = await confirmar(
         "Excluir minha conta?",
-        "Esta ação excluirá permanentemente sua conta e os dados associados ao EstudaIA. Esta ação não poderá ser desfeita.",
+        "Excluir a conta apaga permanentemente seus dados no EstudaIA. Isso não pode ser desfeito.",
         { textoConfirmar: "Continuar", destrutivo: true }
       );
 
@@ -319,7 +320,7 @@ export default function ConfiguracoesScreen() {
 
     Alert.alert(
       "Excluir minha conta",
-      "Esta ação excluirá permanentemente sua conta e os dados associados ao EstudaIA. Esta ação não poderá ser desfeita.",
+      "Excluir a conta apaga permanentemente seus dados no EstudaIA. Isso não pode ser desfeito.",
       [
         {
           text: "Cancelar",
@@ -472,13 +473,7 @@ export default function ConfiguracoesScreen() {
 
         <View style={s.cardConta}>
           <View style={s.contaIcone}>
-            <Text
-              style={
-                s.contaIconeTexto
-              }
-            >
-              👤
-            </Text>
+            <Icone nome="usuario" tamanho={26} />
           </View>
 
           <View
@@ -497,7 +492,7 @@ export default function ConfiguracoesScreen() {
             {carregando ? (
               <ActivityIndicator
                 style={s.carregando}
-                color="#1769D2"
+                color="#0754D6"
               />
             ) : (
               <Text
@@ -526,13 +521,7 @@ export default function ConfiguracoesScreen() {
           }
         >
           <View style={s.iconePlus}>
-            <Text
-              style={
-                s.iconePlusTexto
-              }
-            >
-              ✨
-            </Text>
+            <Icone nome="brilho" tamanho={22} />
           </View>
 
           <View
@@ -583,9 +572,7 @@ export default function ConfiguracoesScreen() {
               s.iconeContainer
             }
           >
-            <Text style={s.icone}>
-              🤖
-            </Text>
+            <Icone nome="brilho" tamanho={22} />
           </View>
 
           <View
@@ -819,9 +806,7 @@ export default function ConfiguracoesScreen() {
               s.iconeContainer
             }
           >
-            <Text style={s.icone}>
-              📱
-            </Text>
+            <Icone nome="celular" tamanho={22} />
           </View>
 
           <Text
@@ -889,9 +874,7 @@ export default function ConfiguracoesScreen() {
             s.iconeContainer
           }
         >
-          <Text style={s.icone}>
-            ℹ️
-          </Text>
+          <Icone nome="info" tamanho={22} />
         </View>
 
         <View
@@ -932,13 +915,7 @@ export default function ConfiguracoesScreen() {
             s.privacidadeTopo
           }
         >
-          <Text
-            style={
-              s.privacidadeIcone
-            }
-          >
-            🔒
-          </Text>
+          <Icone nome="cadeado" tamanho={19} />
 
           <Text
             style={
@@ -983,13 +960,7 @@ export default function ConfiguracoesScreen() {
           <ActivityIndicator />
         ) : (
           <>
-            <Text
-              style={
-                s.botaoSairIcone
-              }
-            >
-              ↪
-            </Text>
+            <Icone nome="sair" tamanho={18} cor="#B91C1C" style={{ marginRight: 8 }} />
 
             <Text
               style={
@@ -1020,13 +991,7 @@ export default function ConfiguracoesScreen() {
           <ActivityIndicator />
         ) : (
           <>
-            <Text
-              style={
-                s.botaoExcluirContaIcone
-              }
-            >
-              🗑️
-            </Text>
+            <Icone nome="lixeira" tamanho={22} cor="#B91C1C" style={{ marginRight: 12 }} />
 
             <View
               style={
@@ -1065,7 +1030,7 @@ export default function ConfiguracoesScreen() {
 const s = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#F3F7FC",
+    backgroundColor: "#F2F6FF",
   },
 
   scroll: {
@@ -1081,7 +1046,7 @@ const s = StyleSheet.create({
 
   etiqueta: {
     marginBottom: 7,
-    color: "#1769D2",
+    color: "#0754D6",
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 1,
@@ -1092,7 +1057,7 @@ const s = StyleSheet.create({
     lineHeight: 37,
     fontWeight: "800",
     letterSpacing: -0.5,
-    color: "#172B4D",
+    color: "#101010",
   },
 
   subtitulo: {
@@ -1111,7 +1076,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#D8E7FA",
     padding: 16,
-    shadowColor: "#1E3A5F",
+    shadowColor: "#101010",
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.05,
     shadowRadius: 8,
@@ -1139,7 +1104,7 @@ const s = StyleSheet.create({
   contaTitulo: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   email: {
@@ -1169,7 +1134,7 @@ const s = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: "#E5EDF7",
-    shadowColor: "#1E3A5F",
+    shadowColor: "#101010",
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -1202,14 +1167,14 @@ const s = StyleSheet.create({
   cardTitulo: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   cardTituloSemMargem: {
     marginLeft: 13,
     fontSize: 16,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   statusContainer: {
@@ -1285,7 +1250,7 @@ const s = StyleSheet.create({
   recursoTitulo: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   recursoDescricao: {
@@ -1352,7 +1317,7 @@ const s = StyleSheet.create({
   linhaValor: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#172B4D",
+    color: "#101010",
     textAlign: "right",
   },
 
@@ -1371,7 +1336,7 @@ const s = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: "#E5EDF7",
-    shadowColor: "#1E3A5F",
+    shadowColor: "#101010",
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -1400,7 +1365,7 @@ const s = StyleSheet.create({
   plusTitulo: {
     fontSize: 15,
     fontWeight: "900",
-    color: "#1456A0",
+    color: "#0754D6",
   },
 
   cardPressionado: {
@@ -1415,7 +1380,7 @@ const s = StyleSheet.create({
   acaoTitulo: {
     fontSize: 15,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   acaoDescricao: {
@@ -1452,7 +1417,7 @@ const s = StyleSheet.create({
   privacidadeTitulo: {
     fontSize: 15,
     fontWeight: "800",
-    color: "#1456A0",
+    color: "#0754D6",
   },
 
   privacidadeTexto: {

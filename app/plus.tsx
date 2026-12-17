@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   ActivityIndicator,
   Alert,
@@ -569,9 +570,7 @@ export default function PlusScreen() {
       </Pressable>
 
       <View style={s.hero}>
-        <Text style={s.heroIcone}>
-          ✨
-        </Text>
+        <Icone nome="brilho" tamanho={38} />
 
         <Text style={s.titulo}>
           EstudaIA Plus
@@ -758,7 +757,7 @@ export default function PlusScreen() {
             >
               {planoPlus
                 ? "Os limites são renovados a cada período da assinatura."
-                : "A franquia gratuita é disponibilizada uma vez por conta."}
+                : "O plano gratuito tem uma cota única por conta."}
             </Text>
           </>
         )}
@@ -914,7 +913,7 @@ export default function PlusScreen() {
           >
             {restaurandoAssinatura ? (
               <ActivityIndicator
-                color="#0B3FA8"
+                color="#0754D6"
               />
             ) : (
               <Text
@@ -1122,7 +1121,7 @@ const s = StyleSheet.create({
   },
 
   voltarTexto: {
-    color: "#0B3FA8",
+    color: "#0754D6",
     fontSize: 16,
     fontWeight: "700",
   },
@@ -1140,7 +1139,7 @@ const s = StyleSheet.create({
     marginTop: 10,
     fontSize: 30,
     fontWeight: "900",
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   subtitulo: {
@@ -1197,7 +1196,7 @@ const s = StyleSheet.create({
   botaoAtualizarTexto: {
     fontSize: 12,
     fontWeight: "800",
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   planoLinha: {
@@ -1230,7 +1229,7 @@ const s = StyleSheet.create({
   },
 
   badgePlusTexto: {
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   planoAtualTexto: {
@@ -1286,7 +1285,7 @@ const s = StyleSheet.create({
   barraPreenchida: {
     height: "100%",
     borderRadius: 4,
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
   },
 
   usoObservacao: {
@@ -1363,7 +1362,7 @@ const s = StyleSheet.create({
   planoNome: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   preco: {
@@ -1413,7 +1412,7 @@ const s = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#0B3FA8",
+    backgroundColor: "#0754D6",
     paddingHorizontal: 16,
   },
 
@@ -1437,7 +1436,7 @@ const s = StyleSheet.create({
     minHeight: 48,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "#0B3FA8",
+    borderColor: "#0754D6",
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#FFFFFF",
@@ -1445,7 +1444,7 @@ const s = StyleSheet.create({
   },
 
   botaoRestaurarTexto: {
-    color: "#0B3FA8",
+    color: "#0754D6",
     fontSize: 14,
     fontWeight: "900",
   },
@@ -1505,14 +1504,14 @@ const s = StyleSheet.create({
   plusAtivoTitulo: {
     fontSize: 15,
     fontWeight: "900",
-    color: "#0B3FA8",
+    color: "#0754D6",
   },
 
   plusAtivoTexto: {
     marginTop: 3,
     fontSize: 12,
     lineHeight: 18,
-    color: "#1E40AF",
+    color: "#0754D6",
   },
 
   observacao: {

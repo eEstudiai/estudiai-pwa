@@ -42,7 +42,7 @@ export default function RecomendacaoEstudo() {
 
   return (
     <View style={s.card}>
-      <Text style={s.titulo}>🎯 Estudar agora</Text>
+      <Text style={s.titulo}>Estudar agora</Text>
 
       <Text style={s.legenda}>Onde você mais errou nos simulados</Text>
 
@@ -71,7 +71,7 @@ export default function RecomendacaoEstudo() {
           <Text style={s.botaoPrimarioTexto}>
             {abrindo
               ? "Abrindo PDF..."
-              : `📖 Reler a página ${paginasTop[0].pagina}`}
+              : `Reler a página ${paginasTop[0].pagina}`}
           </Text>
         </Pressable>
       ) : null}
@@ -85,7 +85,7 @@ export default function RecomendacaoEstudo() {
           )
         }
       >
-        <Text style={s.botaoSecundarioTexto}>🎯 Simulado dos meus erros</Text>
+        <Text style={s.botaoSecundarioTexto}>Simulado dos meus erros</Text>
       </Pressable>
 
       {outras.length > 0 ? (
@@ -112,13 +112,13 @@ const s = StyleSheet.create({
     borderColor: "#FCD9B6",
     padding: 16,
   },
-  titulo: { fontSize: 17, fontWeight: "800", color: "#172B4D" },
+  titulo: { fontSize: 17, fontWeight: "800", color: "#101010" },
   legenda: { marginTop: 2, fontSize: 12, color: "#64748B" },
-  apostila: { marginTop: 12, fontSize: 16, fontWeight: "800", color: "#0B1F4B" },
+  apostila: { marginTop: 12, fontSize: 16, fontWeight: "800", color: "#101010" },
   detalhe: { marginTop: 4, fontSize: 13, color: "#B45309", fontWeight: "700" },
   botaoPrimario: {
     marginTop: 14,
-    backgroundColor: "#1D4ED8",
+    backgroundColor: "#0754D6",
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: "center",
@@ -128,11 +128,11 @@ const s = StyleSheet.create({
     marginTop: 8,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#1D4ED8",
+    borderColor: "#0754D6",
     paddingVertical: 12,
     alignItems: "center",
   },
-  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#1D4ED8" },
+  botaoSecundarioTexto: { fontSize: 14, fontWeight: "800", color: "#0754D6" },
   outras: { marginTop: 14 },
   outrasTitulo: { fontSize: 12, fontWeight: "800", color: "#64748B" },
   outrasTexto: { marginTop: 4, fontSize: 13, color: "#334155" },

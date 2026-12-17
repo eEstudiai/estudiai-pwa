@@ -205,7 +205,7 @@ export default function AuthCallback() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F8FA",
+    backgroundColor: "#F2F6FF",
     padding: 24,
     alignItems: "center",
     justifyContent: "center",
@@ -256,4 +256,4 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
   },
-});
+});

@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -528,13 +529,7 @@ export default function Historico() {
                     s.resumoIcone
                   }
                 >
-                  <Text
-                    style={
-                      s.resumoIconeTexto
-                    }
-                  >
-                    📝
-                  </Text>
+                  <Icone nome="editar" tamanho={25} />
                 </View>
 
                 <View
@@ -583,7 +578,7 @@ export default function Historico() {
               >
                 <ActivityIndicator
                   size="large"
-                  color="#1769D2"
+                  color="#0754D6"
                 />
 
                 <Text
@@ -615,13 +610,7 @@ export default function Historico() {
                     s.vazioIconeContainer
                   }
                 >
-                  <Text
-                    style={
-                      s.vazioIcone
-                    }
-                  >
-                    📡
-                  </Text>
+                  <Icone nome="sinal" tamanho={38} />
                 </View>
 
                 <Text
@@ -649,13 +638,7 @@ export default function Historico() {
                     s.vazioIconeContainer
                   }
                 >
-                  <Text
-                    style={
-                      s.vazioIcone
-                    }
-                  >
-                    📝
-                  </Text>
+                  <Icone nome="editar" tamanho={38} />
                 </View>
 
                 <Text
@@ -695,7 +678,7 @@ export default function Historico() {
                       s.botaoResolverTexto
                     }
                   >
-                    📷 Resolver questão
+                    Resolver questão
                   </Text>
                 </Pressable>
               </View>
@@ -713,7 +696,7 @@ export default function Historico() {
               style={s.carregarMais}
             >
               {carregandoMais ? (
-                <ActivityIndicator color="#1D4ED8" />
+                <ActivityIndicator color="#0754D6" />
               ) : (
                 <Text style={s.carregarMaisTexto}>
                   Carregar mais ({total - items.length}{" "}
@@ -825,7 +808,7 @@ export default function Historico() {
                       {resposta.source_page ? (
                         <View style={s.badgePagina}>
                           <Text style={s.badgePaginaTexto}>
-                            📄 Página {resposta.source_page}
+                            Página {resposta.source_page}
                           </Text>
                         </View>
                       ) : null}
@@ -845,7 +828,7 @@ export default function Historico() {
                                 : s.badgeConfTexto
                             }
                           >
-                            {confiancaBaixa ? "⚠️ " : ""}
+                            {confiancaBaixa ? "" : ""}
                             Confiança {confianca}%
                           </Text>
                         </View>
@@ -854,7 +837,7 @@ export default function Historico() {
                       {resposta.hp12c_steps ? (
                         <View style={s.badgeHp}>
                           <Text style={s.badgeHpTexto}>
-                            🧮 HP-12C
+                            HP-12C
                           </Text>
                         </View>
                       ) : null}
@@ -880,7 +863,7 @@ const s =
   StyleSheet.create({
     tela: {
       flex: 1,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     grupoTitulo: {
@@ -913,7 +896,7 @@ const s =
       fontSize: 16,
       lineHeight: 22,
       fontWeight: "800",
-      color: "#0B1F4B",
+      color: "#101010",
     },
 
     respostaCorpo: {
@@ -938,7 +921,7 @@ const s =
     badgePaginaTexto: {
       fontSize: 12,
       fontWeight: "700",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     badgeConf: {
@@ -982,7 +965,7 @@ const s =
     carregarMaisTexto: {
       fontSize: 14,
       fontWeight: "700",
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     lista: {
@@ -1003,7 +986,7 @@ const s =
       lineHeight: 37,
       fontWeight: "800",
       letterSpacing: -0.5,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     subtitulo: {
@@ -1022,7 +1005,7 @@ const s =
       borderWidth: 1,
       borderColor: "#D8E7FA",
       padding: 16,
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.05,
       shadowRadius: 8,
@@ -1050,7 +1033,7 @@ const s =
     resumoNumero: {
       fontSize: 28,
       fontWeight: "900",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     resumoTexto: {
@@ -1064,7 +1047,7 @@ const s =
       marginBottom: 10,
       fontSize: 16,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     carregandoCard: {
@@ -1075,7 +1058,7 @@ const s =
       borderColor: "#E5EDF7",
       padding: 26,
       alignItems: "center",
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1086,7 +1069,7 @@ const s =
       marginTop: 14,
       fontSize: 17,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     carregandoTexto: {
@@ -1119,7 +1102,7 @@ const s =
       marginTop: 18,
       fontSize: 20,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       textAlign: "center",
     },
 
@@ -1133,13 +1116,13 @@ const s =
 
     botaoResolver: {
       marginTop: 22,
-      backgroundColor: "#1769D2",
+      backgroundColor: "#0754D6",
       borderRadius: 16,
       minHeight: 52,
       paddingVertical: 14,
       paddingHorizontal: 22,
       justifyContent: "center",
-      shadowColor: "#1456A0",
+      shadowColor: "#0754D6",
       shadowOffset: { width: 0, height: 5 },
       shadowOpacity: 0.16,
       shadowRadius: 10,
@@ -1163,7 +1146,7 @@ const s =
       marginVertical: 6,
       borderWidth: 1,
       borderColor: "#E5EDF7",
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -1271,7 +1254,7 @@ const s =
       fontSize: 16,
       lineHeight: 23,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     metadados: {
@@ -1291,7 +1274,7 @@ const s =
     badgeTexto: {
       fontSize: 11,
       fontWeight: "700",
-      color: "#1456A0",
+      color: "#0754D6",
     },
 
     badgeHp: {
@@ -1334,12 +1317,12 @@ const s =
     abrirTexto: {
       fontSize: 13,
       fontWeight: "800",
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     abrirSeta: {
       marginLeft: 5,
       fontSize: 17,
-      color: "#1769D2",
+      color: "#0754D6",
     },
   });

@@ -1,3 +1,6 @@
+import Marca from "../components/Marca";
+import MaoAcenando from "../components/MaoAcenando";
+import Icone from "../components/Icone";
 import {
   Image,
   View,
@@ -469,9 +472,7 @@ export default function Home() {
           <View
             style={s.topoTexto}
           >
-            <Text style={s.logo}>
-              EstudaIA
-            </Text>
+            <Marca tamanho={28} />
 
             {email ? (
               <Text
@@ -494,9 +495,10 @@ export default function Home() {
             SEU ESPAÇO DE ESTUDO
           </Text>
 
-          <Text style={s.titulo}>
-            Olá, aluno! 👋
-          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Text style={s.titulo}>Olá, aluno!</Text>
+            <MaoAcenando tamanho={28} />
+          </View>
 
           <Text style={s.descricao}>
             Que tal estudar hoje? Acesse seus materiais e continue avançando.
@@ -513,7 +515,7 @@ export default function Home() {
               )
             }
           >
-            <Text style={s.revisaoIcone}>🃏</Text>
+            <Icone nome="cartas" tamanho={26} />
 
             <View style={s.revisaoTextos}>
               <Text style={s.revisaoTitulo}>
@@ -543,7 +545,7 @@ export default function Home() {
             onPress={abrirBiblioteca}
           >
             <View style={[s.atalhoIcone, s.atalhoIconeAzul]}>
-              <Text style={s.atalhoIconeTexto}>📚</Text>
+              <Icone nome="livro" tamanho={20} />
             </View>
             <Text style={s.atalhoTitulo}>Biblioteca</Text>
             <Text style={s.atalhoDescricao}>
@@ -559,7 +561,7 @@ export default function Home() {
             onPress={resolverQuestao}
           >
             <View style={[s.atalhoIcone, s.atalhoIconeLaranja]}>
-              <Text style={s.atalhoIconeTexto}>📷</Text>
+              <Icone nome="camera" tamanho={20} />
             </View>
             <Text style={s.atalhoTitulo}>Resolver questão</Text>
             <Text style={s.atalhoDescricao}>
@@ -575,7 +577,7 @@ export default function Home() {
             onPress={abrirHistorico}
           >
             <View style={[s.atalhoIcone, s.atalhoIconeRoxo]}>
-              <Text style={s.atalhoIconeTexto}>🕘</Text>
+              <Icone nome="relogio" tamanho={20} />
             </View>
             <Text style={s.atalhoTitulo}>Histórico</Text>
             <Text style={s.atalhoDescricao}>
@@ -590,7 +592,7 @@ export default function Home() {
 
           <View style={s.atalhoCard}>
             <View style={[s.atalhoIcone, s.atalhoIconeVerde]}>
-              <Text style={s.atalhoIconeTexto}>📖</Text>
+              <Icone nome="livro" tamanho={20} />
             </View>
             <Text style={s.atalhoTitulo}>Seus materiais</Text>
             <View style={s.materiaisResumo}>
@@ -630,8 +632,8 @@ export default function Home() {
             ]}
           >
             {iaAtiva
-              ? "🤖 Recursos de IA habilitados"
-              : "🤖 Recursos de IA indisponíveis"}
+              ? "Recursos de IA habilitados"
+              : "Recursos de IA indisponíveis"}
           </Text>
 
           <Text
@@ -677,7 +679,7 @@ const s = StyleSheet.create({
   revisaoTitulo: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#0B1F4B",
+    color: "#101010",
   },
 
   revisaoDescricao: {
@@ -689,12 +691,12 @@ const s = StyleSheet.create({
   revisaoBotao: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#1D4ED8",
+    color: "#0754D6",
   },
 
   tela: {
     flex: 1,
-    backgroundColor: "#F3F7FC",
+    backgroundColor: "#F2F6FF",
     width: "100%",
   },
 
@@ -728,7 +730,7 @@ const s = StyleSheet.create({
   logo: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#1456A0",
+    color: "#0754D6",
     letterSpacing: -0.5,
   },
 
@@ -742,8 +744,8 @@ const s = StyleSheet.create({
     marginTop: 22,
     padding: 22,
     borderRadius: 22,
-    backgroundColor: "#1456A0",
-    shadowColor: "#1456A0",
+    backgroundColor: "#0754D6",
+    shadowColor: "#0754D6",
     shadowOffset: { width: 0, height: 7 },
     shadowOpacity: 0.16,
     shadowRadius: 14,
@@ -786,7 +788,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E5EDF7",
     minHeight: 178,
-    shadowColor: "#1E3A5F",
+    shadowColor: "#101010",
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -831,7 +833,7 @@ const s = StyleSheet.create({
     fontSize: 15,
     lineHeight: 19,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   atalhoDescricao: {
@@ -846,7 +848,7 @@ const s = StyleSheet.create({
     marginTop: 10,
     fontSize: 12,
     fontWeight: "800",
-    color: "#1769D2",
+    color: "#0754D6",
   },
 
   materiaisResumo: {
@@ -896,7 +898,7 @@ const s = StyleSheet.create({
     marginBottom: 2,
     fontSize: 19,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#101010",
   },
 
   avisoCard: {

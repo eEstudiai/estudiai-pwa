@@ -1,3 +1,4 @@
+import Icone from "../components/Icone";
 import {
   View,
   Text,
@@ -505,7 +506,7 @@ export default function Biblioteca() {
 
       {carregando ? (
         <View style={s.centro}>
-          <Text style={s.carregandoIcone}>📚</Text>
+          <Icone nome="livro" tamanho={28} />
           <Text style={s.info}>
             Carregando biblioteca...
           </Text>
@@ -536,13 +537,7 @@ export default function Biblioteca() {
           ListEmptyComponent={
             erroConexao ? (
               <View style={s.vazio}>
-                <Text
-                  style={
-                    s.vazioIcone
-                  }
-                >
-                  📡
-                </Text>
+                <Icone nome="sinal" tamanho={32} />
 
                 <Text
                   style={
@@ -564,13 +559,7 @@ export default function Biblioteca() {
               </View>
             ) : (
               <View style={s.vazio}>
-                <Text
-                  style={
-                    s.vazioIcone
-                  }
-                >
-                  📚
-                </Text>
+                <Icone nome="livro" tamanho={32} />
 
                 <Text
                   style={
@@ -714,7 +703,7 @@ const s =
       flex: 1,
       paddingHorizontal: 20,
       paddingTop: 12,
-      backgroundColor: "#F3F7FC",
+      backgroundColor: "#F2F6FF",
     },
 
     cabecalho: {
@@ -723,7 +712,7 @@ const s =
 
     etiqueta: {
       marginBottom: 6,
-      color: "#1769D2",
+      color: "#0754D6",
       fontSize: 11,
       fontWeight: "800",
       letterSpacing: 1,
@@ -733,7 +722,7 @@ const s =
       fontSize: 29,
       fontWeight: "800",
       letterSpacing: -0.5,
-      color: "#172B4D",
+      color: "#101010",
     },
 
     subtitulo: {
@@ -750,8 +739,8 @@ const s =
       paddingHorizontal: 16,
       paddingVertical: 13,
       borderRadius: 18,
-      backgroundColor: "#1769D2",
-      shadowColor: "#1456A0",
+      backgroundColor: "#0754D6",
+      shadowColor: "#0754D6",
       shadowOffset: { width: 0, height: 5 },
       shadowOpacity: 0.16,
       shadowRadius: 10,
@@ -779,7 +768,7 @@ const s =
     },
 
     botaoAdicionando: {
-      backgroundColor: "#1456A0",
+      backgroundColor: "#0754D6",
     },
 
     botaoAdicionarIcone: {
@@ -912,7 +901,7 @@ const s =
       marginTop: 18,
       fontSize: 18,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
       textAlign: "center",
     },
 
@@ -933,7 +922,7 @@ const s =
       marginVertical: 6,
       borderWidth: 1,
       borderColor: "#E5EDF7",
-      shadowColor: "#1E3A5F",
+      shadowColor: "#101010",
       shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.04,
       shadowRadius: 8,
@@ -955,7 +944,7 @@ const s =
     },
 
     iconePDFTexto: {
-      color: "#1769D2",
+      color: "#0754D6",
       fontSize: 12,
       fontWeight: "900",
       letterSpacing: 0.5,
@@ -970,7 +959,7 @@ const s =
       fontSize: 16,
       lineHeight: 22,
       fontWeight: "800",
-      color: "#172B4D",
+      color: "#101010",
     },
 
     statusBadge: {
@@ -1011,7 +1000,7 @@ const s =
     },
 
     statusIconeProcessando: {
-      color: "#1769D2",
+      color: "#0754D6",
     },
 
     statusIconePendente: {
@@ -1034,7 +1023,7 @@ const s =
     },
 
     statusTextoProcessando: {
-      color: "#1D4ED8",
+      color: "#0754D6",
     },
 
     statusTextoPendente: {
@@ -1063,6 +1052,6 @@ const s =
       marginTop: 11,
       fontSize: 13,
       fontWeight: "800",
-      color: "#1769D2",
+      color: "#0754D6",
     },
   });

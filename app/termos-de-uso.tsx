@@ -524,7 +524,7 @@ function Paragraph({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F8FA",
+    backgroundColor: "#F2F6FF",
   },
 
   content: {
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   title: {
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
     fontSize: 18,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   updated: {
@@ -610,20 +610,20 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: "800",
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   privacyArrow: {
     marginLeft: 10,
     fontSize: 26,
-    color: "#0B4DBA",
+    color: "#0754D6",
   },
 
   contact: {
     fontSize: 15,
     lineHeight: 23,
     fontWeight: "700",
-    color: "#0B4DBA",
+    color: "#0754D6",
     marginBottom: 8,
   },
 
@@ -640,4 +640,4 @@ const styles = StyleSheet.create({
     color: "#9CA3AF",
     textAlign: "center",
   },
-});
+});
