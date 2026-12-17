@@ -1,11 +1,11 @@
-const CACHE_NAME = 'estudiai-shell-v3';
+const CACHE_NAME = 'estudiai-shell-v4';
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const APP_SHELL = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
   `${BASE_PATH}manifest.webmanifest`,
-  `${BASE_PATH}icons/icon-192.png`,
-  `${BASE_PATH}icons/icon-512.png`,
+  `${BASE_PATH}icons/icon-192-v2.png`,
+  `${BASE_PATH}icons/icon-512-v2.png`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -74,8 +74,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: typeof payload.body === 'string' ? payload.body : '',
-    icon: `${BASE_PATH}icons/icon-192.png`,
-    badge: `${BASE_PATH}icons/icon-192.png`,
+    icon: `${BASE_PATH}icons/icon-192-v2.png`,
+    badge: `${BASE_PATH}icons/icon-192-v2.png`,
     data: payload.data && typeof payload.data === 'object' ? payload.data : {},
     tag: typeof payload.tag === 'string' ? payload.tag : 'estudiai-promotional',
   };
