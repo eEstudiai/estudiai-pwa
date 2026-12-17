@@ -193,8 +193,18 @@ export async function listarAssuntosDaApostila(
   );
 
   if (error || !data?.ok || !Array.isArray(data.topics)) {
+    let detalhe = "";
+    try {
+      const resposta = (error as any)?.context;
+      if (resposta && typeof resposta.json === "function") {
+        detalhe = String((await resposta.json())?.error || "");
+      }
+    } catch {
+      detalhe = "";
+    }
     throw new Error(
       data?.error ||
+        detalhe ||
         "Não foi possível listar os assuntos de uma das apostilas agora."
     );
   }
