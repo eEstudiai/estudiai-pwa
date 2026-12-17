@@ -15,26 +15,36 @@
     <title>EstudaIA</title>
     <style id="expo-reset">
       /* Medidas para iPhone/iPad (Safari e app na tela inicial). */
+      /* A moldura do app fica presa a tela (position: fixed). Assim a barra
+         de baixo sempre aparece no iPhone, mesmo no app da tela inicial. */
       html {
-        height: 100%;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
         -webkit-tap-highlight-color: transparent;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
       }
       body {
-        height: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        margin: 0;
         overflow: hidden;
         overscroll-behavior: none;
         touch-action: manipulation;
         -webkit-font-smoothing: antialiased;
       }
-      /* dvh acompanha a barra do Safari ao aparecer e esconder. */
-      @supports (height: 100dvh) {
-        html, body { height: 100dvh; }
-      }
       /* Campos com menos de 16px fazem o iOS dar zoom ao tocar. */
       input, textarea, select { font-size: 16px; }
-      #root { display: flex; height: 100%; flex: 1; }
+      #root { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; }
       /* Formulário de cartão do Mercado Pago usa a mesma fonte do app. */
       #mp-card-brick {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
