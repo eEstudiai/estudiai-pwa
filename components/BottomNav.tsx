@@ -151,6 +151,8 @@ const s = StyleSheet.create({
 
   itemInativo: {
     flex: 1,
+    minWidth: 44,
+    minHeight: 44,
   },
 
   itemAtivo: {

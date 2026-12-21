@@ -236,7 +236,7 @@ const s = StyleSheet.create({
   tela: { flex: 1, backgroundColor: "#F2F6FF" },
   conteudo: { padding: 20, paddingBottom: 60 },
   voltar: { color: "#0754D6", fontSize: 16, fontWeight: "700", marginBottom: 12 },
-  titulo: { color: "#16213E", fontSize: 26, fontWeight: "800" },
+  titulo: { color: "#101010", fontSize: 28, lineHeight: 34, fontWeight: "800" },
   info: { color: "#64748B", fontSize: 13, marginTop: 4 },
   vazio: { color: "#64748B", fontSize: 14, marginTop: 20 },
 
@@ -269,7 +269,9 @@ const s = StyleSheet.create({
 
   atalhos: { flexDirection: "row", gap: 8, marginTop: 10, marginLeft: 32 },
   atalho: {
-    paddingHorizontal: 12,
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 999,
     backgroundColor: "#EAF1FB",

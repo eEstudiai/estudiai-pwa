@@ -1,4 +1,5 @@
 import Icone from "../components/Icone";
+import AvisoIA from "../components/AvisoIA";
 import {
   View,
   Text,
@@ -487,7 +488,7 @@ export default function Biblioteca() {
 
       <ConnectionStatus
         visible={erroConexao}
-        message="Não foi possível carregar sua biblioteca. Verifique sua conexão com a internet e puxe a tela para baixo para tentar novamente."
+        message="Não foi possível carregar sua biblioteca. Verifique sua conexão com a internet e recarregue a página para tentar novamente."
       />
 
       {avisoEnvio ? (
@@ -517,6 +518,7 @@ export default function Biblioteca() {
           style={s.listaScroll}
           showsVerticalScrollIndicator
           data={materiais}
+          ListFooterComponent={<AvisoIA />}
           keyExtractor={(item) =>
             item.id
           }
@@ -554,7 +556,7 @@ export default function Biblioteca() {
                   }
                 >
                   Reconecte-se à internet
-                  e puxe a tela para baixo
+                  e recarregue a página
                   para tentar novamente.
                 </Text>
               </View>

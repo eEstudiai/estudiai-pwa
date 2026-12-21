@@ -410,9 +410,10 @@ const s =
     },
 
     titulo: {
-      fontSize: 30,
+      fontSize: 28,
+      lineHeight: 34,
       fontWeight: "800",
-      color: "#0754D6",
+      color: "#101010",
     },
 
     subtitulo: {

@@ -547,9 +547,10 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 30,
+    fontSize: 28,
+    lineHeight: 34,
     fontWeight: "800",
-    color: "#111827",
+    color: "#101010",
   },
 
   subtitle: {

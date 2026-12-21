@@ -1,6 +1,7 @@
 import Marca from "../components/Marca";
 import MaoAcenando from "../components/MaoAcenando";
 import Icone from "../components/Icone";
+import AvisoIA from "../components/AvisoIA";
 import {
   Image,
   View,
@@ -487,7 +488,7 @@ export default function Home() {
 
         <ConnectionStatus
           visible={erroConexao}
-          message="Não foi possível atualizar todos os dados do EstudaIA. Verifique sua conexão com a internet e puxe a tela para baixo para tentar novamente."
+          message="Não foi possível atualizar todos os dados do EstudaIA. Verifique sua conexão com a internet e recarregue a página para tentar novamente."
         />
 
         <View style={s.boasVindas}>
@@ -650,6 +651,7 @@ export default function Home() {
           </Text>
         </View>
         )}
+        <AvisoIA />
       </ScrollView>
     </SafeAreaView>
   );
@@ -761,9 +763,9 @@ const s = StyleSheet.create({
   },
 
   titulo: {
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "800",
-    lineHeight: 31,
+    lineHeight: 34,
     color: "#FFFFFF",
   },
 

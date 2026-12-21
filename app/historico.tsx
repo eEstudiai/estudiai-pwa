@@ -1,4 +1,5 @@
 import Icone from "../components/Icone";
+import AvisoIA from "../components/AvisoIA";
 import {
   View,
   Text,
@@ -511,7 +512,7 @@ export default function Historico() {
               visible={
                 erroConexao
               }
-              message="Não foi possível carregar seu histórico. Verifique sua conexão com a internet e puxe a tela para baixo para tentar novamente."
+              message="Não foi possível carregar seu histórico. Verifique sua conexão com a internet e recarregue a página para tentar novamente."
             />
 
             <DesempenhoSimulados />
@@ -628,7 +629,7 @@ export default function Historico() {
                   }
                 >
                   Reconecte-se à internet
-                  e puxe a tela para baixo
+                  e recarregue a página
                   para tentar novamente.
                 </Text>
               </View>
@@ -689,7 +690,8 @@ export default function Historico() {
         onEndReached={carregarMais}
         onEndReachedThreshold={0.5}
         ListFooterComponent={
-          items.length > 0 &&
+          <>
+          {items.length > 0 &&
           items.length < total ? (
             <Pressable
               onPress={carregarMais}
@@ -705,7 +707,9 @@ export default function Historico() {
                 </Text>
               )}
             </Pressable>
-          ) : undefined
+          ) : null}
+          {items.length > 0 ? <AvisoIA /> : null}
+          </>
         }
         renderItem={({ item, index }) => {
           const resposta =

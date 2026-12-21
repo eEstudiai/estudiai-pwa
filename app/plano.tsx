@@ -15,6 +15,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../services/supabase";
 import { avisar } from "../services/avisos";
+import { Cabecalho } from "../components/Cabecalho";
+import { cores } from "../lib/tema";
 import {
   DIAS_SEMANA,
   criarPlano,
@@ -43,6 +45,7 @@ function mascararData(texto: string) {
 export default function PlanoEstudo() {
   const [carregando, setCarregando] = useState(true);
   const [recarregando, setRecarregando] = useState(true);
+  const [erroCarga, setErroCarga] = useState(false);
   const [planos, setPlanos] = useState<PlanoEstudo[]>([]);
   const [materiais, setMateriais] = useState<MaterialPronto[]>([]);
   const [criando, setCriando] = useState(false);
@@ -57,6 +60,7 @@ export default function PlanoEstudo() {
 
   const carregar = useCallback(async () => {
     setRecarregando(true);
+    setErroCarga(false);
     try {
       const [lista, { data }] = await Promise.all([
         listarPlanos(),
@@ -69,7 +73,8 @@ export default function PlanoEstudo() {
       setPlanos(lista);
       setMateriais((data ?? []) as MaterialPronto[]);
     } catch (e: any) {
-      avisar("Plano de estudo", e?.message || "Não foi possível carregar.");
+      setErroCarga(true);
+      avisar("Plano de estudo", "Não foi possível carregar seus planos. Verifique sua conexão e tente novamente.");
     } finally {
       setCarregando(false);
       setRecarregando(false);
@@ -178,14 +183,17 @@ export default function PlanoEstudo() {
     }
   };
 
-  const ativos = planos.filter((p) => p.status === "active");
+  const hojeISO = new Date().toISOString().slice(0, 10);
+  const ehVencido = (p: PlanoEstudo) => p.exam_date < hojeISO;
+  const ativos = planos.filter((p) => p.status === "active" && !ehVencido(p));
+  const vencidos = planos.filter((p) => p.status === "active" && ehVencido(p));
   const arquivados = planos.filter((p) => p.status === "archived");
 
   return (
     <SafeAreaView style={s.tela}>
       <ScrollView contentContainerStyle={s.conteudo}>
         <Text style={s.kicker}>ESTUDAIA · PLANO</Text>
-        <Text style={s.titulo}>Plano de estudo</Text>
+        <Cabecalho nivel="tela">Plano de estudo</Cabecalho>
         <Text style={s.subtitulo}>
           Escolha suas apostilas e a data da prova. O EstudaIA distribui os assuntos pelos dias e reserva a reta final para revisão.
         </Text>
@@ -305,12 +313,26 @@ export default function PlanoEstudo() {
               <CartaoPlano key={p.id} plano={p} />
             ))}
 
+            {vencidos.length > 0 ? <Text style={s.grupo}>PROVA JÁ PASSOU</Text> : null}
+            {vencidos.map((p) => (
+              <CartaoPlano key={p.id} plano={p} vencido />
+            ))}
+
             {arquivados.length > 0 ? <Text style={s.grupo}>ARQUIVADOS</Text> : null}
             {arquivados.map((p) => (
               <CartaoPlano key={p.id} plano={p} />
             ))}
 
-            {planos.length === 0 && !criando && !recarregando ? (
+            {erroCarga && !recarregando ? (
+              <View accessibilityRole="alert">
+                <Text style={s.vazio}>Não foi possível carregar seus planos agora.</Text>
+                <Pressable onPress={() => void carregar()} accessibilityRole="button" style={s.tentar}>
+                  <Text style={s.tentarTexto}>Tentar novamente</Text>
+                </Pressable>
+              </View>
+            ) : null}
+
+            {planos.length === 0 && !criando && !recarregando && !erroCarga ? (
               <Text style={s.vazio}>Você ainda não criou nenhum plano.</Text>
             ) : null}
           </>
@@ -320,7 +342,7 @@ export default function PlanoEstudo() {
   );
 }
 
-function CartaoPlano({ plano }: { plano: PlanoEstudo }) {
+function CartaoPlano({ plano, vencido }: { plano: PlanoEstudo; vencido?: boolean }) {
   return (
     <Pressable
       style={s.cartaoPlano}
@@ -333,6 +355,9 @@ function CartaoPlano({ plano }: { plano: PlanoEstudo }) {
       <Text style={s.cartaoPlanoInfo}>
         Prova em {formatarDataBR(plano.exam_date)} · {String(plano.hours_per_day).replace(".", ",")} h/dia
       </Text>
+      {vencido ? (
+        <Text style={s.cartaoPlanoVencido}>A data da prova já passou. Crie um novo plano para continuar estudando.</Text>
+      ) : null}
       <Text style={s.cartaoPlanoLink}>Abrir plano →</Text>
     </Pressable>
   );
@@ -415,5 +440,8 @@ const s = StyleSheet.create({
   },
   cartaoPlanoTitulo: { color: "#16213E", fontSize: 17, fontWeight: "800" },
   cartaoPlanoInfo: { color: "#64748B", fontSize: 13, marginTop: 4 },
+  cartaoPlanoVencido: { color: cores.aviso, fontSize: 13, fontWeight: "700", marginTop: 6, lineHeight: 18 },
+  tentar: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", marginTop: 6 },
+  tentarTexto: { color: cores.botao, fontWeight: "800", fontSize: 15 },
   cartaoPlanoLink: { color: "#0754D6", fontWeight: "800", marginTop: 10 },
 });

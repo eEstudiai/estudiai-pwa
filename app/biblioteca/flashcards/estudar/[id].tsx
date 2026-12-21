@@ -30,8 +30,8 @@ type CartaoSessao = Cartao & { repetido?: boolean };
 
 const NOTAS: { nota: Nota; rotulo: string; cor: string }[] = [
   { nota: "errei", rotulo: "Errei", cor: "#DC2626" },
-  { nota: "dificil", rotulo: "Difícil", cor: "#D97706" },
-  { nota: "bom", rotulo: "Bom", cor: "#16A34A" },
+  { nota: "dificil", rotulo: "Difícil", cor: "#B45309" },
+  { nota: "bom", rotulo: "Bom", cor: "#15803D" },
   { nota: "facil", rotulo: "Fácil", cor: "#0754D6" },
 ];
 

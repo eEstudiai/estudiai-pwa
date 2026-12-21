@@ -21,6 +21,12 @@ export default function PromotionalNotificationsSettings() {
   const [processando, setProcessando] = useState(false);
   const [erroPreferencia, setErroPreferencia] = useState(false);
   const [tentativaConsulta, setTentativaConsulta] = useState(0);
+  // No navegador, a preferência só vale se o site tiver permissão de notificação.
+  const permissaoNegada =
+    Platform.OS === "web" &&
+    typeof Notification !== "undefined" &&
+    Notification.permission !== "granted";
+  const ativadoEfetivo = ativado && !permissaoNegada;
 
   useEffect(() => {
     let ativo = true;
@@ -131,14 +137,14 @@ export default function PromotionalNotificationsSettings() {
           </Pressable>
         ) : (
           <Switch
-            value={ativado}
+            value={ativadoEfetivo}
             onValueChange={alterarPreferencia}
             disabled={
               (Platform.OS !== "android" && Platform.OS !== "web") ||
               processando
             }
             trackColor={{ false: "#CBD5E1", true: "#93B4F5" }}
-            thumbColor={ativado ? "#0754D6" : "#F8FAFC"}
+            thumbColor={ativadoEfetivo ? "#0754D6" : "#F8FAFC"}
           />
         )}
       </View>
@@ -151,7 +157,7 @@ export default function PromotionalNotificationsSettings() {
           lineHeight: 18,
         }}
       >
-        A adesão é opcional e começa desativada. Você pode cancelar o
+        A adesão é opcional e vem desativada por padrão. Você pode cancelar o
         recebimento a qualquer momento.
         {Platform.OS === "web"
           ? " No navegador, permita as notificações deste site para receber os avisos."
@@ -159,6 +165,12 @@ export default function PromotionalNotificationsSettings() {
           ? " Disponível no Android."
           : " Disponível no PWA e Android."}
       </Text>
+      {ativado && permissaoNegada && (
+        <Text style={{ fontSize: 12, color: "#B42318", marginTop: 8, lineHeight: 18 }}>
+          Seu navegador não permite notificações deste site. Libere nas
+          configurações do navegador para receber os avisos.
+        </Text>
+      )}
       {erroPreferencia && (
         <Text
           accessibilityRole="alert"

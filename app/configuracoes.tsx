@@ -269,14 +269,10 @@ export default function ConfiguracoesScreen() {
           "/login"
         );
       } catch (error: any) {
-        console.log(
-          "ERRO AO SAIR:",
-          error
-        );
+        console.warn("Não foi possível sair da conta.");
 
         const mensagem =
-          error?.message ||
-          "Não foi possível sair da conta.";
+          "Não foi possível sair da conta. Verifique sua conexão e tente novamente.";
 
         if (Platform.OS === "web") {
           window.alert(mensagem);
@@ -469,7 +465,7 @@ export default function ConfiguracoesScreen() {
 
         <ConnectionStatus
           visible={erroConexao}
-          message="Não foi possível atualizar todas as informações do EstudaIA. Verifique sua conexão com a internet e puxe a tela para baixo para tentar novamente."
+          message="Não foi possível atualizar todas as informações do EstudaIA. Verifique sua conexão com a internet e recarregue a página para tentar novamente."
         />
 
         <View style={s.cardConta}>
@@ -961,7 +957,7 @@ export default function ConfiguracoesScreen() {
           <ActivityIndicator />
         ) : (
           <>
-            <Icone nome="sair" tamanho={18} cor="#B91C1C" style={{ marginRight: 8 }} />
+            <Icone nome="sair" tamanho={18} cor="#0754D6" style={{ marginRight: 8 }} />
 
             <Text
               style={
@@ -1432,11 +1428,11 @@ const s = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#FECACA",
-    backgroundColor: "#FEF2F2",
-    borderRadius: 16,
-    minHeight: 54,
+    borderWidth: 1.5,
+    borderColor: "#0754D6",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    minHeight: 52,
     paddingVertical: 15,
     paddingHorizontal: 16,
   },
@@ -1448,7 +1444,7 @@ const s = StyleSheet.create({
   },
 
   botaoSairTexto: {
-    color: "#B91C1C",
+    color: "#0754D6",
     fontSize: 15,
     fontWeight: "800",
   },
@@ -1458,9 +1454,10 @@ const s = StyleSheet.create({
     alignItems: "center",
     marginTop: 12,
     borderWidth: 1,
-    borderColor: "#FECACA",
+    borderColor: "#B91C1C",
     backgroundColor: "#FFFFFF",
-    borderRadius: 16,
+    borderRadius: 14,
+    minHeight: 52,
     paddingVertical: 15,
     paddingHorizontal: 16,
   },
@@ -1483,8 +1480,8 @@ const s = StyleSheet.create({
   botaoExcluirContaDescricao: {
     marginTop: 3,
     color: "#991B1B",
-    fontSize: 11,
-    lineHeight: 16,
+    fontSize: 12,
+    lineHeight: 17,
   },
 
   botaoDesabilitado: {
