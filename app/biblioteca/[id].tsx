@@ -27,6 +27,7 @@ import {
 } from "expo-router";
 
 import { supabase } from "../../services/supabase";
+import { Cabecalho } from "../../components/Cabecalho";
 
 type Material = {
   id: string;
@@ -738,7 +739,7 @@ export default function DetalhesMaterial() {
             "Apostila não encontrada."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -773,7 +774,7 @@ export default function DetalhesMaterial() {
         />
       }
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         style={
           styles.voltarTopo
         }
@@ -790,11 +791,9 @@ export default function DetalhesMaterial() {
         </Text>
       </Pressable>
 
-      <Text
-        style={styles.titulo}
-      >
+      <Cabecalho nivel="tela">
         Detalhes da apostila
-      </Text>
+      </Cabecalho>
 
       <Text
         style={styles.subtitulo}

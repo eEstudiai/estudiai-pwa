@@ -15,6 +15,8 @@ import { avisar } from "../../../services/avisos";
 import { voltar } from "../../../services/navegacao";
 import { nomeAmigavelApostila } from "../../../services/pdf";
 import { resumoCartoes, ResumoCartoes } from "../../../services/flashcards";
+import { Cabecalho } from "../../../components/Cabecalho";
+import { Botao } from "../../../components/Botao";
 
 const QUANTIDADES = [10, 20, 30];
 
@@ -171,14 +173,14 @@ export default function FlashcardsApostilaScreen() {
 
   return (
     <ScrollView style={s.tela} contentContainerStyle={s.container}>
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         accessibilityRole="button"
         onPress={() => voltar(`/biblioteca/${id}`)}
       >
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>Flashcards</Text>
+      <Cabecalho nivel="tela">Flashcards</Cabecalho>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>
@@ -304,23 +306,17 @@ export default function FlashcardsApostilaScreen() {
           </Text>
         </Pressable>
 
-        <Pressable
-          accessibilityRole="button"
-          disabled={gerando || !pronta || semPacotes || aguardandoUso}
-          style={[
-            s.botao,
-            (gerando || !pronta || semPacotes || aguardandoUso) && s.botaoOff,
-          ]}
-          onPress={criar}
-        >
-          <Text style={s.botaoTexto}>
-            {gerando
+        <Botao
+          titulo={
+            gerando
               ? "Criando cartões..."
               : aguardandoUso
               ? "Carregando seu plano..."
-              : "Criar cartões"}
-          </Text>
-        </Pressable>
+              : "Criar cartões"
+          }
+          onPress={criar}
+          disabled={gerando || !pronta || semPacotes || aguardandoUso}
+        />
 
         {gerando ? (
           <Text style={s.aviso}>Isso pode levar até 1 minuto.</Text>

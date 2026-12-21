@@ -15,6 +15,7 @@ import { supabase } from "../../../services/supabase";
 import { avisar } from "../../../services/avisos";
 import { voltar } from "../../../services/navegacao";
 import { abrirApostilaNaPagina } from "../../../services/pdf";
+import { Cabecalho } from "../../../components/Cabecalho";
 
 type Troca = {
   chave: string;
@@ -190,14 +191,14 @@ export default function PerguntarApostilaScreen() {
       contentContainerStyle={s.container}
       keyboardShouldPersistTaps="handled"
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         accessibilityRole="button"
         onPress={() => voltar(`/biblioteca/${id}`)}
       >
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>Perguntar sobre a apostila</Text>
+      <Cabecalho nivel="tela">Perguntar sobre a apostila</Cabecalho>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>

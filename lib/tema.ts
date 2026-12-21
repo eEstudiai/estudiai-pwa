@@ -12,6 +12,13 @@ export const cores = {
   textoSuave: "#64748B",
   inativo: "#64748B",
   sucesso: "#15803D",
+  erro: "#B91C1C",
+  erroPressed: "#991B1B",
+  aviso: "#B45309",
+  avisoFundo: "#FFFBEB",
+  botaoPressed: "#0643AB",
+  fundoSuave: "#EEF3FF",
+  destaquePressed: "#E55A0A",
 };
 
 export const raio = { cartao: 18, botao: 14, pilula: 999 };

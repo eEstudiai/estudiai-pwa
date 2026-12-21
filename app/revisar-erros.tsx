@@ -84,7 +84,7 @@ export default function RevisarErros() {
   return (
     <SafeAreaView style={s.tela} edges={["top"]}>
       <ScrollView contentContainerStyle={s.conteudo}>
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           accessibilityRole="button"
           onPress={() => voltar("/historico")}
           style={s.voltar}

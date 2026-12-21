@@ -52,3 +52,12 @@ desktop.ini
 /supabase/
 /scripts/
 *.backup-*
+
+# Backups e arquivos temporários locais
+_backup-*/
+*.bak
+*.bak-*
+.deno-cache/
+Claude outputs/
+sandbox*.sql
+_tmp-*/

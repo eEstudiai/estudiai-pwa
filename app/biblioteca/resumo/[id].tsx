@@ -27,6 +27,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../../../services/supabase";
 import { avisar } from "../../../services/avisos";
+import { Cabecalho } from "../../../components/Cabecalho";
+import { Botao } from "../../../components/Botao";
 
 type TipoResumo =
   | "short"
@@ -1107,7 +1109,7 @@ export default function ResumoMaterialScreen() {
             "Apostila não encontrada."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={styles.botaoVoltar}
           onPress={() =>
             voltar("/biblioteca")
@@ -1144,7 +1146,7 @@ export default function ResumoMaterialScreen() {
           />
         }
       >
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={styles.voltarTopo}
           onPress={() =>
             voltar("/biblioteca")
@@ -1172,12 +1174,9 @@ export default function ResumoMaterialScreen() {
             ESTUDAIA · RESUMO
           </Text>
 
-          <Text
-            style={styles.titulo}
-            numberOfLines={2}
-          >
+          <Cabecalho nivel="material">
             {material.title}
-          </Text>
+          </Cabecalho>
 
           <Text style={styles.subtitulo}>
             {assunto
@@ -1407,49 +1406,13 @@ export default function ResumoMaterialScreen() {
           </View>
         )}
 
-        <Pressable
-          style={[
-            styles.botaoGerar,
-            (gerando ||
-              !iaHabilitada ||
-              material.status !==
-                "ready") &&
-              styles.botaoGerarDesativado,
-          ]}
+        <Botao
+          titulo={gerando ? "Preparando..." : "Gerar resumo"}
           onPress={gerarResumo}
-          disabled={
-            gerando ||
-            !iaHabilitada ||
-            material.status !==
-              "ready"
-          }
-        >
-        {gerando ? (
-          <View
-            style={
-              styles.botaoGerarLinha
-            }
-          >
-            <ActivityIndicator color="#FFFFFF" />
-
-            <Text
-              style={
-                styles.botaoGerarTexto
-              }
-            >
-              Preparando...
-            </Text>
-          </View>
-        ) : (
-          <Text
-            style={
-              styles.botaoGerarTexto
-            }
-          >
-            Gerar resumo
-          </Text>
-        )}
-        </Pressable>
+          loading={gerando}
+          disabled={!iaHabilitada || material.status !== "ready"}
+          style={{ marginBottom: 22 }}
+        />
 
         <View
           style={styles.resumoCard}

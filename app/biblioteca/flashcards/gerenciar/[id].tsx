@@ -22,6 +22,7 @@ import {
   excluirCartao,
   excluirPacote,
 } from "../../../../services/flashcards";
+import { Cabecalho } from "../../../../components/Cabecalho";
 
 function dataCurta(iso: string) {
   try {
@@ -117,14 +118,14 @@ export default function GerenciarFlashcardsScreen() {
 
   return (
     <ScrollView style={s.tela} contentContainerStyle={s.container}>
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         accessibilityRole="button"
         onPress={() => voltar(`/biblioteca/flashcards/${id}`)}
       >
         <Text style={s.voltar}>← Voltar</Text>
       </Pressable>
 
-      <Text style={s.titulo}>Gerenciar cartões</Text>
+      <Cabecalho nivel="tela">Gerenciar cartões</Cabecalho>
 
       {titulo ? (
         <Text style={s.apostila} numberOfLines={2}>

@@ -30,6 +30,7 @@ import {
 } from "react";
 
 import { supabase } from "../../services/supabase";
+import { Cabecalho } from "../../components/Cabecalho";
 
 type Resposta = {
   id: string;
@@ -513,7 +514,7 @@ export default function HistoricoDetalhe() {
             "Questão não encontrada."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={s.botaoVoltarErro}
           onPress={() =>
             voltar("/historico")
@@ -593,9 +594,9 @@ export default function HistoricoDetalhe() {
         </Text>
       </Pressable>
 
-      <Text style={s.titulo}>
+      <Cabecalho nivel="tela">
         Detalhes da questão
-      </Text>
+      </Cabecalho>
 
       <Text style={s.data}>
         {formatarData(

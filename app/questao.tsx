@@ -1430,7 +1430,7 @@ export default function QuestaoScreen() {
             </Pressable>
           ) : null}
 
-          <Pressable
+          <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
             accessibilityRole="button"
             style={{ marginTop: 12, alignItems: "center" }}
             onPress={novaQuestao}

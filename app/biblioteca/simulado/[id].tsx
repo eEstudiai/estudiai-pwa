@@ -26,6 +26,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../../../services/supabase";
 import { avisar } from "../../../services/avisos";
+import { Cabecalho } from "../../../components/Cabecalho";
+import { Botao } from "../../../components/Botao";
 
 type Material = {
   id: string;
@@ -581,7 +583,7 @@ export default function SimuladoMaterialScreen() {
             "Apostila não encontrada."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -620,7 +622,7 @@ export default function SimuladoMaterialScreen() {
           />
         }
       >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         style={
           styles.voltarTopo
         }
@@ -637,11 +639,9 @@ export default function SimuladoMaterialScreen() {
         </Text>
       </Pressable>
 
-      <Text
-        style={styles.titulo}
-      >
+      <Cabecalho nivel="tela">
         Simulado com IA
-      </Text>
+      </Cabecalho>
 
       <Text
         style={styles.subtitulo}
@@ -1071,42 +1071,13 @@ export default function SimuladoMaterialScreen() {
         </View>
       )}
 
-      <Pressable
-        style={[
-          styles.botaoGerar,
-          (gerando ||
-            !iaHabilitada ||
-            material.status !==
-              "ready") &&
-            styles.botaoGerarDesativado,
-        ]}
-        onPress={
-          gerarSimulado
-        }
-        disabled={gerando}
-      >
-        {gerando ? (
-          <>
-            <ActivityIndicator color="#FFFFFF" />
-
-            <Text
-              style={
-                styles.botaoGerarTexto
-              }
-            >
-              Preparando...
-            </Text>
-          </>
-        ) : (
-          <Text
-            style={
-              styles.botaoGerarTexto
-            }
-          >
-            Gerar novo simulado
-          </Text>
-        )}
-      </Pressable>
+      <Botao
+        titulo={gerando ? "Preparando..." : "Gerar novo simulado"}
+        onPress={gerarSimulado}
+        loading={gerando}
+        disabled={!iaHabilitada || material.status !== "ready"}
+        style={{ marginBottom: 22 }}
+      />
 
       <Text
         style={

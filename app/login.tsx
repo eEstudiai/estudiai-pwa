@@ -21,6 +21,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../services/supabase";
 import { router } from "expo-router";
+import { Botao } from "../components/Botao";
 
 const CHAVE_EMAIL = "estudiai_login_email";
 const CHAVE_SENHA = "estudiai_login_senha";
@@ -628,32 +629,23 @@ export default function Login() {
                 </View>
               )}
 
-              <TouchableOpacity
-                style={[
-                  styles.botao,
-                  carregandoCredenciais &&
-                    styles.botaoDesabilitado,
-                ]}
-                onPress={entrar}
-                disabled={
-                  carregando ||
+              <Botao
+                titulo={
                   carregandoCredenciais
-                }
-              >
-                <Text style={styles.textoBotao}>
-                  {carregandoCredenciais
                     ? "Carregando..."
                     : carregando
                       ? "Aguarde..."
-                      : "Entrar"}
-                </Text>
-
+                      : "Entrar"
+                }
+                onPress={entrar}
+                disabled={carregando || carregandoCredenciais}
+              >
                 {ultimoMetodo === "email" ? (
                   <View style={styles.selo}>
                     <Text style={styles.seloTexto}>Último usado</Text>
                   </View>
                 ) : null}
-              </TouchableOpacity>
+              </Botao>
 
               <View style={styles.divisorContainer}>
                 <View style={styles.divisor} />
@@ -692,18 +684,12 @@ export default function Login() {
                 ) : null}
               </TouchableOpacity>
 
-              <TouchableOpacity
-                style={styles.botaoSecundario}
+              <Botao
+                variante="secundario"
+                titulo="Criar minha conta"
                 onPress={criarConta}
-                disabled={
-                  carregando ||
-                  carregandoCredenciais
-                }
-              >
-                <Text style={styles.textoBotaoSecundario}>
-                  Criar minha conta
-                </Text>
-              </TouchableOpacity>
+                disabled={carregando || carregandoCredenciais}
+              />
 
               <Text style={styles.textoLegal}>
                 Ao entrar ou criar sua conta, você concorda com os{" "}

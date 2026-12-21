@@ -30,6 +30,7 @@ import {
   type CancelamentoEnvio,
 } from "../services/materials";
 import ConnectionStatus from "../components/ConnectionStatus";
+import { Cabecalho } from "../components/Cabecalho";
 
 type Material = {
   id: string;
@@ -429,7 +430,7 @@ export default function Biblioteca() {
     <SafeAreaView style={s.container} edges={["top"]}>
       <View style={s.cabecalho}>
         <Text style={s.etiqueta}>ESTUDAIA · BIBLIOTECA</Text>
-        <Text style={s.titulo}>Minha biblioteca</Text>
+        <Cabecalho nivel="tela">Minha biblioteca</Cabecalho>
         <Text style={s.subtitulo}>
           Seus materiais de estudo, sempre à mão.
         </Text>

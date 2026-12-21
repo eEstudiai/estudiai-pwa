@@ -579,7 +579,7 @@ export default function RevisaoTentativaScreen() {
             "Tentativa não encontrada."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -619,7 +619,7 @@ export default function RevisaoTentativaScreen() {
         />
       }
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         style={
           styles.voltarTopo
         }

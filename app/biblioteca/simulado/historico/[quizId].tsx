@@ -23,6 +23,7 @@ import {
 } from "expo-router";
 
 import { supabase } from "../../../../services/supabase";
+import { Cabecalho } from "../../../../components/Cabecalho";
 
 type Quiz = {
   id: string;
@@ -353,7 +354,7 @@ export default function HistoricoSimuladoScreen() {
             "Simulado não encontrado."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -400,7 +401,7 @@ export default function HistoricoSimuladoScreen() {
         />
       }
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         style={
           styles.voltarTopo
         }
@@ -417,11 +418,9 @@ export default function HistoricoSimuladoScreen() {
         </Text>
       </Pressable>
 
-      <Text
-        style={styles.titulo}
-      >
+      <Cabecalho nivel="tela">
         Histórico de resultados
-      </Text>
+      </Cabecalho>
 
       <Text
         style={styles.subtitulo}

@@ -161,7 +161,7 @@ export default function EstudarFlashcardsScreen() {
   if (total === 0) {
     return (
       <ScrollView style={s.tela} contentContainerStyle={s.container}>
-        <Pressable accessibilityRole="button" onPress={irParaFlashcards}>
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar" accessibilityRole="button" onPress={irParaFlashcards}>
           <Text style={s.voltar}>← Voltar</Text>
         </Pressable>
 

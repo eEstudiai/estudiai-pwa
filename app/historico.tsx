@@ -27,6 +27,7 @@ import { supabase } from "../services/supabase";
 import ConnectionStatus from "../components/ConnectionStatus";
 import DesempenhoSimulados from "../components/DesempenhoSimulados";
 import RecomendacaoEstudo from "../components/RecomendacaoEstudo";
+import { Cabecalho } from "../components/Cabecalho";
 
 type Resposta = {
   answer: string;
@@ -493,9 +494,9 @@ export default function Historico() {
         }
         ListHeaderComponent={
           <View>
-            <Text style={s.titulo}>
+            <Cabecalho nivel="tela">
               Histórico
-            </Text>
+            </Cabecalho>
 
             <Text
               style={s.subtitulo}

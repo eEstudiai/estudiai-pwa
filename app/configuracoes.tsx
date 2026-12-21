@@ -30,6 +30,7 @@ import { supabase } from "../services/supabase";
 import { confirmar } from "../services/avisos";
 import ConnectionStatus from "../components/ConnectionStatus";
 import PromotionalNotificationsSettings from "../components/PromotionalNotificationsSettings";
+import { Cabecalho } from "../components/Cabecalho";
 
 export default function ConfiguracoesScreen() {
   const [email, setEmail] =
@@ -457,9 +458,9 @@ export default function ConfiguracoesScreen() {
           ESTUDAIA · CONTA
         </Text>
 
-        <Text style={s.titulo}>
+        <Cabecalho nivel="tela">
           Ajustes
-        </Text>
+        </Cabecalho>
 
         <Text style={s.subtitulo}>
           Gerencie sua conta e consulte

@@ -28,6 +28,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { supabase } from "../../../../services/supabase";
 import { avisar } from "../../../../services/avisos";
+import { Cabecalho } from "../../../../components/Cabecalho";
 
 type Alternativas = {
   A: string;
@@ -652,7 +653,7 @@ export default function ResponderSimuladoScreen() {
             "Simulado não encontrado."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -699,7 +700,7 @@ export default function ResponderSimuladoScreen() {
             styles.container
           }
         >
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.voltarTopo
           }
@@ -915,7 +916,7 @@ export default function ResponderSimuladoScreen() {
         styles.container
       }
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Sair do simulado"
         style={
           styles.voltarTopo
         }
@@ -932,13 +933,10 @@ export default function ResponderSimuladoScreen() {
         </Text>
       </Pressable>
 
-      <Text
-        style={styles.titulo}
-        numberOfLines={2}
-      >
+      <Cabecalho nivel="material">
         {quiz.title ||
           "Simulado"}
-      </Text>
+      </Cabecalho>
 
       <View
         style={{

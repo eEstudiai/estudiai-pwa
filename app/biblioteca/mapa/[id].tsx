@@ -28,6 +28,7 @@ import {
 
 import { supabase } from "../../../services/supabase";
 import { avisar } from "../../../services/avisos";
+import { Cabecalho } from "../../../components/Cabecalho";
 
 type Material = {
   id: string;
@@ -1076,7 +1077,7 @@ export default function MapaMentalScreen() {
         }}
       >
         <View style={styles.linhaCentralVertical} />
-        <Pressable style={styles.ramoPrincipalCard} onPress={() => { if (possuiFilhos) alternarNo(no.id); }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${no.title}${possuiFilhos ? (aberto ? ", recolher" : ", expandir") : ""}`} accessibilityState={{ expanded: possuiFilhos ? !!aberto : undefined }} style={styles.ramoPrincipalCard} onPress={() => { if (possuiFilhos) alternarNo(no.id); }}>
           <View style={styles.ramoPrincipalTopo}>
             <View style={styles.ramoPrincipalIcone}><IconeTipo valor={tipo.icone} tamanho={22} cor="#0754D6" /></View>
             <View style={styles.ramoPrincipalTextoArea}>
@@ -1250,7 +1251,7 @@ export default function MapaMentalScreen() {
             "Material não encontrado."}
         </Text>
 
-        <Pressable
+        <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
           style={
             styles.botaoVoltar
           }
@@ -1288,7 +1289,7 @@ export default function MapaMentalScreen() {
         />
       }
     >
-      <Pressable
+      <Pressable hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityLabel="Voltar"
         style={
           styles.voltarTopo
         }
@@ -1305,11 +1306,9 @@ export default function MapaMentalScreen() {
         </Text>
       </Pressable>
 
-      <Text
-        style={styles.titulo}
-      >
+      <Cabecalho nivel="tela">
         Mapa Mental
-      </Text>
+      </Cabecalho>
 
       <Text
         style={styles.subtitulo}

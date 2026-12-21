@@ -34,7 +34,7 @@ export default function TermosDeUso() {
         </Text>
 
         <Text style={styles.updated}>
-          Última atualização: 28 de novembro de 2026
+          Última atualização: 1 de dezembro de 2026
         </Text>
 
         <Text style={styles.intro}>
