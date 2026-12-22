@@ -78,7 +78,8 @@ export default function ConfiguracoesScreen() {
 
   const versao =
     Constants.expoConfig?.version ||
-    "0.1.0";
+    Constants.nativeApplicationVersion ||
+    "—";
 
   const carregarDados =
     useCallback(async () => {

@@ -100,9 +100,18 @@ export async function uploadMaterial(
     throw new Error("Envio cancelado.");
   }
 
-  const safeFileName = fileName
-    .replace(/[\\/]/g, "-")
+  // O Storage recusa chaves com acento ("Invalid key"):
+  // o caminho usa so ASCII; o titulo exibido continua o nome original.
+  let safeFileName = fileName
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9._ -]/g, "-")
+    .replace(/-{2,}/g, "-")
     .trim();
+
+  if (safeFileName && !/\.pdf$/i.test(safeFileName)) {
+    safeFileName = `${safeFileName}.pdf`;
+  }
 
   if (!safeFileName) {
     throw new Error(

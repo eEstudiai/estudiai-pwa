@@ -5,6 +5,7 @@ import Icone from "../../../../components/Icone";
 import React, {
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { voltar } from "../../../../services/navegacao";
@@ -127,6 +128,22 @@ export default function ResponderSimuladoScreen() {
     tentativaSalva,
     setTentativaSalva,
   ] = useState(false);
+
+  /*
+    Salvamento automatico: erro discreto
+    (com opcao de tentar de novo) e trava
+    para nao salvar duas vezes.
+  */
+  const [
+    erroSalvar,
+    setErroSalvar,
+  ] = useState<string | null>(null);
+
+  const salvandoRef =
+    useRef(false);
+
+  const salvoAutoRef =
+    useRef(false);
 
   const [
     mensagemErro,
@@ -411,6 +428,7 @@ export default function ResponderSimuladoScreen() {
     async () => {
       if (
         !quiz ||
+        salvandoRef.current ||
         salvando ||
         tentativaSalva ||
         respostas.length !==
@@ -419,8 +437,11 @@ export default function ResponderSimuladoScreen() {
         return;
       }
 
+      salvandoRef.current = true;
+
       try {
         setSalvando(true);
+        setErroSalvar(null);
 
         const {
           data: { user },
@@ -432,9 +453,8 @@ export default function ResponderSimuladoScreen() {
           userError ||
           !user
         ) {
-          avisar(
-            "Erro",
-            "Usuário não autenticado."
+          setErroSalvar(
+            "Não foi possível salvar o resultado agora."
           );
 
           return;
@@ -496,9 +516,8 @@ export default function ResponderSimuladoScreen() {
             tentativaError
           );
 
-          avisar(
-            "Erro",
-            "Não foi possível salvar o resultado do simulado."
+          setErroSalvar(
+            "Não foi possível salvar o resultado agora."
           );
 
           return;
@@ -557,9 +576,8 @@ export default function ResponderSimuladoScreen() {
               user.id
             );
 
-          avisar(
-            "Erro",
-            "Não foi possível salvar todas as respostas do simulado."
+          setErroSalvar(
+            "Não foi possível salvar o resultado agora."
           );
 
           return;
@@ -575,14 +593,37 @@ export default function ResponderSimuladoScreen() {
           error
         );
 
-        avisar(
-          "Erro",
-          "Não foi possível salvar o resultado."
-        );
+        setErroSalvar(
+            "Não foi possível salvar o resultado agora."
+          );
       } finally {
+        salvandoRef.current = false;
         setSalvando(false);
       }
     };
+
+  /*
+    Ao concluir o simulado, salva o resultado
+    uma unica vez (sem repetir em re-render).
+    Em caso de erro, o usuario pode tentar de novo.
+  */
+  useEffect(() => {
+    if (
+      !concluido ||
+      !quiz ||
+      salvoAutoRef.current ||
+      respostas.length === 0 ||
+      respostas.length !==
+        questoes.length
+    ) {
+      return;
+    }
+
+    salvoAutoRef.current = true;
+
+    void salvarResultado();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [concluido, quiz, respostas.length, questoes.length]);
 
   const reiniciar =
     () => {
@@ -603,6 +644,10 @@ export default function ResponderSimuladoScreen() {
       setTentativaSalva(
         false
       );
+
+      setErroSalvar(null);
+
+      salvoAutoRef.current = false;
     };
 
   if (carregando) {
@@ -849,6 +894,19 @@ export default function ResponderSimuladoScreen() {
           </View>
         </View>
 
+        {erroSalvar ? (
+          <Text
+            style={{
+              color: "#B91C1C",
+              fontSize: 14,
+              textAlign: "center",
+              marginBottom: 8,
+            }}
+          >
+            {erroSalvar}
+          </Text>
+        ) : null}
+
         <Pressable
           style={[
             styles.botaoPrincipal,
@@ -873,6 +931,8 @@ export default function ResponderSimuladoScreen() {
             >
               {tentativaSalva
                 ? "Resultado salvo"
+                : erroSalvar
+                ? "Tentar salvar novamente"
                 : "Salvar resultado"}
             </Text></Pulso>
           )}

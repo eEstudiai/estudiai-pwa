@@ -14,7 +14,8 @@ import Constants from "expo-constants";
 export default function SobreScreen() {
   const versao =
     Constants.expoConfig?.version ||
-    "0.1.0";
+    Constants.nativeApplicationVersion ||
+    "—";
 
   return (
     <ScrollView

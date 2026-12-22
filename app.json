@@ -3,7 +3,7 @@
                  "name":  "EstudaIA",
                  "slug":  "estudiai",
                  "scheme":  "estudiai",
-                 "version":  "0.1.0",
+                 "version":  "0.1.4",
                  "orientation":  "portrait",
                  "web":  {
                              "output":  "single"
