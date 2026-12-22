@@ -1,6 +1,6 @@
 import Icone from "../components/Icone";
 import Marca from "../components/Marca";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Image,
   KeyboardAvoidingView,
@@ -22,6 +22,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../services/supabase";
 import { router } from "expo-router";
 import { Botao } from "../components/Botao";
+import CaptchaTurnstile, { captchaAtivo } from "../components/CaptchaTurnstile";
 
 const CHAVE_EMAIL = "estudiai_login_email";
 const CHAVE_SENHA = "estudiai_login_senha";
@@ -78,6 +79,8 @@ export default function Login() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [lembrarAcesso, setLembrarAcesso] = useState(false);
   const [carregando, setCarregando] = useState(false);
+  const captchaTokenRef = useRef<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [carregandoCredenciais, setCarregandoCredenciais] =
     useState(true);
   const [ultimoMetodo, setUltimoMetodo] = useState<MetodoLogin | null>(
@@ -177,6 +180,42 @@ export default function Login() {
     );
   }
 
+  // Verificacao anti-robo: so exige token quando o CAPTCHA estiver configurado.
+  function captchaPronto() {
+    if (captchaAtivo && !captchaTokenRef.current) {
+      avisar(
+        "Verificação de segurança",
+        "Aguarde a verificação de segurança terminar e toque novamente."
+      );
+
+      return false;
+    }
+
+    return true;
+  }
+
+  // Cada token vale para uma unica tentativa: pede outro depois de usar.
+  function renovarCaptcha() {
+    if (captchaAtivo) {
+      captchaTokenRef.current = null;
+      setCaptchaReset((n) => n + 1);
+    }
+  }
+
+  // Pega o token e ja o descarta: duplo toque nao reutiliza o mesmo token.
+  function usarCaptchaToken() {
+    const token = captchaTokenRef.current;
+    captchaTokenRef.current = null;
+    return token ?? undefined;
+  }
+
+  // Mensagens do Supabase sobre o CAPTCHA chegam em ingles.
+  function textoErro(mensagem: string) {
+    return /captcha/i.test(mensagem)
+      ? "A verificação de segurança falhou. Tente novamente."
+      : mensagem;
+  }
+
   async function entrar() {
     if (!email || !senha) {
       avisar(
@@ -187,6 +226,8 @@ export default function Login() {
       return;
     }
 
+    if (!captchaPronto()) return;
+
     try {
       setCarregando(true);
 
@@ -194,12 +235,13 @@ export default function Login() {
         await supabase.auth.signInWithPassword({
           email: email.trim(),
           password: senha,
+          options: { captchaToken: usarCaptchaToken() },
         });
 
       if (error) {
         avisar(
           "Erro ao entrar",
-          error.message
+          textoErro(error.message)
         );
 
         return;
@@ -233,6 +275,7 @@ export default function Login() {
       );
     } finally {
       setCarregando(false);
+      renovarCaptcha();
     }
   }
 
@@ -255,6 +298,8 @@ export default function Login() {
       return;
     }
 
+    if (!captchaPronto()) return;
+
     try {
       setCarregando(true);
 
@@ -263,6 +308,7 @@ export default function Login() {
           email: email.trim(),
           password: senha,
           options: {
+            captchaToken: usarCaptchaToken(),
             emailRedirectTo:
               Platform.OS === "web" && typeof window !== "undefined"
                 ? `${window.location.origin}/estudiai-pwa/auth/callback`
@@ -273,7 +319,7 @@ export default function Login() {
       if (error) {
         avisar(
           "Erro ao criar conta",
-          error.message
+          textoErro(error.message)
         );
 
         return;
@@ -295,6 +341,7 @@ export default function Login() {
       );
     } finally {
       setCarregando(false);
+      renovarCaptcha();
     }
   }
 
@@ -308,12 +355,15 @@ export default function Login() {
       return;
     }
 
+    if (!captchaPronto()) return;
+
     try {
       setCarregando(true);
 
       const { error } = await supabase.auth.resetPasswordForEmail(
         email.trim(),
         {
+          captchaToken: usarCaptchaToken(),
           redirectTo:
             Platform.OS === "web" && typeof window !== "undefined"
               ? `${window.location.origin}/estudiai-pwa/redefinir-senha`
@@ -322,7 +372,7 @@ export default function Login() {
       );
 
       if (error) {
-        avisar("Não foi possível enviar o e-mail", error.message);
+        avisar("Não foi possível enviar o e-mail", textoErro(error.message));
         return;
       }
 
@@ -344,6 +394,7 @@ export default function Login() {
       );
     } finally {
       setCarregando(false);
+      renovarCaptcha();
     }
   }
 
@@ -628,6 +679,13 @@ export default function Login() {
                   />
                 </View>
               )}
+
+              <CaptchaTurnstile
+                resetKey={captchaReset}
+                onToken={(token) => {
+                  captchaTokenRef.current = token;
+                }}
+              />
 
               <Botao
                 titulo={
