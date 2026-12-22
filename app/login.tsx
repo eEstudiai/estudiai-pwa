@@ -311,7 +311,7 @@ export default function Login() {
             captchaToken: usarCaptchaToken(),
             emailRedirectTo:
               Platform.OS === "web" && typeof window !== "undefined"
-                ? `${window.location.origin}/estudiai-pwa/auth/callback`
+                ? `${window.location.origin}/auth/callback`
                 : "estudiai://auth/callback",
           },
         });
@@ -366,7 +366,7 @@ export default function Login() {
           captchaToken: usarCaptchaToken(),
           redirectTo:
             Platform.OS === "web" && typeof window !== "undefined"
-              ? `${window.location.origin}/estudiai-pwa/redefinir-senha`
+              ? `${window.location.origin}/redefinir-senha`
               : "estudiai://redefinir-senha",
         }
       );

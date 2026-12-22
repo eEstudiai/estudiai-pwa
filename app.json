@@ -56,7 +56,7 @@
                                        }
                            },
                  "experiments":  {
-                                     "baseUrl":  "/estudiai-pwa"
+                                     "baseUrl":  ""
                                  }
              }
 }
