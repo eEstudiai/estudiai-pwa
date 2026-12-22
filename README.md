@@ -2,7 +2,7 @@
 
 Assistente de estudos com IA para concurseiros e estudantes: o aluno envia suas próprias apostilas (PDF) e o app gera **resumos, flashcards, mapas mentais e simulados**, responde dúvidas citando a página de referência e ainda resolve questões fotografadas.
 
-- 🌐 **Web (PWA):** https://eestudiai.github.io/estudiai-pwa
+- 🌐 **Web (PWA):** https://app.estudiai.com.br
 - 📱 **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.estudiai.app)
 - 📄 [Termos de Uso](https://estudiai.com.br/termos-de-uso.html) · [Política de Privacidade](https://estudiai.com.br/politica-de-privacidade.html)
 
